@@ -37,7 +37,9 @@ const wr=(f,s)=>{if(f.endsWith('.svg'))for(const t of s.match(/<[a-z][^>]*>/gi))
 // data/pron.json: word -> [IPA, katakana with the stressed part between * *]
 const PR=fs.existsSync(D+'/pron.json')?require(D+'/pron.json'):{};
 const mark=s=>esc(s).replace(/\*([^*]+)\*/,'<b>$1</b>');
-const pron=w=>`<p class="pr"><span class="ip" lang="en-fonipa">/${esc(PR[w][0])}/</span><span class="kn">${mark(PR[w][1])}</span></p>`;
+// The data keeps ˈ and ˌ before the syllable; the page shows them on the vowel, as Japanese dictionaries do: ˈ -> á, ˌ -> à.
+const onVowel=(s,w)=>{const r=s.replace(/([ˈˌ])([^ˈˌ aeiouæɑɔɝɪʊʌɛəɚ]*)([aeiouæɑɔɝɪʊʌɛəɚ])/g,(_,m,c,v)=>c+(v+(m=='ˈ'?'\u0301':'\u0300')).normalize('NFC'));if(/[ˈˌ]/.test(r))throw Error('stress mark without a vowel: '+w+' '+s);return r};
+const pron=w=>`<p class="pr"><span class="ip" lang="en-fonipa">/${esc(onVowel(PR[w][0],w))}/</span><span class="kn">${mark(PR[w][1])}</span></p>`;
 const drawn={};const pict=x=>{const s=fileOf(x[0]);if(!drawn[s]){drawn[s]=1;wr(`i/${s}.svg`,art(s,x[5]))}return s};
 const noPr=new Set();const N0=n=>n.toLocaleString();let used=new Set();
 for(const e of EX){
