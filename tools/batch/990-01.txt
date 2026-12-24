@@ -1,0 +1,93 @@
+by-law
+franchise
+petition
+foster
+density
+chronic
+bias
+structural	adje
+counsel	noun
+liability
+merit	noun/verb
+circulation	noun
+inclusive	adje
+portable	adje/noun
+prospective	adje
+substantially	adve
+tactic	noun
+carpenter	noun
+integral	adje
+voluntary	adje
+specification	noun
+affiliate
+offset
+intact
+viable
+organizational	adje
+fatigue	noun
+durable	adje/noun
+disruption
+apprentice	noun/verb
+module
+liable
+assemble	verb
+microwave	noun
+dominate	verb
+consult	verb
+regulate	verb
+hypothesis	noun
+expire	verb
+modification	noun
+explorer	noun
+prompt	adje/noun/verb
+fulfill	verb
+commute	verb
+recession	noun
+secondly	adve
+dismiss	verb
+arbitrary
+autonomous	adje
+economical	adje
+unfamiliar	adje
+hazardous	adje
+ample	adje
+hygiene	noun
+probable	adje
+stimulus
+supplier	noun
+faulty	adje
+plausible	adje
+translator	noun
+decoration	noun
+imply	verb
+organizer	noun
+premise	noun
+predecessor	noun
+reckless
+unprecedented
+postpone	verb
+prohibit	verb
+lecturer	noun
+audition	noun
+accord
+interpret	verb
+exhaust	noun/verb
+cumulative
+comfortably	adve
+evolve	verb
+beforehand	adve
+unavailable	adje
+staple	noun
+steer	verb
+neglect	noun
+curb
+knowledgeable	adje
+booklet	noun
+distributor	noun
+morale
+exclude	verb
+specify	verb
+duplicate	noun
+rug	noun
+attribute	noun/verb
+programmer	noun

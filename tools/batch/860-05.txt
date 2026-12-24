@@ -1,0 +1,96 @@
+perception	noun
+rival	noun
+mixture	noun
+grain	noun
+optional	adje
+desktop	noun
+certification	noun
+bankruptcy	noun
+attendance	noun
+verify
+seasonal	adje
+likewise	adve
+yield	verb
+exhibit	verb
+embrace	noun
+costly	adje
+entrepreneur	noun
+journalism	noun
+retreat	noun/verb
+barrier	noun
+tackle	verb
+stake	noun
+freight
+pad	noun
+nomination	noun
+suspicious	adje
+provision	noun
+peer	noun
+justify	verb
+inflation	noun
+paperwork	noun
+tuition	noun
+publicity	noun
+prospect	noun
+boundary
+consultant	noun
+keen	adje
+flexible	adje
+breach
+correspondence	noun
+elegant	adje
+flexibility	noun
+beneficial	adje
+variable
+seminar	noun
+rack	noun
+necessity	noun
+mentor	noun
+documentation
+dedication	noun
+compatible	adje
+interactive	adje
+voter	noun
+convert	verb
+promptly	adve
+verbal	adje
+import	verb
+pose	noun/verb
+ally	noun/verb
+pharmaceutical
+spouse
+spa	noun
+recommendation	noun
+servant	noun
+tender	adje
+informal	adje
+specialty	noun
+opt
+variation	noun
+gently	adve
+lengthy	adje
+optimistic	adje
+postal	adje
+rider	noun
+assess	verb
+assumption	noun
+obligation	noun
+capability	noun
+hint	noun
+conductor	noun
+gum	noun
+messenger	noun
+architectural
+neat	adje
+continental
+sketch	noun/verb
+accommodation	noun
+assure	verb
+deficit	noun
+indication
+presumably	adve
+presenter	noun
+dividend
+economist	noun
+drought	noun
+alter	verb

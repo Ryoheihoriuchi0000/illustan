@@ -1,0 +1,102 @@
+generator
+indirect	adje
+insist	verb
+reject	verb
+differ	verb
+buyer	noun
+uncertainty	noun
+vegetarian	adje/noun
+performer	noun
+charitable
+dull	adje
+circus	noun
+warn	verb
+tire	verb
+abandon	verb
+possess	verb
+probability	noun
+inconvenience
+vendor
+disk	noun
+depart	verb
+cancellation
+pause	noun/verb
+arrange	verb
+inspire	verb
+behave	verb
+firmly	adve
+propose	verb
+negotiate	verb
+fax	noun/verb
+calculation	noun
+favorable	adje
+antique	adje/noun
+construct	verb
+expose	verb
+adapt	verb
+farewell	noun
+characteristic	adje/noun
+delight	noun/verb
+fortunate	adje
+courier
+timely	adje
+tendency	noun
+scholar	noun
+stir	verb
+caller	noun
+defect
+payroll
+grill	noun/verb
+compliment	noun
+enrollment
+critic	noun
+sigh	noun/verb
+cough	noun/verb
+sidewalk	noun
+absorb	verb
+terrific	adje
+incoming
+locate	verb
+adviser	noun
+consequently	adve
+leap	noun/verb
+intern
+accomplishment
+convey	verb
+biography	noun
+monument	noun
+unclear	adje
+arise	verb
+bore	verb
+occupy	verb
+translate	verb
+unemployed	adje
+researcher	noun
+outline	noun/verb
+educate	verb
+gratitude	noun
+banquet
+vacancy	noun
+economically
+gossip	noun/verb
+trademark
+stare	verb
+glance	noun/verb
+irregular	adje
+gallon	noun
+necklace	noun
+conclude	verb
+historian	noun
+gesture	noun
+slope	noun
+unite	verb
+outdated
+cautious	adje
+counselor
+tasty	adje
+diagram	noun
+emerge	verb
+announcer
+consume	verb
+attachment	noun
+overwhelmed

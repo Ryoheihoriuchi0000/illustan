@@ -1,0 +1,108 @@
+soil	noun/verb
+assist	verb
+anger	noun
+rarely	adve
+designer	adje/noun
+newly	adve
+establishment	noun
+virus	noun
+ceremony	noun
+provider
+accessible	adje
+anytime
+nail	noun
+safely	adve
+illness	noun
+comfort	noun
+dramatic	adje
+minority	noun
+rail	noun
+promotion	noun
+realistic	adje
+conclusion	noun
+decline	noun/verb
+confirm	verb
+recall	noun/verb
+hire	verb
+sheet	noun
+forth	adve
+layer	noun
+poetry	noun
+pot	noun
+organic	adje
+warehouse
+overview
+vacuum
+subscribe
+preview
+layout
+meantime
+automobile
+lounge
+coupon
+shuttle
+inappropriate
+poorly
+memo
+hurricane
+overhead
+incomplete
+renewal
+yearly
+locker
+notify
+newsletter
+gasoline
+crane
+beverage
+attendant
+handbook
+vanilla
+fragile
+spokesperson
+cashier
+flyer
+lightweight
+stereo
+homemade
+buffet
+hallway
+timer
+unpaid
+paycheck
+overdue
+paperback
+unused
+hacker
+postage
+diner
+reopen
+coworker
+allergy
+pastry
+luncheon
+shorten
+restroom
+webpage
+broom
+footwear
+cookbook
+briefcase
+showroom
+hardworking
+homeowner
+boardroom
+wrinkle
+airfare
+congratulations
+checkup
+copier
+appetizer
+salespeople
+workbook
+hiker
+doorman
+stapler
+storeroom
+photocopier
+businessperson

@@ -1,0 +1,101 @@
+cartridge
+rainfall	noun
+distinguish	verb
+calculate	verb
+internship
+interrupt	verb
+unusually	adve
+fade	verb
+curtain	noun
+cosmetic
+professionally
+constitute	verb
+defective
+garment	noun
+activate
+dispatch
+willingness	noun
+analyze	verb
+cater
+calculator	noun
+accessory	noun
+entertain	verb
+dine
+parcel	noun
+sticker	noun
+popcorn	noun
+backpack	noun
+persuade	verb
+librarian	noun
+congratulate	verb
+bakery	noun
+accompany	verb
+pupil	noun
+competitor	noun
+undergo	verb
+checkout	noun
+salesman	noun
+disagreement	noun
+deluxe
+worthwhile	adje
+restrict	verb
+informative	adje
+mileage
+freelance
+pottery	noun
+surround	verb
+distribute	verb
+modify	verb
+hesitate	verb
+rewrite	verb
+participant	noun
+negotiation	noun
+subscriber
+abundant	adje
+memorandum
+attach	verb
+commuter
+reproduce	verb
+tile	noun
+whisper	noun/verb
+voucher
+planner
+evenly	adve
+resemble	verb
+relocate
+questionnaire	noun
+auditorium
+careless	adje
+obstacle	noun
+accuse	verb
+limitation	noun
+attain	verb
+appoint	verb
+reviewer
+login
+emphasize	verb
+expiration
+erase
+disappoint	verb
+govern	verb
+postcard	noun
+introductory
+adapter
+tuna	noun
+advertise	verb
+remark	noun/verb
+assign	verb
+designate
+projector
+simplify	verb
+cushion	noun
+mosquito	noun
+symptom	noun
+thirst	noun/verb
+similarity	noun
+shareholder
+classify	verb
+teller	noun
+heater	noun
+relocation
+stripe	noun

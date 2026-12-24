@@ -1,0 +1,93 @@
+contradiction	noun
+disconnect	verb
+interpreter	noun
+unauthorized	adje
+ambiguous	adje
+pharmacist	noun
+environmentally	adve
+hesitation	noun
+implication	noun
+lucrative	adje
+instruct	verb
+excursion	noun
+itinerary	noun
+housekeeper	noun
+incur	verb
+chilly	adje
+getaway	noun
+mitigate
+compile	verb
+unreliable	adje
+devote	verb
+malfunction	verb
+listener	noun
+alleviate	verb
+turmoil	noun
+collaborate	verb
+infer	verb
+repetition	noun
+correspond	verb
+resilient	adje
+tedious	adje
+coincide	verb
+lapse	noun/verb
+skim	verb
+electrician	noun
+concise
+candid	adje
+pinnacle	noun
+spreadsheet	noun
+prescribe	verb
+contingency
+inadvertently
+discreet
+stale
+stringent	adje
+sauna	noun
+elevate	verb
+soar	verb
+compute	verb
+insure
+embark	verb
+daunting	adje
+ominous
+counterfeit
+hinder	verb
+intermittent
+discard	verb
+exemplary
+impartial	adje
+reassure	verb
+eclectic	adje/noun
+immaculate
+setback	noun
+illogical
+dependable	adje
+enthusiastically	adve
+pertinent	adje
+conspicuous
+revert
+unload	verb
+erratic
+vigilant
+generalization	noun
+adept	adje/noun
+automate	verb
+forfeit	verb
+electronically	adve
+broaden	verb
+stagnant
+seamless
+skateboard	noun
+amuse	verb
+drawback	noun
+signify	verb
+acclaim
+ascertain
+renown	noun
+constraint	noun
+withhold
+encompass	verb
+precarious
+remuneration
+habitual

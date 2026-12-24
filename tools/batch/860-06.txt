@@ -1,0 +1,96 @@
+withdraw	verb
+detect	verb
+adequate	adje
+banker	noun
+indicator
+archive
+enhance	verb
+cope	verb
+immigrant	noun
+collector	noun
+exotic	adje
+superb	adje
+elect	verb
+analyst	noun
+supplement	noun
+reasonably	adve
+packet	noun
+cooperate	verb
+individually
+dimension	noun
+equation	noun
+complexity	noun
+extract	noun/verb
+retailer	noun
+reliability
+irrelevant
+sail	verb
+evaluate	verb
+wipe	verb
+theoretical
+patron	noun
+vacant	adje
+suburb	noun
+clarify	verb
+institutional
+projection	noun
+expectation	noun
+infant	noun
+clause	noun
+cluster
+applicant	noun
+advancement	noun
+alternatively	adve
+colleague	noun
+manufacture	noun/verb
+refugee	noun
+compelling
+delegate	noun
+tray	noun
+merge	verb
+compensate	verb
+sweep	verb
+incentive	noun
+resign	verb
+microphone	noun
+turnover
+humidity
+employ	verb
+investor	noun
+dramatically	adve
+inspect	verb
+distract	verb
+hourly	adje
+unsure	adje
+sharply	adve
+automotive
+threaten	verb
+desirable	adje
+prestigious	adje
+underway
+interfere	verb
+sustain	verb
+reinforce	verb
+insufficient	adje
+impose	verb
+illustration	noun
+exceed	verb
+competent	adje
+manuscript
+subsidiary
+seldom	adve
+pedestrian	adje/noun
+bankrupt	verb
+relieve	verb
+intersection	noun
+hospitality	noun
+catalog	noun
+authorization
+ideally	adve
+reluctant	adje
+comprehension	noun
+salon	noun
+recruit	verb
+adverse	adje
+exemption
+takeover

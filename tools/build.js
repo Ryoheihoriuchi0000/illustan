@@ -1,0 +1,23 @@
+// node tools/build.js [outDir]  -> static site. Only batches that exist in data/ are published.
+const fs=require('fs'),path=require('path');const {svg}=require('./kit');
+const OUT=process.argv[2]||'site',D=__dirname+'/../data';fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT+'/i',{recursive:true});
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),slug=w=>w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const LV=[[500,'500点','基礎の単語'],[600,'600点','よく出る単語'],[730,'730点','仕事の単語'],[860,'860点','差がつく単語'],[990,'990点','満点を狙う単語']];
+const B={};for(const f of fs.readdirSync(D).filter(f=>/^\d+-\d+\.js$/.test(f)).sort()){const[l,n]=f.slice(0,-3).split('-');(B[l]??=[]).push({n:+n,d:require(path.resolve(D,f))})}
+const seen={};const fileOf=w=>{const s=slug(w);if(seen[s]&&seen[s]!=w)throw Error('slug clash '+w);seen[s]=w;return s};
+const css=fs.readFileSync(__dirname+'/style.css','utf8');fs.writeFileSync(OUT+'/style.css',css);
+const total=Object.values(B).flat().reduce((a,b)=>a+b.d.length,0);
+const page=(up,title,desc,body)=>`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}"><link rel="icon" href="${up}i/unwavering.svg"><link rel="stylesheet" href="${up}style.css"></head><body><header><a class="logo" href="${up}./">illustan</a><nav aria-label="点数">${LV.filter(([l])=>B[l]).map(([l])=>`<a href="${up}${l}/">${l}</a>`).join('')}</nav></header><main>${body}</main><footer><p>点数の分け方は目安です。ETS が公表している点数と CEFR の対応を軸に、CEFR-J Wordlist の級と、英語全体・TOEIC 教材での出やすさから決めています。</p><p>単語の選定：<a href="https://www.newgeneralservicelist.com/">New General Service List 1.2、TOEIC Service List 1.2</a>（Browne, C., Culligan, B., and Phillips, J.、CC BY-SA 4.0）。級：『CEFR-J Wordlist Version 1.5』東京外国語大学投野由紀夫研究室、Octanove Vocabulary Profile C1/C2（CC BY-SA 4.0）。単語表は CC BY-SA 4.0 で公開しています。</p><p>TOEIC is a registered trademark of ETS. This website is not endorsed or approved by ETS.<br>TOEIC は ETS の登録商標です。このサイトは ETS の承認を受けたものではありません。</p></footer></body></html>`;
+const wr=(f,s)=>{fs.mkdirSync(path.dirname(OUT+'/'+f),{recursive:true});fs.writeFileSync(OUT+'/'+f,s)};
+const mark=s=>esc(s).replace(/\*([^*]+)\*/,'<b>$1</b>');
+let first={};
+for(const[l,name,sub]of LV){const bs=B[l];if(!bs)continue;let no=0;
+ bs.forEach((b,i)=>{const from=no+1;const cards=b.d.map(([w,pos,ja,en,tr,a])=>{no++;const s=fileOf(w);wr(`i/${s}.svg`,svg(a()));return`<li id="${s}"><img src="../../i/${s}.svg" alt="" width="600" height="600" loading="${no-from<6?'eager':'lazy'}"><div><h2 lang="en">${esc(w)}</h2><p class="ja"><span>${pos}</span>${esc(ja)}</p><p class="en" lang="en">${mark(en)}</p><p class="tr">${esc(tr)}</p></div></li>`}).join('');b.from=from;b.to=no;
+ const go=(x,t)=>x?`<a href="../${x.n}/">${t}</a>`:'<span></span>';
+ wr(`${l}/${b.n}/index.html`,page('../../',`${name} ${from}〜${no} | illustan`,`TOEIC ${name}レベルの英単語をイラストと例文で。`,`<p class="crumb"><a href="../">${name}</a></p><h1>${name}　${from}〜${no}</h1><ol class="cards">${cards}</ol><div class="pn">${go(bs[i-1],'前の回')}${go(bs[i+1],'次の回')}</div>`))});
+ first[l]=no;
+ const pic=(b,n)=>b.d.filter((_,i)=>i%Math.floor(b.d.length/n)==0).slice(0,n).map(x=>`<img src="../i/${slug(x[0])}.svg" alt="" width="600" height="600" loading="lazy">`).join('');
+ wr(`${l}/index.html`,page('../',`${name}の単語 | illustan`,`TOEIC ${name}レベルの英単語 ${no}語。`,`<h1>${name}　${sub}</h1><p class="lead">${no}語</p><ul class="sets">${bs.map(b=>`<li><a href="${b.n}/"><strong>${b.from}〜${b.to}</strong><span class="pics">${pic(b,4)}</span><span class="ws" lang="en">${b.d.slice(0,4).map(x=>esc(x[0])).join(', ')} …</span></a></li>`).join('')}</ul>`))}
+wr('index.html',page('','illustan | TOEIC 単語をイラストで覚える','TOEIC の英単語を、点数ごとに簡単なイラストと例文で覚えるサイトです。',`<h1>TOEIC 単語をイラストで覚える</h1><p class="lead">全${total.toLocaleString()}語、すべてイラストと例文付き</p><ul class="levels">${LV.map(([l,n,s])=>{const b=B[l];if(!b)return`<li class="off"><div><strong>${n}</strong><span>${s}</span><em>準備中</em></div></li>`;const xs=b.flatMap(x=>x.d);return`<li><a href="${l}/"><div><strong>${n}</strong><span>${s}</span><em>${first[l]}語</em></div><span class="pics">${[.13,.37,.62].map(q=>xs[Math.floor(xs.length*q)]).map(x=>`<img src="i/${slug(x[0])}.svg" alt="" width="600" height="600">`).join('')}</span></a></li>`}).join('')}</ul>`));
+if(!fs.existsSync(OUT+'/i/unwavering.svg'))wr('i/unwavering.svg',svg(require(D+'/sample.js').find(x=>x[0]=='unwavering')[5]()));
+wr('.nojekyll','');if(process.env.CNAME)wr('CNAME',process.env.CNAME+'\n');console.log(total,'words ->',OUT);

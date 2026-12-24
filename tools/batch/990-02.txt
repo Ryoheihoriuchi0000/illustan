@@ -1,0 +1,94 @@
+restriction	noun
+reckon	verb
+adhere	verb
+satisfactory	adje
+approximate	adje
+imperative	adje/noun
+transmit	verb
+violate	verb
+bind	verb
+icy	adje
+await	verb
+refresh	noun/verb
+retrieve	verb
+thrill	noun
+relaxation	noun
+undertake	verb
+anticipate	verb
+firstly	adve
+equip	verb
+conveniently	adve
+debit	noun/verb
+induction	noun
+integrate	verb
+perceive	verb
+volatile
+brochure	noun
+trainee	noun
+deduction	noun
+microscope	noun
+foreman	noun
+browse	verb
+illustrate	verb
+enroll	verb
+descriptive	adje
+disrupt	verb
+rehearsal	noun
+stain	noun/verb
+gaze	noun
+acclaimed
+overlook	verb
+tailor	noun/verb
+troop	noun
+contradict	verb
+appliance	noun
+inquire	verb
+fixture	noun
+suspend	verb
+unanimous
+rigorous
+authorize	verb
+accumulate	verb
+daytime	noun
+cite	verb
+stimulate	verb
+imminent
+proprietary	adje
+vibrant
+flaw	noun
+query	noun/verb
+drastically
+circumstance	noun
+wed	verb
+versatile	adje
+trivial	adje
+spacious	adje
+conform	verb
+disgust
+reconsider	verb
+formidable	adje
+explanatory	adje
+complimentary	adje
+gardener	noun
+clap	verb
+needy	adje
+endorse	verb
+comprise	verb
+invoice	noun
+supervise	verb
+plumber	noun
+decorate	verb
+urgently	adve
+abide
+perpetual
+oversee	verb
+isolate	verb
+prolific	adje
+evacuate	verb
+grin	noun
+overhaul
+redundant	adje
+inference	noun
+refinery	noun
+contagious
+liaison	noun
