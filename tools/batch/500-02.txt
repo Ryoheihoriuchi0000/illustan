@@ -49,7 +49,7 @@ control	noun/verb
 office	noun
 food	noun
 body	noun
-TRUE	adje
+true	adje
 death	noun
 guy	noun
 south	adje/adve/noun
