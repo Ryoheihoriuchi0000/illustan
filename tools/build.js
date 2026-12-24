@@ -5,7 +5,10 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),slug=w=>w=='résumé'?
 const LV=[[500,'500点','基礎の単語'],[600,'600点','よく出る単語'],[730,'730点','仕事の単語'],[860,'860点','差がつく単語'],[990,'990点','満点を狙う単語']];
 // Only files known to git are published, so half-written batches never go out.
 const tracked=require('child_process').execSync('git ls-files data',{cwd:__dirname+'/..'}).toString().split('\n').map(f=>path.basename(f));
-const art=(s,a)=>fs.existsSync(`${D}/art/${s}.svg`)?fs.readFileSync(`${D}/art/${s}.svg`,'utf8'):svg(a());
+// data/fit.json (made by tools/fit.js) holds a wider frame for pictures that run past the edge.
+const fit=fs.existsSync(D+'/fit.json')?require(D+'/fit.json'):{};const fitBySlug=Object.fromEntries(Object.entries(fit).map(([w,v])=>[slug(w),v]));
+const frame=(s,t)=>{const v=fitBySlug[s];return v?t.replace('viewBox="0 0 600 600"',`viewBox="${v[0]} ${v[1]} ${v[2]} ${v[2]}"`).replace('<rect width="600" height="600"',`<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[2]}"`):t};
+const art=(s,a)=>fs.existsSync(`${D}/art/${s}.svg`)?fs.readFileSync(`${D}/art/${s}.svg`,'utf8'):frame(s,svg(a()));
 const fixed=require(D+'/fixed.js');const B={};for(const f of tracked.filter(f=>/^\d+-\d+\.js$/.test(f)).sort()){const[l,n]=f.slice(0,-3).split('-');(B[l]??=[]).push({n:+n,d:require(path.resolve(D,f)).map(x=>fixed[x[0]]?[x[0],...fixed[x[0]],x[5]]:x)})}
 const seen={};const fileOf=w=>{const s=slug(w);if(seen[s]&&seen[s]!=w)throw Error('slug clash '+w);seen[s]=w;return s};
 const css=fs.readFileSync(__dirname+'/style.css','utf8');fs.writeFileSync(OUT+'/style.css',css);

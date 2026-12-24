@@ -2,6 +2,7 @@
 # Build and push the site to gh-pages (one commit per publish, history kept).
 set -e
 cd "$(dirname "$0")/.."
+node tools/fit.js
 CNAME=illustan.artemisapp.fyi node tools/build.js site
 W=$(mktemp -d); git fetch -q origin +gh-pages:refs/remotes/origin/gh-pages 2>/dev/null && git worktree add -q "$W" -B gh-pages origin/gh-pages || git worktree add -q --orphan -b gh-pages "$W"
 find "$W" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
