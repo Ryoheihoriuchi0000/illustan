@@ -36,4 +36,6 @@ One idea per picture, 2–5 elements, big (fill x 50–550, y 60–510). No tiny
 2. Write the whole file (write tool, in 2–3 parts if long). Keep art code short: usually 40–140 characters.
 3. `node tools/check.js data/<batch>.js` until it exits clean.
 4. `node tools/sheet.js data/<batch>.js` and look at every PNG it prints. Fix pictures that are wrong, cut off, tiny, colliding, or that would not help someone guess the word. Look again only at the fixed ranges (`node tools/sheet.js data/<batch>.js 30 60`).
+Render sheets into your own folder: `OUT=/tmp/sheets/<batch> node tools/sheet.js data/<batch>.js`. Other people work in parallel, so put helper scripts in your own subfolder too.
+Translate He/She as 彼/彼女 or leave it out, never その人.
 Only touch your own data file. No git commands. Do not edit the kit; use raw `p()` for missing things.
