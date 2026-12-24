@@ -11,7 +11,8 @@ const seen={};const fileOf=w=>{const s=slug(w);if(seen[s]&&seen[s]!=w)throw Erro
 const css=fs.readFileSync(__dirname+'/style.css','utf8');fs.writeFileSync(OUT+'/style.css',css);
 const total=Object.values(B).flat().reduce((a,b)=>a+b.d.length,0);
 const page=(up,title,desc,body)=>`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}"><link rel="icon" href="${up}i/unwavering.svg"><link rel="stylesheet" href="${up}style.css"></head><body><header><a class="logo" href="${up}./">illustan</a><nav aria-label="点数">${LV.filter(([l])=>B[l]).map(([l])=>`<a href="${up}${l}/">${l}</a>`).join('')}</nav></header><main>${body}</main><footer><p>点数の分け方は目安です。ETS が公表している点数と CEFR の対応を軸に、CEFR-J Wordlist の級と、英語全体・TOEIC 教材での出やすさから決めています。</p><p>単語の選定：<a href="https://www.newgeneralservicelist.com/">New General Service List 1.2、TOEIC Service List 1.2</a>（Browne, C., Culligan, B., and Phillips, J.、CC BY-SA 4.0）。級：『CEFR-J Wordlist Version 1.5』東京外国語大学投野由紀夫研究室、Octanove Vocabulary Profile C1/C2（CC BY-SA 4.0）。単語表は CC BY-SA 4.0 で公開しています。</p><p>TOEIC is a registered trademark of ETS. This website is not endorsed or approved by ETS.<br>TOEIC は ETS の登録商標です。このサイトは ETS の承認を受けたものではありません。</p></footer></body></html>`;
-const wr=(f,s)=>{fs.mkdirSync(path.dirname(OUT+'/'+f),{recursive:true});fs.writeFileSync(OUT+'/'+f,s)};
+// A repeated attribute makes the browser refuse the whole SVG file, so stop the build.
+const wr=(f,s)=>{if(f.endsWith('.svg'))for(const t of s.match(/<[a-z][^>]*>/gi)){const n=[...t.matchAll(/\s([\w:-]+)="/g)].map(m=>m[1]);if(new Set(n).size<n.length)throw Error(f+' repeated attribute '+t)}fs.mkdirSync(path.dirname(OUT+'/'+f),{recursive:true});fs.writeFileSync(OUT+'/'+f,s)};
 const mark=s=>esc(s).replace(/\*([^*]+)\*/,'<b>$1</b>');
 let first={};
 for(const[l,name,sub]of LV){const bs=B[l];if(!bs)continue;let no=0;
