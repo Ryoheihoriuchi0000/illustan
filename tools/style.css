@@ -86,3 +86,10 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .ox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 #_test .ox button{font-size:28px;line-height:1;min-height:64px}
 .mh{margin-top:32px;font-size:20px}
+.fl{flex-wrap:wrap;gap:4px 20px}
+.fl a{font-size:13px}
+.doc{max-width:42em}
+.doc h2{font-size:18px;margin:28px 0 6px}
+.doc p{margin:0 0 10px}
+.doc ul{list-style:disc;padding-left:1.4em;margin:0 0 10px}
+.doc h1{margin-bottom:12px}
