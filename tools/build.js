@@ -66,3 +66,4 @@ for(const[d,t,h]of DOC)wr(d+'/index.html',page('../',`${t} | illustan`,`illustan
 wr('wordlist.csv','\ufeffword,'+EX.map(e=>e.n).join(',')+'\n'+Object.entries(ROW).map(([w,o])=>[w,...EX.map(e=>o[e.n]||'')].join(',')).join('\n')+'\n');
 if(!drawn.unwavering)wr('i/unwavering.svg',art('unwavering'));
 fs.copyFileSync(D+'/CMUDICT-LICENSE.txt',OUT+'/cmudict-license.txt');wr('.nojekyll','');if(process.env.CNAME)wr('CNAME',process.env.CNAME+'\n');console.log(used.size,'entries ->',OUT);
+require('./sitemap')(OUT);
