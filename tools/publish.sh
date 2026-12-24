@@ -11,6 +11,6 @@ find "$W" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -a site/. "$W"/; cd "$W"; git add -A
 git commit -qm "${1:-サイトを更新}
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HeugrpJ9zqLZ9shESm8ogL" || { echo nochange; }
 git push -q -u origin gh-pages; cd - >/dev/null; git worktree remove --force "$W"; git branch -D gh-pages -q; echo published
