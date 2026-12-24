@@ -50,3 +50,39 @@ footer{border-top:3px solid #111;padding:24px max(16px,calc((100vw - 1120px)/2 +
 footer p{margin:0 0 12px;max-width:75ch}
 @media(min-width:760px){html{scroll-padding-top:76px}header{display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 1120px)/2 + 16px))}.logo{padding:0}.tabs{border:0}.tabs a{font-size:15px;padding:17px 12px}.lv{border:0;max-width:1120px;margin:14px auto -14px;padding:0 8px}.lv a{flex:none;padding:4px 10px}.levels a{grid-template-columns:1fr 420px;align-items:center}.cards li{grid-template-columns:minmax(0,1fr) 150px}}
 .sec{margin-top:40px;padding-top:20px;border-top:3px solid #111}
+.pr{display:flex;flex-wrap:wrap;column-gap:10px;font-size:14px;line-height:1.5}
+.ip{font-family:Arial,"Helvetica Neue",sans-serif}
+.kn b{font-weight:900}
+.tb{display:inline-block;margin-top:12px;border:3px solid #111;border-radius:12px;padding:8px 26px;font-weight:700;text-decoration:none}
+.tb:hover{background:#111;color:#fff}
+.testing>:not(#_test){display:none}
+#_test{max-width:520px;margin:0 auto}
+#_test :is(h1,h2):focus{outline:0}
+#_test button{font:inherit;font-weight:700;color:#111;background:#fff;border:3px solid #111;border-radius:12px;cursor:pointer;width:100%;min-height:52px;padding:8px 14px}
+#_test button:focus-visible,.pick input:focus-visible+span{outline:3px solid #111;outline-offset:3px}
+#_test .go{background:#111;color:#fff;margin-top:20px}
+fieldset{border:0;margin:24px 0 0;padding:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick input{position:absolute;opacity:0}
+.pick span{display:block;text-align:center;font-weight:700;border:3px solid #111;border-radius:12px;padding:10px;cursor:pointer}
+.pick :checked+span{background:#111;color:#fff}
+.end{margin:28px 0 0;text-align:center}
+.no{margin:0 0 8px;font-weight:700;font-variant-numeric:tabular-nums}
+.q:not(.nopic){display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:center}
+.q h2{font-size:32px}
+.q .pr{margin:4px 0 0;font-size:16px}
+.a{margin-top:18px}
+#_test .c{display:flex;align-items:center;gap:10px;text-align:left;margin-top:10px}
+.c i{font-style:normal;flex:none;width:1.2em;text-align:center}
+.c:disabled{cursor:default}
+#_test .c:disabled:not(.ok,.ng){border-color:#999;color:#666}
+#_test .ok{background:#111;color:#fff}
+#_test .ng{border-style:dashed}
+.ans{font-size:22px;font-weight:700;margin:0}
+.a .tr,.a .en{margin-bottom:0}
+.a .tr{margin-top:0}
+.a .c+.en{margin-top:16px!important}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+#_test .ox button{font-size:28px;line-height:1;min-height:64px}
+.mh{margin-top:32px;font-size:20px}
