@@ -6,7 +6,7 @@ const LV=[[500,'500点','基礎の単語'],[600,'600点','よく出る単語'],[
 // Only files known to git are published, so half-written batches never go out.
 const tracked=require('child_process').execSync('git ls-files data',{cwd:__dirname+'/..'}).toString().split('\n').map(f=>path.basename(f));
 const art=(s,a)=>fs.existsSync(`${D}/art/${s}.svg`)?fs.readFileSync(`${D}/art/${s}.svg`,'utf8'):svg(a());
-const B={};for(const f of tracked.filter(f=>/^\d+-\d+\.js$/.test(f)).sort()){const[l,n]=f.slice(0,-3).split('-');(B[l]??=[]).push({n:+n,d:require(path.resolve(D,f))})}
+const fixed=require(D+'/fixed.js');const B={};for(const f of tracked.filter(f=>/^\d+-\d+\.js$/.test(f)).sort()){const[l,n]=f.slice(0,-3).split('-');(B[l]??=[]).push({n:+n,d:require(path.resolve(D,f)).map(x=>fixed[x[0]]?[x[0],...fixed[x[0]],x[5]]:x)})}
 const seen={};const fileOf=w=>{const s=slug(w);if(seen[s]&&seen[s]!=w)throw Error('slug clash '+w);seen[s]=w;return s};
 const css=fs.readFileSync(__dirname+'/style.css','utf8');fs.writeFileSync(OUT+'/style.css',css);
 const total=Object.values(B).flat().reduce((a,b)=>a+b.d.length,0);
