@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600"><title>unwavering</title><rect width="600" height="600" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 510H550"/>
+<circle cx="240" cy="172" r="50"/><path d="M240 222V380M240 380L200 510M240 380L280 510M240 258L186 312L240 336M240 258L294 312L240 336"/>
+<path d="M214 158L230 163M266 158L250 163M228 194H252" stroke-width="7"/><circle cx="224" cy="174" r="5" fill="#111" stroke="none"/><circle cx="256" cy="174" r="5" fill="#111" stroke="none"/>
+<path d="M400 510Q396 380 462 316" stroke-width="16"/>
+<path d="M462 316Q500 250 568 268Q510 272 462 316ZM462 316Q520 284 578 326Q516 312 462 316ZM462 316Q524 326 548 386Q506 340 462 316ZM462 316Q490 350 484 404Q466 360 462 316Z" fill="#111" stroke-width="6"/>
+<g stroke-width="7"><path d="M50 120H140Q172 120 172 94T146 70M50 250H140M60 380H140Q170 380 170 406T144 430M340 130H480M340 200H420"/></g></g></svg>
