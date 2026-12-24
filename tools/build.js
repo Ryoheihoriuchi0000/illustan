@@ -15,7 +15,7 @@ const wr=(f,s)=>{fs.mkdirSync(path.dirname(OUT+'/'+f),{recursive:true});fs.write
 const mark=s=>esc(s).replace(/\*([^*]+)\*/,'<b>$1</b>');
 let first={};
 for(const[l,name,sub]of LV){const bs=B[l];if(!bs)continue;let no=0;
- bs.forEach((b,i)=>{const from=no+1;const cards=b.d.map(([w,pos,ja,en,tr,a])=>{no++;const s=fileOf(w);wr(`i/${s}.svg`,art(s,a));return`<li id="${s}"><img src="../../i/${s}.svg" alt="" width="600" height="600" loading="${no-from<6?'eager':'lazy'}"><div><h2 lang="en">${esc(w)}</h2><p class="ja"><span>${pos}</span>${esc(ja)}</p><p class="en" lang="en">${mark(en)}</p><p class="tr">${esc(tr)}</p></div></li>`}).join('');b.from=from;b.to=no;
+ bs.forEach((b,i)=>{const from=no+1;const cards=b.d.map(([w,pos,ja,en,tr,a])=>{no++;const s=fileOf(w);wr(`i/${s}.svg`,art(s,a));return`<li id="${s}"><img src="../../i/${s}.svg" alt="" width="600" height="600" loading="${no-from<6?'eager':'lazy'}"><div><h2 lang="en">${esc(w)}</h2><p class="ja"><span>${pos}</span>${esc(ja.replace(/；/g,'、').replace(/～/g,'〜'))}</p><p class="en" lang="en">${mark(en)}</p><p class="tr">${esc(tr)}</p></div></li>`}).join('');b.from=from;b.to=no;
  const go=(x,t)=>x?`<a href="../${x.n}/">${t}</a>`:'<span></span>';
  wr(`${l}/${b.n}/index.html`,page('../../',`${name} ${from}〜${no} | illustan`,`TOEIC ${name}レベルの英単語をイラストと例文で。`,`<p class="crumb"><a href="../">${name}</a></p><h1>${name}　${from}〜${no}</h1><ol class="cards">${cards}</ol><div class="pn">${go(bs[i-1],'前の回')}${go(bs[i+1],'次の回')}</div>`))});
  first[l]=no;
