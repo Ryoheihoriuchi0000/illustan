@@ -1,0 +1,88 @@
+ring a bell	動
+run after	動
+run for	動
+run over	動
+save one's life	動
+search for	動
+see to	動
+see through	動
+send for	動
+separate A from B	動
+set off	動
+set out	動
+settle down	動
+share A with B	動
+show off	動
+shut up	動
+sit up	動
+sleep in	動
+sleep on it	動
+speak ill of	動
+speak out	動
+speak up	動
+stand by	動
+stand in line	動
+stand up for	動
+start over	動
+stay away from	動
+stick to	動
+succeed in	動
+take a chance	動
+take a nap	動
+take after	動
+take away	動
+take back	動
+take down	動
+take in	動
+take one's time	動
+take one's place	動
+take one's temperature	動
+take to	動
+take pride in	動
+take the place of	動
+talk back	動
+tear down	動
+tell a lie	動
+tell A from B	動
+tell the truth	動
+think over	動
+think twice	動
+tidy up	動
+turn down	動
+turn into	動
+turn A into B	動
+turn out	動
+turn over	動
+turn up	動
+use up	動
+wait in line	動
+wake A up	動
+warm up	動
+wash away	動
+watch out	動
+wear out	動
+win or lose	動
+wish for	動
+work for	動
+a crowd of	形
+a group of	形
+a pile of	形
+a quarter of	形
+a set of	形
+dozens of	形
+quite a few	形
+no more than	形
+not a little	形
+only a few	形
+only a little	形
+far away	形
+out of breath	形
+in danger	形
+in need	形
+in shape	形
+in good health	形
+in trouble	形
+on fire	形
+on strike	形
+under age	形
+above all	副

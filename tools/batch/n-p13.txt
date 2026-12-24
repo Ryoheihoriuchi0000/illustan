@@ -1,0 +1,88 @@
+think highly of	動
+think little of	動
+throw up	動
+tie up	動
+translate A into B	動
+triumph over	動
+turn a blind eye to	動
+turn to	動
+turn one's back on	動
+turn the tables	動
+vote for	動
+wear off	動
+weigh on	動
+wipe out	動
+wonder at	動
+work wonders	動
+yield to	動
+yearn for	動
+all but	形
+anything but	形
+as good as	形
+beside the point	形
+beyond description	形
+beyond repair	形
+down to earth	形
+few and far between	形
+free from	形
+in bloom	形
+in question	形
+in ruins	形
+in tears	形
+next to nothing	形
+no better than	形
+nothing but	形
+of importance	形
+of use	形
+of no use	形
+off duty	形
+on edge	形
+on the decline	形
+on the increase	形
+on the verge of	形
+out of control	形
+out of place	形
+out of reach	形
+out of sight	形
+second to	形
+short on	形
+under the weather	形
+up to no good	形
+worthy of	形
+at war	形
+at peace	形
+on trial	形
+in power	形
+in poverty	形
+at large	形
+in vogue	形
+on the run	形
+out of fashion	形
+out of work	形
+out of tune	形
+out of the blue	形
+past one's prime	形
+against one's will	副
+all in all	副
+all told	副
+as a last resort	副
+as a whole	副
+as is often the case	副
+as it is	副
+as it were	副
+at a distance	副
+at a glance	副
+at all costs	副
+at dawn	副
+at full speed	副
+at one's best	副
+at one's disposal	副
+at one's own risk	副
+at the mercy of	副
+at the peak of	副
+at the turn of the century	副
+at will	副
+behind one's back	副
+behind the scenes	副
+beyond doubt	副
+by leaps and bounds	副

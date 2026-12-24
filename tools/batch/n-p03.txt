@@ -1,0 +1,88 @@
+in a hurry	副
+in the end	副
+just now	副
+last night	副
+the day before yesterday	副
+the day after tomorrow	副
+the other day	副
+more and more	副
+more than	副
+less than	副
+not at all	副
+on foot	副
+on the left	副
+on the right	副
+on weekends	副
+once a week	副
+once upon a time	副
+one day	副
+one another	副
+side by side	副
+step by step	副
+some day	副
+these days	副
+this way	副
+too A to B	副
+A enough to B	副
+very much	副
+what time	副
+how many	副
+how much	副
+how long	副
+how far	副
+how old	副
+how often	副
+on the phone	副
+on the Internet	副
+by bus	副
+by oneself	副
+for free	副
+so A that B	副
+like this	副
+as A as B	副
+not as A as B	副
+between A and B	前
+across from	前
+close to	前
+far from	前
+outside of	前
+inside of	前
+up and down	前
+on the way to	前
+around the corner	前
+from morning till night	前
+here you are	間
+you're welcome	間
+excuse me	間
+good luck	間
+good job	間
+see you later	間
+have a nice day	間
+nice to meet you	間
+how about	間
+what about	間
+why don't you	間
+let's see	間
+that's right	間
+that's too bad	間
+no problem	間
+don't worry	間
+I'm sorry	間
+I see	間
+what's wrong	間
+how are you	間
+of course not	間
+may I help you	間
+shall we	間
+can I	間
+will you	間
+happy birthday	間
+Merry Christmas	間
+welcome to	間
+long time no see	間
+me too	間
+what's up	間
+come on	間
+agree to	動
+apologize to	動
+apologize for	動

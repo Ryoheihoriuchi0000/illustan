@@ -1,0 +1,88 @@
+have breakfast	動
+go to bed	動
+go to school	動
+go home	動
+come home	動
+come from	動
+come in	動
+sit down	動
+stand up	動
+take a bath	動
+take a shower	動
+take a walk	動
+take a bus	動
+take a trip	動
+wash one's hands	動
+brush one's teeth	動
+do one's homework	動
+do the dishes	動
+do the laundry	動
+play catch	動
+watch TV	動
+listen carefully	動
+look out	動
+look around	動
+look back	動
+get home	動
+get in	動
+get back	動
+get well	動
+get married	動
+get angry	動
+get together	動
+go shopping	動
+go swimming	動
+go for a walk	動
+go to work	動
+go away	動
+go down	動
+go up	動
+go back	動
+go straight	動
+turn left	動
+turn right	動
+be from	動
+be born	動
+be in the hospital	動
+be good for	動
+be bad for	動
+be fond of	動
+be absent from	動
+be over	動
+be glad to	動
+be sorry for	動
+be kind to	動
+be ready to	動
+have a cold	動
+have a headache	動
+have a party	動
+have fun	動
+have a look	動
+have no idea	動
+have lunch	動
+have been to	動
+don't have to	動
+want to	動
+need to	動
+try to	動
+like to	動
+say hello to	動
+say goodbye to	動
+talk about	動
+talk to	動
+talk with	動
+speak to	動
+tell A to B	動
+ask A to B	動
+help A with B	動
+give A a call	動
+show A to B	動
+write to	動
+write back	動
+think about	動
+laugh at	動
+smile at	動
+run away	動
+walk around	動
+fall down	動
+fall asleep	動

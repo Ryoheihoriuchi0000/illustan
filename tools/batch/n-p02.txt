@@ -1,0 +1,88 @@
+cut down	動
+put down	動
+put A in B	動
+stay up late	動
+stay home	動
+stay with	動
+stay at	動
+leave for	動
+say to oneself	動
+introduce oneself	動
+enjoy oneself	動
+make a speech	動
+make tea	動
+make noise	動
+make a wish	動
+see a doctor	動
+see off	動
+send A to B	動
+be made of	動
+be made in	動
+be covered with	動
+be surprised at	動
+be excited about	動
+be scared of	動
+move to	動
+knock on	動
+win a prize	動
+worry about	動
+travel abroad	動
+study abroad	動
+had better	動
+be in trouble	動
+change trains	動
+catch a cold	動
+catch a train	動
+a glass of	形
+a cup of	形
+a slice of	形
+a bottle of	形
+a sheet of	形
+a bag of	形
+a few	形
+a little	形
+a bit of	形
+lots of	形
+hundreds of	形
+thousands of	形
+some of	形
+most of	形
+one of	形
+all kinds of	形
+each of	形
+a member of	形
+the same as	形
+the other	形
+another cup of	形
+a lot	副
+after school	副
+after a while	副
+all day	副
+all night	副
+all year round	副
+all over the world	副
+all the time	副
+all together	副
+again and again	副
+at home	副
+at school	副
+at work	副
+at night	副
+at noon	副
+at that time	副
+at the bottom of	副
+every day	副
+every other day	副
+day after day	副
+every time	副
+first of all	副
+for a long time	副
+from A to B	副
+here and there	副
+over there	副
+in the morning	副
+in the evening	副
+in the afternoon	副
+in the future	副
+in the past	副
+in those days	副
