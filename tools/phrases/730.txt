@@ -1,0 +1,143 @@
+on behalf of	前
+in terms of	前
+in response to	前
+in favor of	前
+in exchange for	前
+in honor of	前
+in place of	前
+in the event of	前
+with regard to	前
+as of	前
+prior to	前
+regardless of	前
+aside from	前
+in line with	前
+by means of	前
+as part of	前
+on top of	前
+at the request of	前
+for the purpose of	前
+provided that	接
+now that	接
+as if	接
+in other words	副
+in the meantime	副
+in the long run	副
+in the short term	副
+in detail	副
+in writing	副
+in bulk	副
+in progress	形
+in effect	形
+in demand	形
+on hand	形
+on site	副
+upon request	副
+upon arrival	副
+on a regular basis	副
+at one's convenience	副
+at a discount	副
+at no cost	副
+on short notice	副
+ahead of time	副
+around the clock	副
+for the time being	副
+from scratch	副
+out of date	形
+up to date	形
+under construction	形
+under control	形
+under warranty	形
+under consideration	形
+without notice	副
+until further notice	副
+as follows	副
+when it comes to	前
+be eligible for	形
+be entitled to	形
+be subject to	形
+be capable of	形
+be committed to	形
+be dedicated to	形
+be accustomed to	形
+be concerned about	形
+be associated with	形
+be compatible with	形
+be consistent with	形
+be equivalent to	形
+be exempt from	形
+be accompanied by	形
+be on leave	形
+be reluctant to	形
+comply with	動
+cope with	動
+proceed with	動
+collaborate with	動
+specialize in	動
+invest in	動
+enroll in	動
+account for	動
+compensate for	動
+qualify for	動
+subscribe to	動
+adhere to	動
+attribute A to B	動
+provide A with B	動
+inform A of B	動
+remind A of B	動
+notify A of B	動
+replace A with B	動
+prevent A from B	動
+prohibit A from B	動
+substitute A for B	動
+carry out	動
+come up with	動
+take over	動
+take on	動
+lay off	動
+set aside	動
+sort out	動
+point out	動
+figure out	動
+work out	動
+rule out	動
+run into	動
+bring up	動
+bring in	動
+draw up	動
+follow up	動
+wrap up	動
+speed up	動
+cut down on	動
+cut back on	動
+keep track of	動
+make up for	動
+put together	動
+live up to	動
+go through	動
+go ahead	動
+hold off	動
+stand out	動
+stand for	動
+fall behind	動
+fall short of	動
+place an order	動
+meet a deadline	動
+meet the needs	動
+reach an agreement	動
+sign a contract	動
+conduct a survey	動
+file a complaint	動
+file a claim	動
+issue a refund	動
+raise funds	動
+submit a proposal	動
+take effect	動
+take action	動
+take measures	動
+take responsibility for	動
+take inventory	動
+take into account	動
+make a contribution to	動
+make an arrangement	動
+pay off	動

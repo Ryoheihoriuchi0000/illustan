@@ -1,0 +1,59 @@
+a lot of	形
+a pair of	形
+a piece of	形
+a couple of	形
+plenty of	形
+at least	副
+at first	副
+at last	副
+at once	副
+at the same time	副
+at the moment	副
+as well	副
+as usual	副
+right now	副
+right away	副
+of course	副
+for example	副
+for a while	副
+for the first time	副
+in fact	副
+in front of	前
+in the middle of	前
+in time	副
+on time	副
+on sale	形
+on vacation	副
+on business	副
+on the way	副
+next to	前
+out of	前
+because of	前
+instead of	前
+thanks to	前
+such as	前
+each other	代
+one by one	副
+by the way	副
+by mistake	副
+by hand	副
+no longer	副
+up to	前
+would like to	助
+have to	助
+be able to	助
+be going to	助
+used to	助
+be about to	助
+be good at	形
+be interested in	形
+be afraid of	形
+be proud of	形
+be famous for	形
+be full of	形
+be late for	形
+be ready for	形
+be different from	形
+be similar to	形
+be busy with	形
+be happy with	形

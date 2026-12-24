@@ -39,3 +39,31 @@ One idea per picture, 2–5 elements, big (fill x 50–550, y 60–510). No tiny
 Render sheets into your own folder: `OUT=/tmp/sheets/<batch> node tools/sheet.js data/<batch>.js`. Other people work in parallel, so put helper scripts in your own subfolder too.
 Translate He/She as 彼/彼女 or leave it out, never その人.
 Only touch your own data file. No git commands. Do not edit the kit; use raw `p()` for missing things.
+
+## Readable without words (learned from a blind test)
+A reader who did not know the words could name only about half of the first pictures. Draw so that a stranger who sees ONLY
+the picture would say the Japanese meaning within three guesses, and would not confuse it with another entry of your batch.
+- Right scene, wrong focus: the eye went to a prop or a side action. Make the MEANING the biggest, darkest, most central thing;
+  delete decoration that is not needed to read it (extra people, sun, buildings, clocks).
+- The picture shows a noun where the word is a quality/manner (adjective, adverb): draw a CONTRAST — the same thing twice,
+  left = not it (×, small, grey-less thin lines), right = it (✓, big, filled or shining), with `div` between.
+  e.g. adequate: three plates for three people ✓ next to one plate for three people ×.
+- The word is about change/time/sequence (subsequently, gradually, temporary, former): draw 2–3 numbered steps ①→②→③
+  or before → after with an arrow; mark the step that the word names.
+- The word is a role/person (analyst, patron, applicant): show what ONLY that role does, and mark that person
+  (arrow pointing at them, others drawn plain). A patron = same customer on several calendar days, not a chef.
+- The word is a relation between people (cooperate, compete, negotiate): body language must be unmistakable
+  (carrying one heavy thing together with smiles ≠ pulling a box apart).
+- Quantity/degree words: use numbers and symbols (90%, ×2, ¥0, 1/3, ↑ ↓, =, ≠, +, −).
+- Feelings/judgements: face + cause + effect in one line of sight.
+- Choose the example sentence so that its scene shows the meaning.
+
+## Phrase batches (`<level>-p<n>`)
+The entries are idioms / set phrases instead of single words. Everything above holds, plus:
+- word: exactly as in the list (`look forward to`, `provide A with B`, `do one's best`).
+- pos: how the phrase works in the sentence: 動 形 副 前 接 助 名 代 (the hint in the list is usually right).
+- ja: 20 characters or fewer; keep A/B and 〜 where the phrase has slots (`AにBを提供する`, `〜を楽しみに待つ`).
+- en: 5–12 words. Mark the whole phrase once, from its first to its last word, in the form used:
+  `We *are looking forward to* your visit.` / `The hotel *provides guests with towels*.` / `She *did her best* in the interview.`
+- picture: show the meaning of the WHOLE phrase, never the literal single words (`run out of` = empty box + ×, not a runner).
+  Phrases that look alike (in time / on time, be used to / used to, put off / call off) need clearly different pictures.

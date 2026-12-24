@@ -49,3 +49,4 @@ h2{margin:0;font-size:22px;line-height:1.25;font-weight:800;overflow-wrap:anywhe
 footer{border-top:3px solid #111;padding:24px max(16px,calc((100vw - 1120px)/2 + 16px)) 48px;font-size:13px;color:#444}
 footer p{margin:0 0 12px;max-width:75ch}
 @media(min-width:760px){html{scroll-padding-top:76px}header{display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 1120px)/2 + 16px))}.logo{padding:0}.tabs{border:0}.tabs a{font-size:15px;padding:17px 12px}.lv{border:0;max-width:1120px;margin:14px auto -14px;padding:0 8px}.lv a{flex:none;padding:4px 10px}.levels a{grid-template-columns:1fr 420px;align-items:center}.cards li{grid-template-columns:minmax(0,1fr) 150px}}
+.sec{margin-top:40px;padding-top:20px;border-top:3px solid #111}

@@ -1,0 +1,117 @@
+a lot of	形
+a pair of	形
+a piece of	形
+a couple of	形
+plenty of	形
+at least	副
+at first	副
+at last	副
+at once	副
+at the same time	副
+at the moment	副
+as well	副
+as usual	副
+right now	副
+right away	副
+of course	副
+for example	副
+for a while	副
+for the first time	副
+in fact	副
+in front of	前
+in the middle of	前
+in time	副
+on time	副
+on sale	形
+on vacation	副
+on business	副
+on the way	副
+next to	前
+out of	前
+because of	前
+instead of	前
+thanks to	前
+such as	前
+each other	代
+one by one	副
+by the way	副
+by mistake	副
+by hand	副
+no longer	副
+up to	前
+would like to	助
+have to	助
+be able to	助
+be going to	助
+used to	助
+be about to	助
+be good at	形
+be interested in	形
+be afraid of	形
+be proud of	形
+be famous for	形
+be full of	形
+be late for	形
+be ready for	形
+be different from	形
+be similar to	形
+be busy with	形
+be happy with	形
+be worried about	形
+be tired of	形
+get up	動
+wake up	動
+go out	動
+come back	動
+get on	動
+get off	動
+get out of	動
+get to	動
+get lost	動
+look at	動
+look for	動
+look after	動
+look up	動
+look like	動
+listen to	動
+think of	動
+wait for	動
+ask for	動
+pay for	動
+hear from	動
+belong to	動
+agree with	動
+arrive at	動
+turn on	動
+turn off	動
+put on	動
+take off	動
+try on	動
+pick up	動
+put away	動
+throw away	動
+give up	動
+take out	動
+write down	動
+find out	動
+check in	動
+check out	動
+hurry up	動
+slow down	動
+grow up	動
+go on	動
+come true	動
+take a break	動
+take a picture	動
+take a seat	動
+take a look at	動
+take care of	動
+take part in	動
+have a good time	動
+make a mistake	動
+make friends with	動
+make sure	動
+do one's best	動
+shake hands	動
+help oneself to	動
+thank you for	動

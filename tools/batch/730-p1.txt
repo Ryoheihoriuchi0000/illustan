@@ -1,0 +1,72 @@
+on behalf of	前
+in terms of	前
+in response to	前
+in favor of	前
+in exchange for	前
+in honor of	前
+in place of	前
+in the event of	前
+with regard to	前
+as of	前
+prior to	前
+regardless of	前
+aside from	前
+in line with	前
+by means of	前
+as part of	前
+on top of	前
+at the request of	前
+for the purpose of	前
+provided that	接
+now that	接
+as if	接
+in other words	副
+in the meantime	副
+in the long run	副
+in the short term	副
+in detail	副
+in writing	副
+in bulk	副
+in progress	形
+in effect	形
+in demand	形
+on hand	形
+on site	副
+upon request	副
+upon arrival	副
+on a regular basis	副
+at one's convenience	副
+at a discount	副
+at no cost	副
+on short notice	副
+ahead of time	副
+around the clock	副
+for the time being	副
+from scratch	副
+out of date	形
+up to date	形
+under construction	形
+under control	形
+under warranty	形
+under consideration	形
+without notice	副
+until further notice	副
+as follows	副
+when it comes to	前
+be eligible for	形
+be entitled to	形
+be subject to	形
+be capable of	形
+be committed to	形
+be dedicated to	形
+be accustomed to	形
+be concerned about	形
+be associated with	形
+be compatible with	形
+be consistent with	形
+be equivalent to	形
+be exempt from	形
+be accompanied by	形
+be on leave	形
+be reluctant to	形
+comply with	動

@@ -1,0 +1,74 @@
+according to	前
+due to	前
+as for	前
+along with	前
+as well as	接
+as soon as	接
+as long as	接
+even if	接
+so that	接
+both A and B	接
+either A or B	接
+neither A nor B	接
+not only A but also B	接
+in addition	副
+in addition to	前
+in advance	副
+in general	副
+in person	副
+in particular	副
+in order to	前
+in charge of	前
+in spite of	前
+in case of	前
+in stock	形
+out of stock	形
+out of order	形
+out of town	副
+on duty	形
+on display	形
+on schedule	副
+ahead of schedule	副
+behind schedule	副
+on the other hand	副
+on average	副
+on board	副
+as a result	副
+as soon as possible	副
+as much as possible	副
+at the latest	副
+at all times	副
+at the end of	前
+at no extra charge	副
+free of charge	副
+for sale	形
+from now on	副
+so far	副
+all of a sudden	副
+no later than	前
+a number of	形
+a variety of	形
+a series of	形
+a wide range of	形
+a great deal of	形
+be responsible for	形
+be familiar with	形
+be aware of	形
+be likely to	形
+be supposed to	助
+be willing to	形
+be satisfied with	形
+be pleased with	形
+be pleased to	形
+be based on	形
+be located in	形
+be known for	形
+be used to	形
+be related to	形
+be involved in	形
+be available for	形
+be scheduled to	形
+be required to	形
+be allowed to	形
+be expected to	形
+be equipped with	形

@@ -1,7 +1,7 @@
 // node tools/fit.js -> data/fit.json. Finds pictures that run past the 600x600 frame and
 // stores a wider square frame for each, so nothing is cut off. Pictures in data/art are left alone.
 const fs=require('fs'),{execSync}=require('child_process'),{chromium}=require('playwright'),{svg}=require('./kit');
-const D=__dirname+'/../data/',files=execSync('git ls-files data',{cwd:__dirname+'/..'}).toString().split('\n').filter(f=>/\/\d+-\d+\.js$/.test(f));
+const D=__dirname+'/../data/',files=execSync('git ls-files data',{cwd:__dirname+'/..'}).toString().split('\n').filter(f=>/\/\d+-p?\d+\.js$/.test(f));
 (async()=>{const b=await chromium.launch(),g=await b.newPage(),out={};
 for(const f of files)for(const x of require(__dirname+'/../'+f)){const w=x[0],art=x[x.length-1];if(typeof art!='function'||fs.existsSync(`${D}art/${w}.svg`))continue;
  await g.setContent(svg(art()));
