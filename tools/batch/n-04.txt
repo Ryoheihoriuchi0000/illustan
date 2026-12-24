@@ -1,0 +1,100 @@
+awake	形
+blank	形
+fifteen	名・形
+dining room	名
+eleven	名・形
+training	名
+grandma	名
+themselves	代
+bee	名
+cafe	名
+cartoon	名
+fairy	名
+stuff	名/動
+whatever	形/代
+bucket	名
+burger	名
+monkey	名
+doll	名
+apron	名
+banana	名
+biscuit	名
+butterfly	名
+chorus
+dictionary	名
+eighteen	名・形
+eighty	名・形
+eraser
+foggy	形
+foreigner	名
+fourteen	名・形
+frog	名
+grandpa	名
+grandparent	名
+grape	名
+haircut	名
+hers	代
+hometown	名
+interviewer	名
+kite	名
+kiwi
+koala
+lily	名
+merry	形
+nationality	名
+nineteen	名・形
+ninety	名・形
+notebook	名
+panda
+pardon	名/動
+pencil	名
+rabbit	名
+recorder
+ribbon	名
+ruler	名
+sailor	名
+seventeen	名・形
+seventy	名・形
+shrine
+sixteen	名・形
+sixty	名・形
+sushi
+thirteen	名・形
+trousers	名
+violet
+watermelon
+yogurt	名
+hey	間
+upon	前
+post office	名
+itself	代
+perhaps	副
+writing	名
+missing	形
+main course	名
+married	形
+shall	助
+except	接/前
+beginning	名
+beyond	前
+gun	名
+developed	形
+nobody	代
+worst	形/副/名
+latest	形
+worse	形/副/名
+meaning	名
+therefore	副
+murder	名/動
+queen	名
+walking	名
+police officer	名
+whom	代
+police station	名
+twice	副
+wedding	名
+department store	名
+somebody	代
+indeed	副
+herself	代
+bus stop	名

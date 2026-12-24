@@ -1,0 +1,100 @@
+perfume	名
+pleasing	形
+thus	副
+amusement	名
+cereal	名
+cola	名
+frightened	形
+overweight	形
+policeman	名
+singular	形/名
+supper	名
+sweetheart	名
+chili	名
+common sense	名
+heart attack	名
+atom	名
+sunglasses	名
+surfing	名
+unhealthy	形
+Christian	形
+bank account	名
+otherwise	副
+disadvantage	名
+driver's license	名
+grilled	形
+mug	名
+stove	名
+question mark	名
+crisp	名
+feather	名
+footballer	名
+finding	名
+boiled	形
+clone	動
+frightening	形
+fire station	名
+pence	名
+pronounce	動
+hearing	名
+primary school	名
+spaghetti	名
+brand-new	形
+engineering	名
+lyric	形
+mushroom	名
+carrot	名
+fifth	名
+nor	接
+invade	動
+noun	名
+onto	前
+setting	名
+astronaut	名
+granddaughter	名
+adjective	名
+amused	形
+ancestor	名
+angrily	副
+armchair	名
+badminton	名
+blackboard	名
+bookshelf	名
+bookshop	名
+businesswoman	名
+chimpanzee	名
+chopstick
+cupboard	名
+dishonest	形
+dizzy	形
+drugstore	名
+earring	名
+fisherman	名
+flea	名
+florist
+grandchild	名
+guidebook	名
+handbag	名
+laziness	名
+learner	名
+lemonade	名
+marvelous	形
+melon	名
+midday	名
+napkin	名
+omelet	名
+orphan	名/動
+pea	名
+pear	名
+pianist
+pilgrim	名
+playful	形
+plural	名
+policewoman	名
+pronunciation	名
+punctuation	名
+racket	名
+roundabout	名
+schoolwork	名
+scissors	名
+shampoo	名

@@ -1,0 +1,100 @@
+surgical
+addicted	形
+athletics	名
+broadly	副
+compression	名
+confess	動
+cube	名
+deliberate	形/動
+dye	名
+globally	副
+inadequate	形
+scent	名
+surge	名/動
+worthless	形
+yacht	名
+interviewee	名
+pipeline
+bidding	名
+doom	名
+flee	動
+honorable	形
+infectious	形
+insulin
+lid	名
+masterpiece	名
+melody	名
+narrator	名
+obesity
+partisan	名
+respiratory	形
+roommate	名
+sympathetic	形
+pollutant	名
+kidney
+threshold
+tribal
+altar	名
+awe	名/動
+confront	動
+decisive	形
+decorative	形
+explode	動
+homicide
+ounce	名
+peel	名/動
+royalty	名
+sufficiently	副
+algorithm
+gauge
+gut
+mercury
+namely
+pending
+harmless	形
+patriotic	形
+spokesman	名
+starving	形
+surroundings	名
+adaptation
+bail
+loser
+notably
+timber
+void
+aboriginal	形
+penguin	名
+prom	名
+sociology
+stab	動
+whiskey	名
+participle	名
+coup
+disclosure
+distinctive
+interim
+magnitude
+pledge
+chop	動
+conquest	名
+crawl	動
+guts	名
+herb	名
+immortal	形
+lick	動
+literal	形
+mold	名/動
+outrageous	形
+peach	名
+polo	名
+remarkably	副
+scar	名
+valentine	名
+worm	名
+glint	名/動
+paralyze	動
+asylum
+consistency
+cylinder
+interference
+rehabilitation

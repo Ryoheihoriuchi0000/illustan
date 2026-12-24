@@ -1,0 +1,100 @@
+dub
+electorate
+incidence
+lender
+lever
+mutation
+pest
+precipitation
+restraint
+irony	名
+carpool	名
+displacement
+enhancement
+legitimacy
+periodic
+temporal
+censorship
+manipulation	名
+niche	名
+obscure	形/動
+bombard	名
+unconcerned	形
+conceptual
+differentiate
+empirical
+militant
+presume
+regulator
+atmospheric	形
+exploitation	名
+goose	名
+fingernail	名
+mournful	形
+punctuality	名
+scribble	名
+adaptive
+casualty
+dissolution
+fraudulent
+onwards
+paradigm
+trajectory
+discourse	名
+inherent	形
+refreshing	形
+vicious	形
+iceman	名
+outdo	動
+outlive	動
+unselfish	形
+benchmark
+calculus
+assassination
+citation	名
+geological	形
+cellist	名
+overshadow	動
+accumulation
+outgoing
+eclipse
+injustice	名
+privileged	形
+retention	名
+homeward	形
+sneer	名
+stopover	名
+abdominal
+adolescent
+cartel
+constituent
+dictate
+installment
+potassium
+filthy
+inheritance	名
+ageless	形
+recollect	動
+ruinous	形
+skyward	副
+startle	動
+subplot	名
+archaeology
+disposable
+intercept
+faction	名
+strap	名/動
+traumatic	形
+bothersome	形
+oversize	形
+perspiration	名
+contend
+discrete
+dissent
+multinational
+pursuant
+reversal
+apparatus
+bliss	名
+buffer	名/動
+collaborative	形

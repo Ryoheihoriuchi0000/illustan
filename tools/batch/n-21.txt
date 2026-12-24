@@ -1,0 +1,100 @@
+supernatural	形
+tomb	名
+thunderous	形
+artwork
+diplomatic
+handful
+minimal
+molecular
+coconut	名
+confession	名
+corridor	名
+critically	副
+metric	形
+pointless	形
+ranger	名
+terrace	名
+undoubtedly	副
+inhabitant	名
+array
+brutal
+monetary
+purely
+seemingly
+backyard	名
+bully	動
+neighboring	形
+owl	名
+unacceptable	形
+unaware	形
+zip	名
+aerobics	名
+governance
+receiver
+riot
+setup
+carnival	名
+cooperative	形
+coral	名
+correspondent	名
+fictional	形
+instinct	名
+morality	名
+mortal	形
+relay	名
+symbolic	形
+comparable
+historically
+hub
+rotation
+governmental	形
+mock	形
+porch	名
+possessed	形
+rim	名
+successive	形
+undergraduate	名
+utter	形/動
+mountaintop	名
+matrix
+momentum
+nest
+quantum
+bracket	名
+exile	名
+heroic
+outrage	名
+sincere	形
+slaughter	名
+swan	名
+testify	動
+tolerate	動
+treason
+allegedly
+detection
+halfway
+prosecution
+realm
+tolerance
+cone	名
+decay	動
+exploit	動
+gateway	名
+imagery	名
+investigator	名
+livestock
+naughty	形
+obey	動
+overly	副
+pumpkin	名
+ramp	名
+sage	名
+steering wheel	名
+straightforward	形
+thoughtful	形
+toddler
+zoom	名
+unafraid	形
+median
+stance
+static

@@ -1,0 +1,100 @@
+pearl	名
+tattoo	名
+dazzle	名
+wither	動
+chancellor	名
+consciousness	名
+eagle	名
+helicopter	名
+infected	形
+intermission	名
+refreshments	名
+saucepan	名
+snowboard	名
+sportsmanship	名
+deer	名
+pursuit	名
+ridge	名
+tribe	名
+worrying	形
+backpacking	名
+entertaining	形
+grip	名/動
+humble	形/動
+hybrid	形
+openly	副
+respected	形
+duvet	名
+faraway	形
+breakdown	名
+consensus	名
+fatal	形
+genuinely	副
+mighty	形
+pine	名
+technically	副
+schoolteacher	名
+bombing	名
+darling	形/名
+invisible	形
+lawsuit	名
+olive	名
+passionate	形
+smash	動
+surrender	動
+idiom	名
+motionless	形
+talkative	形
+thump	動
+bud	名
+console	動
+fabulous	形
+gambling	名
+grief	名
+micro	名
+rebel	名/動
+subtle	形
+widow	名
+procrastination	名
+bio	名
+charming	形
+drain	名/動
+flame	名
+nicely	副
+petty	形
+rainbow	名
+reed	名
+reign
+span	動
+clay
+default
+loop
+sole
+ballot	名
+cemetery	名
+cheat	動
+fiber	名
+independently	副
+intimate	形
+martial
+politically	副
+pulse	名
+dual
+odds
+buzz	名/動
+dip	動
+foul	形
+frankly	副
+ignorant	形
+medieval	形
+mobility	名
+savage
+sophisticated	形
+thesis	名
+warfare
+friendliness	名
+impair	動
+bolt	名/動
+ignorance	名
+mathematical	形
+nut	名

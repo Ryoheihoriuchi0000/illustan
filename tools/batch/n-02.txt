@@ -1,0 +1,100 @@
+through	副/前
+all right	形/副
+best	形/副
+something	代
+both	副/形/代
+every	形
+am	動
+three	名・形
+around	副/前
+between	前
+always	副
+better	形/副
+another	形/代
+does	助
+own	形/代/動
+under	前
+thing	名
+again	副
+Mr.	名
+each	形/代
+must	助
+second	形/副/名/代
+someone	代
+lot	副/名/代
+until	接/前
+doing	助
+each other	代
+already	副
+anything	代
+nothing	代
+everything	代
+yet	副/接
+four
+once	副/接
+yes	副
+good night	間
+later	形/副
+everyone	代
+following	形/前
+five	名・形
+kind	形/名
+maybe	副
+thanks	名
+last name	名
+often	副
+almost	副
+along	副/前
+anyone	代
+else	副
+saw	名/動
+either	副/接/形/代
+soon	副
+yourself	代
+living	形/名
+behind	副/前
+building	名
+six	名・形
+good morning	間
+miss	名/動
+June	名
+TV	名
+April	名
+July	名
+September	名
+meeting	名
+usually	副
+OK	形/副
+reading	名
+feeling	名
+October	名
+August	名
+November	名
+January	名
+seven	名・形
+super	形
+December	名
+whose	形/代
+sir	名
+ten	名・形
+living room	名
+mine	名/代
+February	名
+eight	名・形
+hi	間
+interesting	形
+Friday	名
+interested	形
+Sunday	名
+closed	形
+Mrs.	名
+broken	形
+Saturday	名
+nine	名・形
+everybody	代
+Monday	名
+yours	代
+excited	形
+credit card	名
+mobile phone	名
+prince	名

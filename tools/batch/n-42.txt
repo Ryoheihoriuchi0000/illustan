@@ -1,0 +1,100 @@
+longitude
+paternal	形
+realist	名
+revoke
+cessation	名
+commend	動
+hedgehog	名
+infiltrate
+prodigy
+strata
+submissive
+timid	形
+conscientious	形
+deceit	名
+enigma
+estranged
+firewall	名
+luminous
+malnutrition
+nocturnal	形
+shun
+cryptic
+discern
+fanatic	形/名
+formulate	動
+fragmentation	名
+ingenuity	名
+nebula
+plagiarism
+enlighten
+homogeneous
+ploy	名
+prosthetic
+wilt
+clutter	名/動
+defiant
+disarm
+feeble
+ferocious	形
+migratory
+mingle	動
+outcry
+panoramic	形
+subversive
+totalitarian
+appease
+assassinate
+conformity	名
+flask	名
+frosty	形
+individuality	名
+meteorite
+repel	動
+rodent
+agreeable	形
+augment
+counteract
+epoch
+magma
+perpetuate	動
+prophetic	形
+renounce
+resonate	動
+scourge
+stagnation
+concur	動
+deport
+geothermal
+mobilize
+respite	名
+wares	名
+animosity
+disarmament
+divergence	名
+grapefruit	名
+intolerable
+rapport	名
+rudimentary	形
+anthropologist	名
+collaborator	名
+fatality	名
+incision	名
+procure
+propel
+propensity
+tycoon	名
+uproar
+vigilance
+entice
+formality	名
+mischievous
+reincarnation
+stoic
+unsustainable	形
+zenith
+contextual	形
+effortless	形
+sedentary	形
+trampoline	名
+tranquil	形

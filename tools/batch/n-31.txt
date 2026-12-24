@@ -1,0 +1,100 @@
+snowball	名
+tulip	名
+unbeatable	形
+galaxy
+absentee	名
+conceivable	形
+devour
+dishonesty	名
+footnote	名
+twinkle	名
+unforeseen	形
+quest	名
+amplify	動
+bloodstream	名
+bustling	形
+duplication	名
+socialize	動
+stepmother	名
+theorist	名
+attainment	名
+misunderstand	動
+proponent	名
+unimaginable	形
+tribute
+animate	動
+displeasure	名
+lark	名
+primate
+refute	動
+suspension	名
+dowry	名
+inseparable	形
+intravenous	形
+millimeter	名
+pluck	名/動
+resonant	形
+skillful	形
+synonym	名
+tanned	形
+transfusion	名
+charter	名/動
+dominant	形
+adaptable	形
+archaeologist	名
+artistry	名
+atypical	形
+breezy	形
+disapprove	動
+dormitory	名
+figurative	形
+leaflet	名
+pallet	名
+predictor	名
+stockpile	名
+wondrous	形
+custody
+frugal	形
+shipwreck	名
+attainable	形
+dissident	名
+pastime
+tactile	形
+coherence	名
+cursor	名
+exclamation mark	名
+frigate	名
+indulgent	形
+inert	形
+prefect	名
+soybean	名
+unwise	形
+scenario	名
+sustainable	形
+dropout	名
+harrow	名
+humiliate	動
+momentary	形
+tiresome	形
+chill	名/動
+circuitry	名
+compress	名
+emphatically	副
+humanist	名
+lawmaker	名
+motorist	名
+nomad	名
+purposeful	形
+southward	副
+yawn	名/動
+magnetic	形
+propaganda
+beagle	名
+deviate
+flutter	名
+islander	名
+stimulant	名
+sympathize	動
+vibrate	動
+worsen	動
+marvel	名/動

@@ -1,0 +1,100 @@
+coincidence	名
+conscience	名
+enforce	動
+nominee	名
+pirate	名
+renowned
+revelation	名
+sprint	名
+trek	名
+tricky	形
+underwear	名
+waist	名
+wit	名
+wreck	名
+grid
+parliamentary
+absurd	形
+ballet	名
+compassion	名
+execute	動
+hollow	形
+lame	形
+philosophical	形
+relieved	形
+terrifying	形
+wilderness	名
+carelessness	名
+innermost	形
+aviation
+lance	名
+risky	形
+squeeze	動
+supervision	名
+thrilled	形
+trio	名
+unconscious	形
+virtue	名
+casino
+indigenous
+infinite
+tier
+battlefield	名
+conjunction	名
+discharge	名
+orthodox
+readily	副
+revival	名
+soundtrack	名
+texture
+triangle	名
+scold	動
+protocol
+altitude	名
+fierce	形
+hail	動
+mint	名
+pi	名
+showcase	名
+harsh
+immune
+intensity
+judicial
+statistical
+glow	名
+hay	名
+massacre	名
+observer	名
+offshore	形
+refuge	名
+hurriedly	副
+narrate	動
+accordance
+activist
+controller
+lesser
+reportedly
+sterling
+blunt
+burial	名
+esteem
+hostage
+misleading	形
+obsession	名
+particle	名
+persistent	形
+rejection	名
+stern	形
+stiff	形
+unlock	動
+colony
+electoral
+entity
+interface
+browser	名
+cocktail	名
+imprisonment	名
+midst	名
+nursery	名
+plague	名/動
+polar bear	名

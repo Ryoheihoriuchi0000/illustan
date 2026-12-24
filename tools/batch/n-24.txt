@@ -1,0 +1,100 @@
+unpopular	形
+aggregate
+composite
+illusion
+optimal
+prosecutor
+simulation
+analogy	名
+backward	副
+funk	名
+greatness	名
+litter	名
+preferably	副
+prophecy
+proudly	副
+winding	形
+bundle
+elimination
+halt
+inability
+litigation
+norm
+tenure
+adore	動
+captive	名
+comprehend
+compulsory	形
+functionality	名
+idle	形/動
+limb	名
+moody	形
+offender	名
+overlap	名
+pentagon	名
+roar	動
+stimulation	名
+transcript	名
+unwilling	形
+delegation
+donor
+inequality
+sensor
+velocity
+blaze	名/動
+broadband	名
+bumper	名
+diplomat	名
+forestry	名
+ghetto	名
+grim	形
+hemisphere
+lastly	副
+manipulate	動
+monarch
+negatively	副
+trait	名
+traitor	名
+underestimate	動
+albeit
+deployment
+genocide
+renewable
+addict	名
+exclusion	名
+manifest
+navigate	動
+obese
+pandemic	形
+ransom
+revive	動
+strand	名
+accountable
+arguably
+clarity
+coordination
+discretion
+horizontal
+inevitably
+mortality
+progression
+reservoir
+scrap
+transparency
+advent	名
+astonishing	形
+chaotic	形
+coward	名
+dove	名
+enduring	形
+goodwill	名
+gradual	形
+irresponsible	形
+mist	名
+rash	形
+replica	名
+tutor	名
+unsafe	形
+heir
+brewery	名
+cardboard	名

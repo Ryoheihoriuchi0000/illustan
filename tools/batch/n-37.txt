@@ -1,0 +1,100 @@
+genome	名
+meaningless	形
+millennium
+oracle
+premature
+psychiatrist	名
+quartz
+drinkable	形
+workbench	名
+biodiversity
+allegiance
+apt	形
+apt to	動
+exodus	名
+plaque	名
+preach	動
+purity	名
+realism	名
+stigma
+ravage	名
+antibody
+convergence
+ethanol
+extremist
+globalization
+imbalance
+cardiovascular
+mutually	副
+preacher	名
+bookish	形
+gaiety	名
+heredity
+neurosis	名
+competitiveness
+implicit
+liquidity
+variance
+activism
+monarchy
+muscular	形
+protagonist	名
+snail	名
+rafter	名
+duly
+orient
+repayment
+simulate
+backlash
+demise	名
+malady	名
+subjunctive	名
+enact
+linguistics
+migrate
+anthropology	名
+hypocrisy	名
+indefinitely	副
+kin
+posture	名/動
+ruthless	形
+salvage	動
+reluctance
+replication
+sediment
+accustomed	形
+erosion
+mythology	名
+stonework	名
+contemplate
+hurdle
+parity
+prudent
+substitution
+align	動
+amnesty
+assertion	名
+disrespect
+flick	動
+gigantic
+portray	動
+furor	名
+deviation
+entrepreneurial
+incorporation
+motif
+aquatic
+demolition	名
+fertile
+feud
+fuse	動
+mantle
+peasant	名
+sabotage
+sarcasm	名
+beautify	動
+droop	名
+nought	名
+outshine	動
+paratrooper	名
+untie	動
