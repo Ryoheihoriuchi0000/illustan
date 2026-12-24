@@ -10,9 +10,9 @@ for w,(i,k) in list(o.items()):                                   # a long vowel
         if re.search(r'(eɪ|aɪ|ɔɪ|iː|uː|oʊ|aʊ)(k|t|p|dʒ|tʃ|d|ɡ)$',x):b[j]=re.sub(r'ッ(\*?[クトプジチドグ]\*?)$',r'\1',b[j])
         if re.search(r'(?<![eaɔ])[ɪæɑeʌ]ks$',x):b[j]=re.sub(r'(?<=[ァ-ヴ])(?<![ッンー])(\*?)クス$',r'\1ックス',b[j])
     put(w,' '.join(b))
-for w,k in{'of':'*オ*ヴ','on':'*オン*','to':'*トゥ*','at':'*ア*ット'}.items():
+for w,k in{'of':'*オ*ヴ','on':'*オン*','to':'*トゥ*','really':'*リー*アリ','desperate':'*デ*スパレット','at':'*ア*ット'}.items():
     if w in o:put(w,k)
-KEEP={('used','ユースト'),('have','ハフ'),('close','クロウス'),('use','ユース'),('object','オブジェクト'),('excess','イクセス'),('elaborate','イラボレイト'),('record','レカード'),('wind','ワインド'),('excuse','イクスキューズ'),('subject','サブジェクト'),('to','トゥ'),('at','アト'),('or','オア'),('a','ア'),('and','アンド'),('the','ザ'),('the','ズィ')}
+KEEP={('content','コンテント'),('rebel','リベル'),('used','ユースト'),('have','ハフ'),('close','クロウス'),('use','ユース'),('object','オブジェクト'),('excess','イクセス'),('elaborate','イラボレイト'),('record','レカード'),('wind','ワインド'),('excuse','イクスキューズ'),('subject','サブジェクト'),('to','トゥ'),('at','アト'),('or','オア'),('a','ア'),('and','アンド'),('the','ザ'),('the','ズィ')}
 for w,(i,k) in list(o.items()):
     if ' ' not in w:continue
     W=w.split(' ');K=k.split(' ')
