@@ -27,7 +27,28 @@ E={'eiken':cut(W,[700,700,900,1100,1200,1300,1700,99999]),
  'toefl':cut(gen[2000:],[1300,1900,1900,1500]),
  'ielts':cut(gen[1900:],[1500,1900,1700,1500]),
  'eikaiwa':cut(talk,[1000,1000,1200])}
+# idioms: tools/newp.json (school, talk and general ones, 4 tiers) + the TOEIC ones already drawn
+import re
+Q=json.load(open(H+'/newp.json'));tp=lambda l:[eval(a) for f in sorted(os.listdir(H+'/../data')) if re.match(l+r'-p\d',f) for a in re.findall(r'''^\s*\[\s*('(?:[^'\\]|\\.)+'|"[^"]+")''',open(H+'/../data/'+f).read(),re.M)]
+OFF=set('''at no extra charge;no later than;be scheduled to;be equipped with;log in;print out;make a payment;give a presentation;on behalf of;in the event of;in bulk;on site;upon request;at one's convenience;at no cost;under warranty;until further notice;be eligible for;be exempt from;be on leave;be entitled to;place an order;meet a deadline;file a complaint;file a claim;issue a refund;submit a proposal;take inventory;notify A of B;lay off;pay off;in observance of;at the discretion of;courtesy of;on back order;on a first-come, first-served basis;out of print;out of service;in transit;be contingent on;be affiliated with;be slated to;roll out;waive a fee;honor a commitment;go on a business trip;leave a message;out of stock;in stock;ahead of schedule;on business;on sale'''.split(';'))
+n1,n2,n3,n4=([x[0] for x in Q[k]] for k in '1234');t5,t6,t7,t8,t9=(tp(l) for l in('500','600','730','860','990'))
+assert len(t5+t6+t7+t8+t9)>=589,len(t5+t6+t7+t8+t9)
+g=lambda v:[w for w in v if w not in OFF];SAY={x[0] for k in '1234' for x in Q[k] if x[1]=='間'}
+ALL=n1+t5+n2+t6+n3+t7+n4+t8+t9
+def fit(ws,sizes):
+    o=[];i=0
+    for q in sizes:o.append(ws[i:i+q]);i+=q
+    return o
+mix=lambda *v:[w for _,_,w in sorted((i/len(a),j,w) for j,a in enumerate(v) for i,w in enumerate(a))]
+b1=mix(n1,g(t5));b2=mix(n2,g(t6));b3=mix(n3,g(t7));b4=mix(n4,g(t8))
+E['eiken-p']=fit(b1+b2+b3+b4+[w for w in ALL if w in OFF]+t9,[60,110,190,280,330,340,430,9999])
+E['koukou-p']=fit(b1+[w for w in b2 if w not in SAY],[110,120,130,120])
+E['daigaku-p']=fit([w for w in b2+b3+b4 if w not in SAY],[230,330,330,230,150])
+E['toefl-p']=fit([w for w in mix([w for w in n2 if w not in SAY],t6)+b3+b4+t9 if w not in OFF],[330,350,350,300])
+E['ielts-p']=fit([w for w in mix([w for w in n2 if w not in SAY],t6)+b3+b4+t9 if w not in OFF],[350,370,350,300])
+E['eikaiwa-p']=[mix(n1,t5),b2,n4]
 if __name__=='__main__':
+    q=[w for k in E if k.endswith('-p') for v in E[k] for w in v];print('idioms',len(ALL),'used',len(set(q)))
     print(len(W));
     for k,v in E.items():
         print('##',k,sum(map(len,v)),[len(q) for q in v])
