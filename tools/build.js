@@ -1,7 +1,7 @@
 // node tools/build.js [outDir]  -> static site. Only batches that exist in data/ are published.
 const fs=require('fs'),path=require('path');const {svg}=require('./kit');
 const OUT=process.argv[2]||'site',D=__dirname+'/../data';fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT+'/i',{recursive:true});
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),slug=w=>w=='résumé'?'resume-cv':w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),OWN={'résumé':'resume-cv','out-of-date':'out-of-date-adj','up-to-date':'up-to-date-adj','face to face':'face-to-face-p'},slug=w=>OWN[w]||w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const TV=[[500,'500点','基礎の単語'],[600,'600点','よく出る単語'],[730,'730点','仕事の単語'],[860,'860点','差がつく単語'],[990,'990点','満点を狙う単語']];
 // Only files known to git are published, so half-written batches never go out.
 const tracked=require('child_process').execSync('git ls-files data',{cwd:__dirname+'/..'}).toString().split('\n').map(f=>path.basename(f));
