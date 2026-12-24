@@ -68,7 +68,6 @@ beginner	noun
 criticize	verb
 weekday	noun
 timetable	noun
-noun	noun
 receptionist	noun
 snowy	adje
 comb	noun/verb

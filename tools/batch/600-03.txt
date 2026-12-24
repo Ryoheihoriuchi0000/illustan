@@ -100,7 +100,6 @@ facility	noun
 hang	noun/verb
 threat	noun
 cycle	noun/verb
-bomb	noun/verb
 switch	noun/verb
 reserve	noun/verb
 maximum	adje/noun

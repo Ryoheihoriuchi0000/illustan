@@ -64,7 +64,6 @@ retail	noun
 depth	noun
 maintenance	noun
 departure	noun
-weapon	noun
 incident	noun
 calm	adje
 absolute	adje/noun

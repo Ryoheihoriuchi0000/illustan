@@ -19,7 +19,6 @@ explore	verb
 mouse	noun
 symbol	noun
 ruin	noun/verb
-slave	noun
 piano	noun
 bite	noun/verb
 oven	noun

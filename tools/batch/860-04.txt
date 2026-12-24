@@ -12,7 +12,6 @@ additionally	adve
 crucial	adje
 submit	verb
 spare	adje/verb
-bloody	adje/adve
 mature	adje
 experimental
 dock	noun

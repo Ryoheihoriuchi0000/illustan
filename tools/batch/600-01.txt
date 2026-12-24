@@ -103,5 +103,4 @@ disease	noun
 damage	noun/verb
 directly	adve
 professor	noun
-gay	adje
 effective	adje

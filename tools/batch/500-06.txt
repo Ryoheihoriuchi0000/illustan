@@ -54,7 +54,6 @@ search	noun/verb
 heavy	adje
 collection	noun
 coach	noun/verb
-gun	noun
 product	noun
 letter	noun
 claim	noun/verb
