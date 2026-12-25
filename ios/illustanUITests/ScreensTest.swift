@@ -93,8 +93,12 @@ final class ScreensTest: XCTestCase {
         // The record is still there after the app is closed and opened again.
         app.terminate(); app.launch()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
-        tap("tab-2"); shot("19-record-again")
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS '覚えた単語'")).firstMatch.exists || app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '覚えた単語' AND label CONTAINS '10'")).firstMatch.exists)
+        tap("tab-2")
+        if !app.buttons["plan"].waitForExistence(timeout: 5) {  // on a machine that is out of breath a tap can take seconds and be dropped
+            shot("19-lost-tap"); tap("tab-2")
+        }
+        XCTAssertTrue(app.buttons["plan"].waitForExistence(timeout: 10)); shot("19-record-again")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '覚えた単語' AND label CONTAINS '10'")).firstMatch.exists)
     }
 
     /// The build for this test carries a wrong picture for "time"; the app has to replace it with the one on the website.
