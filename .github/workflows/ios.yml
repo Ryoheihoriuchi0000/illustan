@@ -5,17 +5,22 @@ on:
   push:
     branches: ['**', '!gh-pages', '!bad-reports']
   workflow_dispatch:
-concurrency: { group: "ios-${{ github.ref }}", cancel-in-progress: true }  # 新しい push が来たら前の実行はやめる
 permissions:
   contents: read
 jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[check]')
-    runs-on: xcode-27
+    concurrency: { group: "ios-${{ github.ref }}-${{ matrix.do }}", cancel-in-progress: true }  # 新しい確認が始まったら前の分はやめる
+    runs-on: ${{ matrix.on }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { do: [build, Pro, small, Duo] }
+      matrix:
+        include:  # 折りたたみの Duo は Xcode 27 にしかない。ほかは空きの多い機械で動かす
+          - { do: build, on: xcode-27 }
+          - { do: Duo, on: xcode-27 }
+          - { do: Pro, on: macos-26 }
+          - { do: small, on: macos-26 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
