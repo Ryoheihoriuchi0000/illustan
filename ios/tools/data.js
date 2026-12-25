@@ -9,7 +9,7 @@ for(const[ex,dir,lv]of EX)for(const[l,name]of Object.entries(lv).sort((a,b)=>ex=
  const d=path.join(SITE,dir,l),ids=[];if(!fs.existsSync(d))throw Error('no level '+d);
  const pages=fs.readdirSync(d).filter(x=>/^p?\d+$/.test(x)).sort((a,b)=>(a[0]=='p')-(b[0]=='p')||a.replace('p','')-b.replace('p',''));
  for(const p of pages){const h=fs.readFileSync(path.join(d,p,'index.html'),'utf8'),li=h.split('<li id="').slice(1);for(const x of li){
-  const m=x.match(/^([^"]+)"><img.*?<h2[^>]*>(.*?)<\/h2><p class="pr"><span class="ip"[^>]*>(.*?)<\/span><span class="kn">(.*?)<\/span><\/p><p class="ja"><span>(.*?)<\/span>(.*?)<\/p><p class="en"[^>]*>(.*?)<\/p><p class="tr">(.*?)<\/p>/s);if(!m)throw Error('card '+x.slice(0,80));
+  const m=x.match(/^([^"]+)">(?:<figure>)?<img.*?<h2[^>]*>(.*?)<\/h2><p class="pr"><span class="ip"[^>]*>(.*?)<\/span><span class="kn">(.*?)<\/span><\/p><p class="ja"><span>(.*?)<\/span>(.*?)<\/p><p class="en"[^>]*>(.*?)<\/p><p class="tr">(.*?)<\/p>/s);if(!m)throw Error('card '+x.slice(0,80));
   const[,id,w,ip,kn,pos,ja,en,tr]=m,o={id,w:un(w),ip:un(ip),kn:mk(kn),pos:un(pos),ja:un(ja),en:mk(en),tr:un(tr)};
   if(at[id]===undefined){at[id]=words.push(o)-1}else if(JSON.stringify(words[at[id]])!=JSON.stringify(o))throw Error('two versions of '+id);
   ids.push(at[id])}}

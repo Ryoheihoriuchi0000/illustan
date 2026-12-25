@@ -40,6 +40,8 @@ const mark=s=>esc(s).replace(/\*([^*]+)\*/,'<b>$1</b>');
 // The data keeps ˈ and ˌ before the syllable; the page shows them on the vowel, as Japanese dictionaries do: ˈ -> á, ˌ -> à.
 const onVowel=(s,w)=>{const r=s.replace(/([ˈˌ])([^ˈˌ aeiouæɑɔɝɪʊʌɛəɚ]*)([aeiouæɑɔɝɪʊʌɛəɚ])/g,(_,m,c,v)=>c+(v+(m=='ˈ'?'\u0301':'\u0300')).normalize('NFC'));if(/[ˈˌ]/.test(r))throw Error('stress mark without a vowel: '+w+' '+s);return r};
 const pron=w=>`<p class="pr"><span class="ip" lang="en-fonipa">/${esc(onVowel(PR[w][0],w))}/</span><span class="kn">${mark(PR[w][1])}</span></p>`;
+// data/notes/*.txt: the words under a picture, "id|part＝meaning|..."
+const NOTE={};if(fs.existsSync(D+'/notes'))for(const f of fs.readdirSync(D+'/notes').sort())for(const l of fs.readFileSync(D+'/notes/'+f,'utf8').split('\n').filter(Boolean)){const i=l.indexOf('|');NOTE[l.slice(0,i)]=l.slice(i+1)}
 const drawn={};const pict=x=>{const s=fileOf(x[0]);if(!drawn[s]){drawn[s]=1;wr(`i/${s}.svg`,art(s,x[5]))}return s};
 const noPr=new Set();const N0=n=>n.toLocaleString();let used=new Set();
 for(const e of EX){
@@ -53,7 +55,7 @@ for(const e of EX){
  if(noPr.size)throw Error('no pronunciation: '+[...noPr].join(', '));   // every word that goes out has one
  const up1='../'.repeat(e.d?2:1),up2=up1+'../',T=e.k?e.n+' ':'TOEIC ';
  for(const l of e.lv){if(!l.on)continue;const[dir,,name,sub]=l,all=[...l.w,...l.p],base=e.d+dir+'/',full=e.k?`${e.n} ${name}`:name;
-  all.forEach((b,i)=>{const cards=b.d.map((x,j)=>{const[w,pos,ja,en,tr]=x,s=pict(x);return`<li id="${s}"><img src="${up2}i/${s}.svg" alt="" width="600" height="600" loading="${j<5?'eager':'lazy'}"><div><h2 lang="en" data-n="${b.from+j}">${esc(w)}</h2>${pron(w)}<p class="ja"><span>${pos}</span>${esc(ja.replace(/；/g,'、').replace(/～/g,'〜'))}</p><p class="en" lang="en">${mark(en.replace(/'/g,"’"))}</p><p class="tr">${esc(tr)}</p></div></li>`}).join('');
+  all.forEach((b,i)=>{const cards=b.d.map((x,j)=>{const[w,pos,ja,en,tr]=x,s=pict(x);return`<li id="${s}"><figure><img src="${up2}i/${s}.svg" alt="" width="600" height="600" loading="${j<5?'eager':'lazy'}">${NOTE[s]?`<figcaption>${NOTE[s].split('|').map(t=>`<span>${esc(t)}</span>`).join('')}</figcaption>`:''}</figure><div><h2 lang="en" data-n="${b.from+j}">${esc(w)}</h2>${pron(w)}<p class="ja"><span>${pos}</span>${esc(ja.replace(/；/g,'、').replace(/～/g,'〜'))}</p><p class="en" lang="en">${mark(en.replace(/'/g,"’"))}</p><p class="tr">${esc(tr)}</p></div></li>`}).join('');
    const go=(x,t)=>x?`<a href="../${x.n}/">${t}</a>`:'<span></span>',k=b.ph?'熟語 ':'',r=`${k}${b.from}〜${b.to}`;
    wr(`${base}${b.n}/index.html`,page(up2,`${full} ${r} | illustan`,`${T}${name}レベルの英${b.ph?'熟語':'単語'}をイラストと例文で。`,`<p class="crumb"><a href="../">${name}</a></p><h1>${name}　${r}</h1><a class="tb" href="#_test">テスト</a><ol class="cards">${cards}</ol><div class="pn">${go(all[i-1],'前の回')}${go(all[i+1],'次の回')}</div><section id="_test" data-r="${r}" hidden></section><script src="${up2}quiz.js?v=${qv}"></script>`,e))});
   const pic=(b,n)=>b.d.filter((_,i)=>i%Math.floor(b.d.length/n)==0).slice(0,n).map(x=>`<img src="${up1}i/${slug(x[0])}.svg" alt="" width="600" height="600" loading="lazy">`).join('');
