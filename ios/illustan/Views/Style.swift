@@ -2,7 +2,10 @@ import SwiftUI
 
 extension Color {
     static let ink = Color(red: 17 / 255, green: 17 / 255, blue: 17 / 255)
-    static let sun = Color(red: 1, green: 210 / 255, blue: 31 / 255)
+    /// The accent color: yellow, or the one chosen with Plus. "onSun" is the text on it, "sunPaper" what lies behind a drawing.
+    static var sun: Color { Theme.shared.tone.color }
+    static var onSun: Color { Theme.shared.tone.text }
+    static var sunPaper: Color { Theme.shared.tone.ground }
     static let line = Color(white: 0.87), track = Color(white: 0.9), sub = Color(white: 0.33)
 }
 
@@ -15,16 +18,17 @@ extension View {
 }
 
 struct BigButton: PrimitiveButtonStyle {
-    var fill = Color.sun
+    var fill: Color?  // nil: the accent color
+    var tone = Theme.shared.tone
     func makeBody(configuration: Configuration) -> some View {
-        Button(role: configuration.role) { Haptic.main.play(); configuration.trigger() } label: { configuration.label }.buttonStyle(BigLook(fill: fill))
+        Button(role: configuration.role) { Haptic.main.play(); configuration.trigger() } label: { configuration.label }.buttonStyle(BigLook(fill: fill ?? tone.color, text: fill == nil ? tone.text : .ink))
     }
 }
 private struct BigLook: ButtonStyle {
-    let fill: Color
+    let fill: Color, text: Color
     @Environment(\.isEnabled) private var on
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.system(size: 20, weight: .heavy)).foregroundStyle(on ? Color.ink : .white)
+        configuration.label.font(.system(size: 20, weight: .heavy)).foregroundStyle(on ? text : .white)
             .frame(maxWidth: .infinity).frame(height: 58)
             .background(on ? fill : Color(white: 0.7), in: RoundedRectangle(cornerRadius: 16))
             .overlay { if on { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) } }

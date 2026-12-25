@@ -73,6 +73,8 @@ struct PlusView: View {
         Rectangle().fill(Color.line).frame(height: 2)
         colors
         Rectangle().fill(Color.line).frame(height: 2)
+        accents
+        Rectangle().fill(Color.line).frame(height: 2)
         HStack(alignment: .top, spacing: 16) {
             Image(systemName: "rectangle.slash").font(.system(size: 24, weight: .bold)).frame(width: 40)
             VStack(alignment: .leading, spacing: 2) {
@@ -122,12 +124,30 @@ struct PlusView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    private var accents: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 16) {
+                Image(systemName: "paintbrush.pointed").font(.system(size: 24, weight: .bold)).frame(width: 40)
+                Text("アクセントカラーの変更").font(.system(size: 18, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            HStack(spacing: 0) {
+                ForEach(Array(Tone.presets.enumerated()), id: \.offset) { i, p in
+                    if i > 0 { Spacer(minLength: 2) }
+                    Circle().fill(Tone(p.hex).color).overlay { Circle().strokeBorder(Color.ink, lineWidth: 2) }.frame(maxWidth: 24).aspectRatio(1, contentMode: .fit)
+                }
+            }
+            HStack(spacing: 12) { ForEach([0, 1, 2], id: \.self) { ToneSample(tone: Tone(Tone.presets[$0].hex), words: ["old", "help"], height: 34) } }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .ignore).accessibilityLabel("アクセントカラーの変更")
+    }
+
     // MARK: 2
     private var compare: some View {
         VStack(spacing: 0) {
             line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.ink) }
             line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { Text("上限なし").fontWeight(.heavy) }
             line { Text("絵") } _: { Text("白黒").foregroundStyle(Color.sub) } _: { Text("カラー").fontWeight(.heavy) }
+            line { Text("アクセントカラー") } _: { Text("黄色").foregroundStyle(Color.sub) } _: { Text("選べる").fontWeight(.heavy) }
             line { Text("バナー広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
             line { Text("起動広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
             line { Text("復習と記録") } _: { ring(Color.sub) } _: { ring(Color.ink) }

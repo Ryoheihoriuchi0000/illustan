@@ -106,6 +106,10 @@ final class ScreensTest: Screens {
         XCTAssertEqual(today, "今日の10語　覚えた 10")
         shot("06-home-done")
 
+        // The accent color can be tried without Plus; keeping it leads to Plus.
+        app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("accent"); shot("06b-accent"); tap("tone-2137BF"); shot("06c-accent-blue")
+        tap("set"); XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); app.swipeUp(); shot("06d-plus-accent"); app.swipeDown(); tap("plus-back"); tap("back"); tap("close")
+
         tap("tab-1"); shot("07-list")
         tap("hide"); shot("08-list-hidden"); tap("hide")
         tap("kind-3"); shot("09-list-star")
@@ -133,7 +137,8 @@ final class ScreensTest: Screens {
         XCTAssertEqual(today, "今日の20語　覚えた 10")
         shot("15-home-20")
         app.descendants(matching: .any)["設定"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("16-settings"); tap("close")
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("16-settings")
+        tap("accent"); tap("tone-6F075E"); shot("16b-accent-plus"); tap("set"); tap("close")
         tap("book"); shot("17-books"); tap("book-toeic/730")
         XCTAssertEqual(today, "今日の20語　覚えた 0")
         shot("18-home-730")
@@ -191,6 +196,9 @@ final class ScreensTest: Screens {
         wait("Plus is not on") { app.buttons["plan"].exists && !app.buttons["upgrade"].exists }
         tap("plan"); tap("n-15"); tap("set"); tap("tab-0")
         app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("e0-settings-plus")
+        tap("accent"); tap("tone-own"); sleep(3); shot("e0-palette"); app.terminate(); open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("accent"); tap("tone-2137BF"); shot("e0-accent-blue"); tap("set"); XCTAssertTrue(app.buttons["accent"].waitForExistence(timeout: 10)); shot("e0-settings-blue"); tap("close")
+        tap("tab-2"); shot("e0-record-blue"); tap("tab-0")
         // Plus is there from the first screen, every time.
         for i in 0..<10 {
             app.terminate(); open()

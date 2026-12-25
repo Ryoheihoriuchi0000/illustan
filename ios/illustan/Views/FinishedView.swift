@@ -36,7 +36,7 @@ struct FinishedView: View {
         return HStack(spacing: 0) {
             Button { open = w } label: {
                 HStack(spacing: 12) {
-                    PictureView(word: w, side: 56, learned: true).padding(3).background(Color.sun, in: RoundedRectangle(cornerRadius: 12))
+                    PictureView(word: w, side: 56, learned: true).padding(3).background(Color.sunPaper, in: RoundedRectangle(cornerRadius: 12))
                         .clipShape(RoundedRectangle(cornerRadius: 12)).overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2.5) }
                     VStack(alignment: .leading, spacing: 9) {
                         HStack(alignment: .firstTextBaseline, spacing: 9) {
@@ -114,7 +114,7 @@ private struct StreakHead: View {
                     VStack(spacing: 6) {
                         Text(String(x.0)).font(.system(size: 14, weight: .bold))
                         Circle().fill(x.1 ? Color.sun : .white).overlay { Circle().strokeBorder(x.1 ? Color.ink : Color(white: 0.8), lineWidth: 3) }
-                            .overlay { if x.1 { Image(systemName: "checkmark").font(.system(size: 17, weight: .heavy)) } }
+                            .overlay { if x.1 { Image(systemName: "checkmark").font(.system(size: 17, weight: .heavy)).foregroundStyle(Color.onSun) } }
                             .frame(width: 42, height: 42)
                     }
                     .accessibilityElement(children: .ignore).accessibilityLabel("\(String(x.0))曜日" + (x.1 ? "、学習した" : ""))
@@ -145,7 +145,7 @@ private struct TodayPictures: View {
                 HStack(spacing: gap) {
                     ForEach(ids[r..<min(r + cols, ids.count)], id: \.self) { id in
                         if let w = Library.shared.word(id) {
-                            PictureView(word: w, side: z - 6, learned: true).padding(3).background(Color.sun)
+                            PictureView(word: w, side: z - 6, learned: true).padding(3).background(Color.sunPaper)
                                 .clipShape(RoundedRectangle(cornerRadius: z / 5)).overlay { RoundedRectangle(cornerRadius: z / 5).strokeBorder(Color.ink, lineWidth: z > 40 ? 2.5 : 1.5) }
                         }
                     }

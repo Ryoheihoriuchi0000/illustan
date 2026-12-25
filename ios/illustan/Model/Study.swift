@@ -18,6 +18,7 @@ final class Study {
         var days: [Int] = []
         var today: [String: Today] = [:]
         var sound = true
+        var accent: String?  // the color chosen with Plus; it stays here while Plus is off
     }
     static let rounds = 3  // right answers a new word needs on its first day
     static let freeLimit = 10  // new words a day without Plus, all books together
@@ -41,7 +42,7 @@ final class Study {
                 s = Saved()
             }
         } else { s = Saved() }
-        prepareToday()
+        prepareToday(); paint()
     }
 
     func save() { if let d = try? JSONEncoder().encode(s) { try? d.write(to: file, options: .atomic) } }
@@ -87,8 +88,10 @@ final class Study {
             // It ended before today, so the words chosen for today go back to the free number.
             for k in s.today.keys { s.today[k]?.plus = nil }
         }
-        save()
+        paint(); save()
     }
+    func setAccent(_ hex: String) { s.accent = hex; paint(); save() }
+    private func paint() { let t = Tone(plus ? s.accent ?? Tone.first : Tone.first); if Theme.shared.tone != t { Theme.shared.tone = t } }
     func setSound(_ on: Bool) { s.sound = on; save() }
 
     func mark(_ id: String) -> Mark { s.marks[id] ?? Mark() }
@@ -192,5 +195,5 @@ final class Study {
         for (k, var t) in s.today where t.ids.contains(id) && !t.done.contains(id) { t.done.append(id); s.today[k] = t }
     }
     private func touchDay() { if !s.days.contains(day) { s.days.append(day) } }
-    func eraseAll() { let keep = s; s = Saved(); s.book = keep.book; s.perDay = keep.perDay; s.sound = keep.sound; prepareToday(); save() }
+    func eraseAll() { let keep = s; s = Saved(); s.book = keep.book; s.perDay = keep.perDay; s.sound = keep.sound; s.accent = keep.accent; prepareToday(); save() }
 }

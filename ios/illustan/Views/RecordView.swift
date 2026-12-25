@@ -39,14 +39,14 @@ struct RecordView: View {
 
     private func stat(_ t: String, _ n: Int, _ unit: String, _ main: Bool) -> some View {
         VStack(spacing: 2) {
-            Text(t).font(.system(size: 13)).foregroundStyle(main ? Color.ink : Color.sub)
+            Text(t).font(.system(size: 13)).foregroundStyle(main ? Color.onSun : Color.sub)
             HStack(alignment: .firstTextBaseline, spacing: 1) {
                 Text("\(n)").font(.system(size: 31, weight: .bold)).monospacedDigit()
                 if !unit.isEmpty { Text(unit).font(.system(size: 15, weight: .bold)) }
             }
         }
         .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
-        .foregroundStyle(Color.ink).frame(maxWidth: .infinity).frame(height: 80)
+        .foregroundStyle(main ? Color.onSun : Color.ink).frame(maxWidth: .infinity).frame(height: 80)
         .background(main ? Color.sun : .white, in: RoundedRectangle(cornerRadius: 16))
         .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) }
         .accessibilityElement(children: .combine)

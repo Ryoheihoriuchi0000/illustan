@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(Study.self) private var study
     @Environment(\.dismiss) private var dismiss
     @State private var plan = false
+    @State private var accent = false
     @State private var erase = false
     @State private var manage = false
     #if CHECK || DEBUG
@@ -20,6 +21,7 @@ struct SettingsView: View {
                 VStack(spacing: 0) {
                     Toggle("出題時に音声を再生", isOn: Binding(get: { study.s.sound }, set: { study.setSound($0); Haptic.pick.play() })).tint(Color.ink).frame(height: 56).line()
                     Button { plan = true } label: { row("1日の単語数", "\(study.perDay)語") }
+                    Button { accent = true } label: { row("アクセントカラー", dot: true) }.accessibilityIdentifier("accent")
                     if study.plus { Button { manage = true } label: { row("Plusプラン", store.planName) }.disabled(!store.renews) }
                     Link(destination: URL(string: site + "terms/")!) { row("利用規約") }
                     Link(destination: URL(string: site + "privacy/")!) { row("プライバシーポリシー") }
@@ -36,6 +38,7 @@ struct SettingsView: View {
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .fullScreenCover(isPresented: $plan) { PlanView() }
+        .fullScreenCover(isPresented: $accent) { AccentView() }
         #if CHECK || DEBUG
         .task { check = await Checks.allowed() }
         .fullScreenCover(isPresented: $checking) { CheckView() }
@@ -46,8 +49,8 @@ struct SettingsView: View {
             Button("キャンセル", role: .cancel) { Haptic.back.play() }
         } message: { Text("覚えた単語、星、カレンダーの記録がすべて削除されます。元に戻せません。") }
     }
-    private func row(_ t: String, _ v: String = "") -> some View {
-        HStack { Text(t); Spacer(); Text(v); Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)) }
+    private func row(_ t: String, _ v: String = "", dot: Bool = false) -> some View {
+        HStack { Text(t); Spacer(); Text(v); if dot { Circle().fill(Color.sun).overlay { Circle().strokeBorder(Color.ink, lineWidth: 2.5) }.frame(width: 26, height: 26).accessibilityLabel(Theme.shared.tone.name) }; Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)) }
             .foregroundStyle(Color.ink).frame(height: 56).contentShape(Rectangle()).line()
     }
 }

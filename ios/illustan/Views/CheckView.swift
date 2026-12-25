@@ -107,7 +107,7 @@ struct CheckView: View {
     private var side: Int { move.width > 30 ? 1 : move.width < -30 ? -1 : 0 }  // which stamp shows
     @ViewBuilder private var stamp: some View {
         if abs(move.width) > 30 {
-            Text(move.width > 0 ? "承認" : "却下・後回し").font(.system(size: 24, weight: .heavy)).foregroundStyle(move.width > 0 ? Color.ink : .white)
+            Text(move.width > 0 ? "承認" : "却下・後回し").font(.system(size: 24, weight: .heavy)).foregroundStyle(move.width > 0 ? Color.onSun : .white)
                 .padding(.horizontal, 18).padding(.vertical, 8).background(move.width > 0 ? Color.sun : Color.ink, in: Capsule()).padding(.top, 16)
         }
     }
@@ -217,7 +217,7 @@ struct CheckList: View {
             HStack(alignment: .top, spacing: 12) {
                 PictureView(word: w, side: 110, color: false).padding(3).card(12, width: 2)
                 VStack(alignment: .leading, spacing: 3) {
-                    if !v.text.isEmpty { Text(v.text).font(.system(size: 16, weight: .heavy)).padding(.horizontal, 6).padding(.vertical, 3).background(Color.sun, in: RoundedRectangle(cornerRadius: 6)) }
+                    if !v.text.isEmpty { Text(v.text).font(.system(size: 16, weight: .heavy)).foregroundStyle(Color.onSun).padding(.horizontal, 6).padding(.vertical, 3).background(Color.sun, in: RoundedRectangle(cornerRadius: 6)) }
                     Text(verbatim: w.w).font(.system(size: 19, weight: .heavy))
                     Text("\(w.pos)　\(w.ja)").font(.system(size: 14, weight: .bold))
                     if let n = Pictures.shared.note(w) { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 13)) }

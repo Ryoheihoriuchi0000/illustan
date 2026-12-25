@@ -5,14 +5,14 @@ import UIKit
 enum Drawing {
     private static let cache: NSCache<NSString, UIImage> = { let c = NSCache<NSString, UIImage>(); c.countLimit = 600; return c }()
 
-    @MainActor static func image(_ w: Word, side: CGFloat, scale: CGFloat, color: Bool = false, ground: UIColor = .white) -> UIImage {
+    @MainActor static func image(_ w: Word, side: CGFloat, scale: CGFloat, color: Bool = false, ground: Tone? = nil) -> UIImage {
         let px = max(1, Int((side * scale).rounded()))
-        let key = "\(Pictures.shared.key(w))-\(px)" + (color ? "-\(w.id)-\(ground == .white)-\(Pictures.shared.version)" : "") as NSString
+        let key = "\(Pictures.shared.key(w))-\(px)" + (color ? "-\(w.id)-\(ground?.hex ?? "")-\(Pictures.shared.version)" : "") as NSString
         if let i = cache.object(forKey: key) { return i }
         let f = UIGraphicsImageRendererFormat()
         f.scale = 1; f.opaque = true
         let i = UIGraphicsImageRenderer(size: CGSize(width: px, height: px), format: f).image { c in
-            ground.setFill(); c.fill(CGRect(x: 0, y: 0, width: px, height: px))
+            (ground.map { UIColor($0.ground) } ?? .white).setFill(); c.fill(CGRect(x: 0, y: 0, width: px, height: px))
             c.cgContext.scaleBy(x: CGFloat(px) / 600, y: CGFloat(px) / 600)
             let d = Pictures.shared.text(w)
             draw(String(decoding: d, as: UTF8.self), c.cgContext, color ? Pictures.shared.colors(w, d) : [:])
@@ -103,14 +103,15 @@ enum Drawing {
 struct PictureView: View {
     let word: Word
     var side: CGFloat
-    var learned = false  // on yellow
+    var learned = false  // on the accent color
+    var tone = Theme.shared.tone
     var color: Bool?  // nil: in color with Plus
     @Environment(Study.self) private var study
     @Environment(\.displayScale) private var scale
     var body: some View {
         let c = color ?? study.plus
-        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale, color: c, ground: c && learned ? UIColor(Color.sun) : .white))
+        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale, color: c, ground: c && learned ? tone : nil))
             .resizable().interpolation(.high).frame(width: side, height: side)
-        if learned && !c { i.colorMultiply(.sun) } else { i }
+        if learned && !c { i.colorMultiply(tone.ground) } else { i }
     }
 }

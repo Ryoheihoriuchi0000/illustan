@@ -183,6 +183,7 @@ struct QuizView: View {
         return Button { pick(c) } label: {
             Text(c.ja).font(.system(size: 20, weight: .bold)).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
                 .padding(.horizontal, 14).frame(maxWidth: .infinity).frame(minHeight: 50, maxHeight: 72)
+                .foregroundStyle(ring && c.id == word.id ? Color.onSun : Color.ink)
                 .background(ring && c.id == word.id ? Color.sun : .white, in: RoundedRectangle(cornerRadius: 16))
                 .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) }
                 .contentShape(Rectangle())
