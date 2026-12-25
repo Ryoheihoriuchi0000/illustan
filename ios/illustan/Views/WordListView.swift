@@ -66,11 +66,12 @@ struct WordListView: View {
     }
 
     private func row(_ w: Word) -> some View {
-        let covered = hide && !shown.contains(w.id)
+        let covered = hide && !shown.contains(w.id), ok = study.isOK(w.id)
         return HStack(spacing: 0) {
             Button { if covered { shown.insert(w.id) } else { typing = false; open = w } } label: {
                 HStack(spacing: 12) {
-                    PictureView(word: w, side: 54).opacity(covered ? 0 : 1)
+                    PictureView(word: w, side: 52, learned: ok).padding(3).background(ok ? Color.sunPaper : .white).clipShape(RoundedRectangle(cornerRadius: 11))
+                        .overlay { if ok { RoundedRectangle(cornerRadius: 11).strokeBorder(Color.ink, lineWidth: 2) } }.opacity(covered ? 0 : 1)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: w.w).font(.system(size: 19, weight: .bold))
                         Text(w.ja).font(.system(size: 13)).foregroundStyle(Color.sub)

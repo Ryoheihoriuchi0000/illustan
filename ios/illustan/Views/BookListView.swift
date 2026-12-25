@@ -25,10 +25,10 @@ struct BookListView: View {
         let on = b.id == study.s.book, ok = study.learned(in: b)
         return Button { study.setBook(b.id); dismiss() } label: {
             HStack(spacing: 14) {
-                BookCover(text: b.cover)
+                BookCover(book: b)
                 VStack(alignment: .leading, spacing: 7) {
                     Text(b.title).font(.system(size: 17, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
-                    Bar(value: Double(ok) / Double(b.words.count))
+                    Bar(value: Double(ok) / Double(b.words.count), tint: .level(b))
                     Text("\(ok.formatted()) / \(b.words.count.formatted())").font(.system(size: 13)).foregroundStyle(Color.sub)
                 }
                 Image(systemName: "checkmark").font(.system(size: 18, weight: .heavy)).opacity(on ? 1 : 0)

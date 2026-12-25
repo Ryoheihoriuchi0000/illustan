@@ -19,7 +19,7 @@ struct HomeView: View {
             Button { books = true } label: { bookCard }.buttonStyle(Touch()).accessibilityIdentifier("book")
             Text("今日の\(t.ids.count)語　覚えた \(t.done.count)").font(.system(size: 14, weight: .bold)).padding(.top, 12).padding(.bottom, 9)
                 .accessibilityIdentifier("today")
-            TodayRing(today: t, learned: study.learned(in: study.book), total: study.book.words.count)
+            TodayRing(today: t, learned: study.learned(in: study.book), total: study.book.words.count, tint: .level(study.book))
                 .frame(maxHeight: 330).layoutPriority(-1)
             Spacer(minLength: 10)
             HStack(spacing: 0) {
@@ -47,7 +47,7 @@ struct HomeView: View {
 
     private var bookCard: some View {
         HStack(spacing: 14) {
-            BookCover(text: study.book.cover)
+            BookCover(book: study.book)
             VStack(alignment: .leading, spacing: 1) {
                 Text("単語帳").font(.system(size: 13)).foregroundStyle(Color.sub)
                 Text(study.book.title).font(.system(size: 18, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
@@ -70,7 +70,7 @@ struct HomeView: View {
 
 /// The ring in the middle, with today's pictures on both sides. The more words, the smaller the pictures.
 struct TodayRing: View {
-    let today: Study.Today, learned: Int, total: Int
+    let today: Study.Today, learned: Int, total: Int, tint: Color
 
     var body: some View {
         GeometryReader { g in
@@ -90,9 +90,11 @@ struct TodayRing: View {
     private func circle(_ d: CGFloat) -> some View {
         ZStack {
             Circle().stroke(Color.track, lineWidth: d * 0.09)
-            Circle().trim(from: 0, to: total > 0 ? Double(learned) / Double(total) : 0)
-                .stroke(Color.ink, style: StrokeStyle(lineWidth: d * 0.09, lineCap: .round)).rotationEffect(.degrees(-90))
-                .opacity(learned > 0 ? 1 : 0)
+            ForEach([true, false], id: \.self) { frame in
+                Circle().trim(from: 0, to: total > 0 ? Double(learned) / Double(total) : 0)
+                    .stroke(frame ? Color.ink : tint, style: StrokeStyle(lineWidth: d * 0.09 - (frame ? 0 : 5), lineCap: .round)).rotationEffect(.degrees(-90))
+            }
+            .opacity(learned > 0 ? 1 : 0)
             VStack(spacing: 0) {
                 Text("覚えた単語").font(.system(size: 13)).foregroundStyle(Color.sub)
                 Text("\(learned)").font(.system(size: 40, weight: .heavy)).monospacedDigit().minimumScaleFactor(0.5)

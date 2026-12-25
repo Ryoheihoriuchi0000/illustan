@@ -69,8 +69,9 @@ struct RecordView: View {
                 ForEach(0 ..< pad + n, id: \.self) { i in
                     if i < pad { Color.clear.frame(height: 36) } else {
                         let d = first + i - pad, on = days.contains(d)
-                        Text("\(i - pad + 1)").font(.system(size: 16, weight: .bold)).foregroundStyle(on ? .white : Color.ink)
-                            .frame(width: 36, height: 36).background(on ? Color.ink : .clear, in: Circle())
+                        Text("\(i - pad + 1)").font(.system(size: 16, weight: .bold)).foregroundStyle(on ? Color.onSun : Color.ink)
+                            .frame(width: 36, height: 36).background(on ? Color.sun : .clear, in: Circle())
+                            .overlay { if on { Circle().strokeBorder(Color.ink, lineWidth: 2.5) } }
                             .overlay { if d == study.day { Circle().strokeBorder(Color.ink, lineWidth: 2.5).padding(-4) } }
                             .accessibilityLabel("\(i - pad + 1)日" + (on ? "、学習した" : ""))
                     }

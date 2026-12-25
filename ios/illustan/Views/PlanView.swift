@@ -13,10 +13,10 @@ struct PlanView: View {
             PageHead(title: "1日の単語数") { IconButton(name: "chevron.left", label: "戻る") { dismiss() }.padding(.leading, -14).accessibilityIdentifier("back") } right: { EmptyView() }
             VStack(spacing: 18) {
                 HStack(spacing: 14) {
-                    BookCover(text: b.cover)
+                    BookCover(book: b)
                     VStack(alignment: .leading, spacing: 6) {
                         Text(b.title).font(.system(size: 18, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
-                        Bar(value: Double(ok) / Double(b.words.count))
+                        Bar(value: Double(ok) / Double(b.words.count), tint: .level(b))
                         Text("覚えた \(ok.formatted())　残り \(left.formatted())").font(.system(size: 13)).foregroundStyle(Color.sub)
                     }
                 }

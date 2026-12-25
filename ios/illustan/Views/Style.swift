@@ -6,6 +6,12 @@ extension Color {
     static var sun: Color { Theme.shared.tone.color }
     static var onSun: Color { Theme.shared.tone.text }
     static var sunPaper: Color { Theme.shared.tone.ground }
+    /// The levels of an exam from easy to hard: green, blue, purple, pink, red. They do not follow the accent color.
+    static func level(_ b: Book) -> Color {
+        let c: [(Double, Double, Double)] = [(111, 220, 140), (134, 182, 255), (198, 166, 255), (255, 156, 203), (255, 130, 114)]
+        let v = c[min(Library.shared.level(b), c.count - 1)]
+        return Color(red: v.0 / 255, green: v.1 / 255, blue: v.2 / 255)
+    }
     static let line = Color(white: 0.87), track = Color(white: 0.9), sub = Color(white: 0.33)
 }
 
@@ -56,25 +62,27 @@ private struct PillLook: ButtonStyle {
 
 struct Bar: View {
     var value: Double
+    var tint: Color?  // with a black frame
     var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
                 Capsule().fill(Color.track)
-                if value > 0 { Capsule().fill(Color.ink).frame(width: max(g.size.height, g.size.width * min(1, value))) }
+                if value > 0 { Capsule().fill(tint ?? Color.ink).overlay { if tint != nil { Capsule().strokeBorder(Color.ink, lineWidth: 2) } }.frame(width: max(g.size.height, g.size.width * min(1, value))) }
             }
         }
-        .frame(height: 10).accessibilityHidden(true)
+        .frame(height: tint == nil ? 10 : 12).accessibilityHidden(true)
     }
 }
 
 struct BookCover: View {
-    let text: String
+    let book: Book
     var body: some View {
-        Text(text).font(.system(size: 17, weight: .heavy)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.5)
-            .multilineTextAlignment(.center).padding(.leading, 11).padding(.trailing, 4)
-            .frame(width: 50, height: 60).background(Color.ink)
-            .overlay(alignment: .leading) { Rectangle().fill(.white).frame(width: 2).padding(.leading, 6) }
-            .clipShape(UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 4, bottomTrailingRadius: 9, topTrailingRadius: 9))
+        let shape = UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 4, bottomTrailingRadius: 9, topTrailingRadius: 9)
+        Text(book.cover).font(.system(size: 17, weight: .heavy)).foregroundStyle(Color.ink).lineLimit(2).minimumScaleFactor(0.5)
+            .multilineTextAlignment(.center).padding(.leading, 12).padding(.trailing, 5)
+            .frame(width: 50, height: 60).background(Color.level(book))
+            .overlay(alignment: .leading) { Rectangle().fill(Color.ink).frame(width: 2).padding(.leading, 8) }
+            .clipShape(shape).overlay { shape.strokeBorder(Color.ink, lineWidth: 3) }
             .accessibilityHidden(true)
     }
 }
@@ -137,7 +145,10 @@ struct IconButton: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Image(systemName: name).font(.system(size: size, weight: .bold)).foregroundStyle(Color.ink)
+            ZStack {
+                if name == "star.fill" { Image(systemName: name).foregroundStyle(Color.sun); Image(systemName: "star") } else { Image(systemName: name) }
+            }
+            .font(.system(size: size, weight: .bold)).foregroundStyle(Color.ink)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(Touch(feel: feel ?? (label == "閉じる" || label == "戻る" ? .back : .tap))).accessibilityLabel(label)

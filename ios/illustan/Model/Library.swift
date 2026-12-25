@@ -23,6 +23,8 @@ struct Book: Decodable, Identifiable {
 final class Library {
     static let shared = Library()
     let words: [Word], books: [Book], pics: Data
+    /// Where a book stands in its exam: 0 is the easiest.
+    func level(_ b: Book) -> Int { books.filter { $0.exam == b.exam }.firstIndex { $0.id == b.id } ?? 0 }
     let index: [String: Int], exams: [String], more: [String: More]
 
     private struct File: Decodable { let words: [Word]; let books: [Book] }
