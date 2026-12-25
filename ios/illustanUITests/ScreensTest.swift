@@ -237,6 +237,14 @@ final class ScreensTest: Screens {
         app.terminate(); app.launchEnvironment["ADS"] = nil; app.launch()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); sleep(5)
         XCTAssertFalse(strip.exists)
+        // TestFlight has a switch for the advertisements; turned on, they are there on the first day too.
+        for on in [false, true, false] {  // it stays off for the tests after this one
+            app.descendants(matching: .any)["設定"].firstMatch.tap()
+            let s = app.switches["ads-on"].firstMatch
+            XCTAssertTrue(s.waitForExistence(timeout: 20)); s.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+            sleep(1); XCTAssertEqual(s.value as? String, on ? "1" : "0"); shot("ad5-switch-\(on)"); tap("close")
+            XCTAssertTrue(on ? strip.waitForExistence(timeout: 20) : strip.waitForNonExistence(timeout: 20)); shot("ad5-home-\(on)")
+        }
     }
 
     /// The owner looks through the drawings: right, left, a tap; closing the note changes nothing; the three folders.

@@ -35,23 +35,38 @@ final class Ads: NSObject {
     @ObservationIgnored private var loadedAt = Date.distantPast
     @ObservationIgnored private var closedAt = Date.distantPast
     private var early: Bool
+    /// The switch in the settings of the builds for TestFlight. Always nil in the App Store. On: without the wait of the first day.
+    private(set) var test: Bool?
+    private var off: Bool { test == false }
+    #if CHECK || DEBUG
+    func setTest(_ on: Bool) {
+        test = on; keep.set(on, forKey: "ads.test"); early = Self.isEarly
+        if on { startIfNeeded(); load() } else { ad = nil; cover = false }
+    }
+    #endif
 
     init(study: Study) {
         self.study = study
         if keep.object(forKey: "ads.first") == nil { keep.set(Date.now, forKey: "ads.first") }
         early = Self.isEarly
+        #if CHECK || DEBUG
+        test = keep.object(forKey: "ads.test") as? Bool
+        #endif
         super.init()
-        if !study.plus, !early, Self.answered { count(); cover = due }
+        if !study.plus, !early, !off, Self.answered { count(); cover = due }
     }
 
     private static var answered: Bool { ATTrackingManager.trackingAuthorizationStatus != .notDetermined }
     private static var isEarly: Bool {
+        #if CHECK || DEBUG
+        if UserDefaults.standard.bool(forKey: "ads.test") { return false }
+        #endif
         #if DEBUG  // the UI test does not wait a day
         if ProcessInfo.processInfo.environment["ADS"] != nil { return false }
         #endif
         return Date.now.timeIntervalSince(UserDefaults.standard.object(forKey: "ads.first") as? Date ?? .now) < firstDay
     }
-    var canShow: Bool { started && !study.plus && !early }
+    var canShow: Bool { started && !study.plus && !early && !off }
 
     private var opens: Int { get { keep.integer(forKey: "ads.opens") } set { keep.set(newValue, forKey: "ads.opens") } }
     private func count() { opens = min(opens + 1, Self.every) }
@@ -97,7 +112,7 @@ final class Ads: NSObject {
         loading = true
         Task {
             defer { loading = false }
-            if let a = try? await AppOpenAd.load(with: Unit.open, request: Request()) { a.fullScreenContentDelegate = self; ad = a; loadedAt = .now }
+            if let a = try? await AppOpenAd.load(with: Unit.open, request: Request()), canShow { a.fullScreenContentDelegate = self; ad = a; loadedAt = .now }
         }
     }
     /// Only on the plain screens of the app: never over a question, a sheet or the purchase screen.
