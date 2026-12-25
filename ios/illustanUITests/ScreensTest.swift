@@ -6,6 +6,7 @@ final class ScreensTest: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
     func shot(_ n: String) {
+        usleep(700_000)  // let the pressed look and the sheet finish moving
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = n; a.lifetime = .keepAlways
         add(a)
@@ -17,7 +18,7 @@ final class ScreensTest: XCTestCase {
     }
     var today: String { app.staticTexts["today"].label }
 
-    func testWalk() throws {
+    func testA_Walk() throws {
         app.launch()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         shot("01-home")
@@ -88,7 +89,7 @@ final class ScreensTest: XCTestCase {
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS '覚えた単語'")).firstMatch.exists || app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '覚えた単語' AND label CONTAINS '10'")).firstMatch.exists)
     }
 
-    func testMany() throws {
+    func testB_Many() throws {
         app.launch()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         tap("tab-2"); tap("plan")

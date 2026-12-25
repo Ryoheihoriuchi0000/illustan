@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { do: [build, screens] }
+      matrix: { do: [build, Pro, small, Duo] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -29,15 +29,18 @@ jobs:
         if: matrix.do == 'build'
         run: xcodebuild -project ios/illustan.xcodeproj -scheme illustan -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build -quiet
       - name: 画面を順に開いて撮る
-        if: matrix.do == 'screens'
+        if: matrix.do != 'build'
         run: |
-          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[(k,x['name'],x['udid']) for k in d if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')];k=max(c)[0];c=[x for x in c if x[0]==k];print(next((x[2] for x in c if x[1].endswith(' Pro')),c[0][2]))")
-          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id"
+          xcrun simctl list devices available
+          id=$(xcrun simctl list devices available -j | python3 ios/tools/device.py ${{ matrix.do }})
+          xcrun simctl boot "$id" &
+          xcodebuild build-for-testing -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet
+          wait; xcrun simctl bootstatus "$id"
           xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 || true
-          xcodebuild test -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd -resultBundlePath "$RUNNER_TEMP/r.xcresult" CODE_SIGNING_ALLOWED=NO -quiet
+          xcodebuild test-without-building -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd -resultBundlePath "$RUNNER_TEMP/r.xcresult"
       - name: 撮った絵を取り出す
-        if: always() && matrix.do == 'screens'
+        if: always() && matrix.do != 'build'
         run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/r.xcresult" --output-path "$RUNNER_TEMP/shots" || true
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.do == 'screens'
-        with: { name: shots, path: "${{ runner.temp }}/shots", retention-days: 7, if-no-files-found: ignore }
+        if: always() && matrix.do != 'build'
+        with: { name: "shots-${{ matrix.do }}", path: "${{ runner.temp }}/shots", retention-days: 7, if-no-files-found: ignore }
