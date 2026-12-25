@@ -144,11 +144,14 @@ final class ScreensTest: Screens {
 
     /// The build for this test carries a wrong picture for "time"; the app has to replace it with the one on the website.
     func testD_NewPicture() throws {
+        if let r = ProcessInfo.processInfo.environment["REMOTE"] { app.launchEnvironment["REMOTE"] = r }  // a folder plays the website: a new picture and new words under it
         open()
         tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-1")
         tap("find"); app.typeText("time\n")
         XCTAssertTrue(app.descendants(matching: .any)["row-time"].firstMatch.waitForExistence(timeout: 20))
-        tap("row-time"); shot("22-new-picture"); tap("close")
+        tap("row-time"); shot("22-new-picture")
+        if app.launchEnvironment["REMOTE"] != nil { XCTAssertTrue(app.staticTexts["note"].label.contains("REMOTE"), "old words: " + app.staticTexts["note"].label) }
+        tap("close")
 
         // The icon on the Home Screen. Closing the app shows it on every phone; the Home press does nothing on the simulator of the Duo.
         XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
@@ -160,7 +163,8 @@ final class ScreensTest: Screens {
         XCTAssertTrue(icon.isHittable); shot("23-icon")
     }
 
-    func testB_Many() throws {
+    @MainActor func testB_Many() async throws {
+        try await shop.buyProduct(identifier: "com.artemis.illustan.plus.yearly")
         open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         tap("tab-2"); tap("plan")

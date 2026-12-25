@@ -7,6 +7,15 @@ exports.paint=t=>{const P=K.shapes(t),o={};let n=0,e=0;const dogs=P.filter(p=>DO
  if((p.kind==M.head||p.kind==M.face)&&P.some(q=>q.i>p.i&&q.w&&q.z>p.z*.3&&has(q)))c='#d8efff';
  if(c=='#c98a4b'&&t.split('\n').some(l=>l[0]=='T'&&(m=>m[4]>p.a&&m[4]<p.A&&m[5]>p.b&&m[5]<p.B+9)(l.split('|')[2].split(' ').map(Number))))c='#ffe9a8';
  if(c=='shirt')c=SH[n++%5];if(c=='stripe')c=e++%2?null:'#ff6b5a';if(c)o[p.i]=c}
+ // A white round shape with two black eyes side by side is a face, whatever else is in it; one that holds many white shapes and no eyes is a lens.
+ const eyes=p=>{const e=P.filter(q=>q!==p&&/^111/.test(q.c)&&/^bO/.test(q.kind)&&q.z<p.z*.2&&q.a>p.a&&q.A<p.A&&q.b>p.b&&q.B<p.B&&!P.some(r=>r!==p&&r!==q&&r.z<p.z*.95&&r.z>q.z*1.5&&r.a<=q.a&&r.A>=q.A&&r.b<=q.b&&r.B>=q.B&&r.a>=p.a-1&&r.A<=p.A+1));return e.some((q,k)=>e.some((r,j)=>j>k&&Math.abs(q.b-r.b)<p.z*.05&&Math.abs(q.z-r.z)<3&&Math.abs((q.a+q.A+r.a+r.A)/4-(p.a+p.A)/2)<p.z*.12))};
+ for(const p of P){if(o[p.i]=='#d8efff'&&/^wO/.test(p.kind)&&eyes(p))o[p.i]='#ffd9b3';else if(o[p.i]=='#ffd9b3'&&/^wO/.test(p.kind)&&p.z>150&&!eyes(p)&&P.filter(q=>q.w&&q.i>p.i&&q.a>p.a&&q.A<p.A&&q.b>p.b&&q.B<p.B).length>2)o[p.i]='#d8efff'
+  const mid=q=>Math.abs((q.a+q.A-p.a-p.A)/2)<p.z*.06,inP=q=>q!==p&&q.i>p.i&&q.a>p.a&&q.A<p.A&&q.b>p.b&&q.B<p.B;
+  if(/^wO/.test(p.kind)&&o[p.i]&&!eyes(p)&&P.some(q=>inP(q)&&mid(q)&&/^wO/.test(q.kind)&&q.z>p.z*.58&&q.z<p.z*.85&&Math.abs((q.b+q.B-p.b-p.B)/2)<p.z*.08&&eyes(q)))o[p.i]='#c98a4b'; // a lion
+  if(o[p.i]=='#ffd9b3'&&eyes(p)&&P.some(q=>inP(q)&&mid(q)&&o[q.i]=='#ffb3c7'&&q.A-q.a>p.z*.3))o[p.i]='#ffb3c7'} // a pig
+ // Round shapes of one size that touch (the leaves of a clover, the petals of a flower, grapes) have one color: the one most of them have.
+ const R=P.filter(p=>/^wO/.test(p.kind)&&!/face|text/.test(p.kind)),seen=new Set;for(const p of R){if(seen.has(p))continue;const g=[p];seen.add(p);for(const q of g)for(const r of R)if(!seen.has(r)&&Math.abs(r.z-q.z)<2&&Math.hypot((r.a+r.A-q.a-q.A)/2,(r.b+r.B-q.b-q.B)/2)<q.z*1.15){seen.add(r);g.push(r)}
+  if(g.length<4)continue;const n={};for(const q of g){const c=o[q.i];if(c&&c!='#ffd9b3'&&c!='#d8efff')n[c]=(n[c]||0)+1}const[c,k]=Object.entries(n).sort((x,y)=>y[1]-x[1])[0]||[];if(k>=g.length/2)for(const q of g)o[q.i]=c}
  // A body: an open line (or a white shape the table does not know) that starts right under a face.
  const L=t.split('\n'),faces=P.filter(p=>o[p.i]=='#ffd9b3'&&(p.A-p.a)>20);L.forEach((l,i)=>{if(o[i]||l[0]!='S'&&!l.startsWith('Fffffff'))return;const d=l.split('|').pop(),v=(d.match(/-?[\d.]+/g)||[]).map(Number),X=v.filter((_,k)=>k%2==0),Y=v.filter((_,k)=>k%2);if(X.length<4||l[0]=='S'&&(d.includes('Z')||(d.match(/M/g)||[]).length>1))return;
   const a=Math.min(...X),A=Math.max(...X),b=Math.min(...Y),B=Math.max(...Y);if(l[0]=='S'&&(Math.abs(Y[0]-B)>9||Math.abs(Y.at(-1)-B)>9||L[i-1]?.[0]=='F'&&L[i-1].split('|')[1]==d))return;

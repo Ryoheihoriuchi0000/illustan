@@ -1,7 +1,8 @@
-// Lets the app take new pictures from the website without an App Store update.
-// Run on the site's folder before every publish that changes pictures: node ios/tools/serve.js <site folder>
+// Lets the app take new pictures, new words under them and new colors from the website without an App Store update.
+// Run on the site's folder before every publish that changes pictures: node ios/tools/serve.js <site folder> [more.json made by data.js from the same site]
 // app/1/index.json  { pics: { word id: hash } }  every picture that changed since ios/tools/base.json was made
 // app/1/p/<hash>.txt  the drawing itself, in the app's own format (ios/tools/svg.js)
+// "more" in the index: the hash of the file with the words under the pictures and the colors; it is also in app/1/p
 // A word stays in the index once it is there, so an app of any age ends up with the picture the site has now.
 // If the format of the drawings ever changes, use app/2 and keep app/1 for the older apps.
 const fs=require('fs'),path=require('path'),svg=require('./svg');const SITE=process.argv[2],D=SITE+'/app/1',B=__dirname+'/base.json';
@@ -11,4 +12,5 @@ if(process.argv[3]=='--base'){fs.writeFileSync(B,JSON.stringify(now,null,0).repl
 const base=JSON.parse(fs.readFileSync(B)),old=fs.existsSync(D+'/index.json')?JSON.parse(fs.readFileSync(D+'/index.json')).pics:{},pics={};
 for(const id in now)if(base[id]!=now[id]||old[id])pics[id]=now[id];
 fs.mkdirSync(D+'/p',{recursive:true});for(const id in pics)fs.writeFileSync(`${D}/p/${pics[id]}.txt`,text[id]);
-fs.writeFileSync(D+'/index.json',JSON.stringify({pics}));console.log(Object.keys(pics).length+' pictures for the app to take');
+let more;if(process.argv[3]){const t=fs.readFileSync(process.argv[3]);if(t.length>7e6)throw Error('too big for the app');more=hash(t);fs.writeFileSync(`${D}/p/${more}.txt`,t)}
+fs.writeFileSync(D+'/index.json',JSON.stringify({pics,more}));console.log(Object.keys(pics).length+' pictures for the app to take');

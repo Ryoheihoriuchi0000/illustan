@@ -2,12 +2,17 @@ import CryptoKit
 import Foundation
 import Observation
 
-/// The drawings. They come with the app, and the ones redrawn since are taken from the website when the app opens.
+/// The drawings and the words under them. They come with the app, and the ones changed since are taken from the website when the app opens.
 /// Without a connection, or when anything about a download is wrong, the drawing that came with the app stays.
 @MainActor @Observable
 final class Pictures {
     static let shared = Pictures()
-    private static let server = URL(string: "https://illustan.artemisapp.fyi/app/1/")!
+    private static let server: URL = {
+        #if DEBUG
+        if let p = ProcessInfo.processInfo.environment["REMOTE"] { return URL(fileURLWithPath: p, isDirectory: true) }  // the test plays the website with a folder
+        #endif
+        return URL(string: "https://illustan.artemisapp.fyi/app/1/")!
+    }()
     private struct Index: Codable { var pics: [String: String]; var more: String? }
 
     /// Word id -> hash of the newer drawing that is already on this device.
@@ -96,7 +101,10 @@ final class Pictures {
         if whole { lastCheck = .now }  // otherwise the rest is taken the next time the app opens
     }
     private func get(_ path: String) async -> Data? {
-        guard let (d, r) = try? await session.data(from: Self.server.appending(path: path)), (r as? HTTPURLResponse)?.statusCode == 200, d.count < 2_000_000 else { return nil }
+        #if DEBUG
+        if Self.server.isFileURL { return try? Data(contentsOf: Self.server.appending(path: path)) }
+        #endif
+        guard let (d, r) = try? await session.data(from: Self.server.appending(path: path)), (r as? HTTPURLResponse)?.statusCode == 200, d.count < 8_000_000 else { return nil }
         return d
     }
 }

@@ -27,8 +27,13 @@ final class Ads: NSObject {
     private(set) var cover = false
     @ObservationIgnored private let study: Study
     @ObservationIgnored private let keep = UserDefaults.standard
-    @ObservationIgnored private var starting = false, loading = false, showing = false, wasAway = false
-    @ObservationIgnored private var ad: AppOpenAd?, loadedAt = Date.distantPast, closedAt = Date.distantPast
+    @ObservationIgnored private var starting = false
+    @ObservationIgnored private var loading = false
+    @ObservationIgnored private var showing = false
+    @ObservationIgnored private var wasAway = false
+    @ObservationIgnored private var ad: AppOpenAd?
+    @ObservationIgnored private var loadedAt = Date.distantPast
+    @ObservationIgnored private var closedAt = Date.distantPast
     private var early: Bool
 
     init(study: Study) {

@@ -12,7 +12,7 @@ struct Verdict: Codable, Equatable {
         var name: String { switch self { case .ok: "承認"; case .later: "却下・後回し"; case .fix: "却下・指示" } }
     }
     var kind: Kind, text: String, date: Date
-    var drawing: String  // a drawing that changes afterwards comes back to be looked at again
+    var drawing: String  // a drawing that changes afterwards, or the words under it, comes back to be looked at again
 }
 
 @MainActor @Observable
@@ -53,7 +53,7 @@ final class Checks {
             return "【\(k.name)】\(l.count)\n" + (k == .fix ? l.map { "\($0.word.id)：\($0.verdict.text)" }.joined(separator: "\n") : l.map(\.word.id).joined(separator: ","))
         }.joined(separator: "\n\n")
     }
-    private func hash(_ w: Word) -> String { SHA256.hash(data: Pictures.shared.text(w)).prefix(4).map { String(format: "%02x", $0) }.joined() }
+    private func hash(_ w: Word) -> String { SHA256.hash(data: Pictures.shared.text(w) + Data((Pictures.shared.note(w) ?? "").utf8)).prefix(4).map { String(format: "%02x", $0) }.joined() }
 }
 
 struct CheckView: View {
@@ -93,7 +93,7 @@ struct CheckView: View {
         }
         .frame(maxWidth: 560).frame(maxWidth: .infinity)
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
-        .onAppear { checks.refresh() }
+        .onAppear { checks.refresh() }.onChange(of: Pictures.shared.version) { checks.refresh() }
         .sheet(item: $writing) { w in
             CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft); draft = "" }
         }

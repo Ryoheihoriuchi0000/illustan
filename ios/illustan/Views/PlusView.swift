@@ -57,7 +57,7 @@ struct PlusView: View {
                         Text("\(n)語").font(.system(size: 15, weight: .bold)).frame(width: 44, alignment: .leading)
                         GeometryReader { g in
                             HStack(spacing: 8) {
-                                RoundedRectangle(cornerRadius: 6).fill(n > 10 ? Color.sun : Color(white: 0.82)).frame(width: max(8, (g.size.width - 76) * CGFloat(days(n)) / CGFloat(days(10))))
+                                RoundedRectangle(cornerRadius: 6).fill(n > 10 ? Color.sun : Color(white: 0.82)).overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: n > 10 ? 3 : 0) }.frame(width: max(8, (g.size.width - 76) * CGFloat(days(n)) / CGFloat(days(10))))
                                 Text("\(days(n))日").font(.system(size: n > 10 ? 22 : 16, weight: n > 10 ? .heavy : .bold)).fixedSize()
                             }
                             .frame(height: g.size.height)
@@ -106,7 +106,7 @@ struct PlusView: View {
                     Text(r.name).font(.system(size: 15, weight: .bold)).frame(width: 52, alignment: .leading)
                     GeometryReader { g in
                         HStack(spacing: 8) {
-                            RoundedRectangle(cornerRadius: 6).fill(r.n > 7 ? Color.sun : Color(white: 0.82)).frame(width: max(8, (g.size.width - 88) * r.n / 8.71))
+                            RoundedRectangle(cornerRadius: 6).fill(r.n > 7 ? Color.sun : Color(white: 0.82)).overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: r.n > 7 ? 3 : 0) }.frame(width: max(8, (g.size.width - 88) * r.n / 8.71))
                             Text("\(r.n, format: .number.precision(.fractionLength(2)))枚").font(.system(size: r.n > 7 ? 19 : 15, weight: r.n > 7 ? .heavy : .bold)).fixedSize()
                         }
                         .frame(height: g.size.height)
