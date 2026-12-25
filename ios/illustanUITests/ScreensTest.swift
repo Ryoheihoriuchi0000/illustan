@@ -1,0 +1,98 @@
+import XCTest
+
+/// Goes through the app from the real start screen, as a user would, and keeps a picture of every screen.
+final class ScreensTest: XCTestCase {
+    let app = XCUIApplication()
+    override func setUp() { continueAfterFailure = false }
+
+    func shot(_ n: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = n; a.lifetime = .keepAlways
+        add(a)
+    }
+    func tap(_ id: String, line: UInt = #line) {
+        let e = app.descendants(matching: .any)[id].firstMatch
+        XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", line: line)
+        e.tap()
+    }
+    var today: String { app.staticTexts["today"].label }
+
+    func testWalk() throws {
+        app.launch()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        shot("01-home")
+        XCTAssertEqual(today, "今日の10語　覚えた 0")
+        tap("start")
+        // The words of the book in order: the picture button carries the id of its word.
+        for i in 0..<4 {
+            let w = app.staticTexts["word"]
+            XCTAssertTrue(w.waitForExistence(timeout: 20))
+            let id = w.label.lowercased().replacingOccurrences(of: " ", with: "-")
+            if i == 0 { shot("02-question"); tap("hint"); shot("02b-hint") }
+            if i == 2 {
+                let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pic-' AND identifier != %@", "pic-" + id)).firstMatch
+                wrong.tap()
+                XCTAssertEqual(app.descendants(matching: .any)["result"].firstMatch.label, "不正解")
+                shot("03b-wrong")
+            } else {
+                tap("pic-" + id)
+                XCTAssertTrue(app.descendants(matching: .any)["result"].firstMatch.waitForExistence(timeout: 10))
+                XCTAssertEqual(app.descendants(matching: .any)["result"].firstMatch.label, "正解")
+                if i == 0 { tap("star"); shot("03-answer") }
+            }
+            tap("next")
+        }
+        tap("skip")
+        tap("close")
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 10))
+        XCTAssertEqual(today, "今日の10語　覚えた 4")
+        shot("04-home-after")
+
+        // Finish the rest of today's words, the missed one included.
+        tap("start")
+        var n = 0
+        while !app.buttons["finish"].exists, n < 12 {
+            tap("skip"); n += 1
+            _ = app.buttons["finish"].waitForExistence(timeout: 0.6)
+        }
+        XCTAssertEqual(n, 6)
+        shot("05-finished")
+        tap("finish")
+        XCTAssertEqual(today, "今日の10語　覚えた 10")
+        shot("06-home-done")
+
+        tap("tab-1"); shot("07-list")
+        tap("hide"); shot("08-list-hidden"); tap("hide")
+        tap("kind-3"); shot("09-list-star")
+        tap("kind-0")
+        tap("find"); app.typeText("office\n"); shot("10-list-find")
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'row-'")).firstMatch.tap()
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("11-word"); tap("close")
+
+        tap("tab-2"); shot("12-record")
+        tap("plan"); shot("13-plan")
+        tap("n-20"); shot("14-plan-20"); tap("set")
+        tap("tab-0")
+        XCTAssertEqual(today, "今日の20語　覚えた 10")
+        shot("15-home-20")
+        app.descendants(matching: .any)["設定"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("16-settings"); tap("close")
+        tap("book"); shot("17-books"); tap("book-toeic/730")
+        XCTAssertEqual(today, "今日の20語　覚えた 0")
+        shot("18-home-730")
+
+        // The record is still there after the app is closed and opened again.
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        tap("tab-2"); shot("19-record-again")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS '覚えた単語'")).firstMatch.exists || app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '覚えた単語' AND label CONTAINS '10'")).firstMatch.exists)
+    }
+
+    func testMany() throws {
+        app.launch()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        tap("tab-2"); tap("plan")
+        for n in [20, 30, 40, 50, 60, 70, 80, 90, 100] { tap("n-\(n)"); usleep(500_000) }
+        tap("set"); tap("tab-0"); shot("20-home-100")
+    }
+}

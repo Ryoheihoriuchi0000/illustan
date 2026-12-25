@@ -1,0 +1,143 @@
+import Foundation
+import Observation
+
+/// What the user has learned. A word answered correctly is "覚えた" and comes back after 1, 3, 7, 14, 30 and 60 days;
+/// a wrong answer sends it back to the start.
+@Observable
+final class Study {
+    struct Mark: Codable { var step = 0, due = 0, ok = false, star = false, seen = false }
+    struct Today: Codable { var day: Int; var ids: [String]; var done: [String] = [] }
+    struct Saved: Codable {
+        var marks: [String: Mark] = [:]
+        var book = "toeic/500"
+        var perDay = 10
+        var days: [Int] = []
+        var today: [String: Today] = [:]
+        var sound = true
+    }
+    static let gaps = [1, 3, 7, 14, 30, 60]
+
+    private(set) var s: Saved
+    private(set) var day: Int
+    private let file: URL
+    private let lib = Library.shared
+
+    init() {
+        let dir = URL.applicationSupportDirectory
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        file = dir.appending(path: "progress.json")
+        day = Self.dayNumber(.now)
+        if let d = try? Data(contentsOf: file) {
+            if let v = try? JSONDecoder().decode(Saved.self, from: d) { s = v } else {
+                // Never write over a file that could not be read: keep it beside the new one.
+                try? FileManager.default.moveItem(at: file, to: dir.appending(path: "progress-\(Int(Date.now.timeIntervalSince1970)).json"))
+                s = Saved()
+            }
+        } else { s = Saved() }
+        prepareToday()
+    }
+
+    func save() { if let d = try? JSONEncoder().encode(s) { try? d.write(to: file, options: .atomic) } }
+
+    // MARK: days
+    private static let first = DateComponents(year: 2001, month: 1, day: 1)
+    static var calendar: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = .current; return c }
+    static func dayNumber(_ d: Date) -> Int {
+        let c = calendar
+        return c.dateComponents([.day], from: c.date(from: first)!, to: c.startOfDay(for: d)).day!
+    }
+    func refreshDay() {
+        let n = Self.dayNumber(.now)
+        if n != day { day = n; prepareToday() }
+    }
+    var streak: Int {
+        let d = Set(s.days)
+        var n = d.contains(day) ? day : day - 1, c = 0
+        while d.contains(n) { c += 1; n -= 1 }
+        return c
+    }
+
+    // MARK: book and today's words
+    var book: Book { lib.book(s.book) }
+    func setBook(_ id: String) { s.book = id; prepareToday(); save() }
+    func setPerDay(_ n: Int) { s.perDay = n; prepareToday(resize: true); save() }
+    func setSound(_ on: Bool) { s.sound = on; save() }
+
+    func mark(_ id: String) -> Mark { s.marks[id] ?? Mark() }
+    func isOK(_ id: String) -> Bool { s.marks[id]?.ok ?? false }
+    func learned(in b: Book) -> Int { b.words.reduce(0) { $0 + (isOK(lib.words[$1].id) ? 1 : 0) } }
+    var learnedAll: Int { s.marks.values.reduce(0) { $0 + ($1.ok ? 1 : 0) } }
+
+    var today: Today { s.today[s.book] ?? Today(day: day, ids: []) }
+    var newLeft: [String] { let t = today, d = Set(t.done); return t.ids.filter { !d.contains($0) } }
+    var reviews: [String] {
+        let t = Set(today.ids)
+        return book.words.compactMap { i in
+            let id = lib.words[i].id
+            guard let m = s.marks[id], m.seen, m.due <= day, m.step < Self.gaps.count, !t.contains(id) else { return nil }
+            return id
+        }
+    }
+    /// Words of the book that have not been shown yet.
+    private func fresh(_ n: Int, except: Set<String>) -> [String] {
+        guard n > 0 else { return [] }
+        var o: [String] = []
+        for i in book.words {
+            let id = lib.words[i].id
+            if !(s.marks[id]?.seen ?? false), !except.contains(id) { o.append(id); if o.count == n { break } }
+        }
+        return o
+    }
+    private func prepareToday(resize: Bool = false) {
+        s.today = s.today.filter { $0.value.day == day }
+        if var t = s.today[s.book] {
+            guard resize else { return }
+            let keep = max(s.perDay, t.done.count)
+            if t.ids.count > keep {
+                let d = Set(t.done); var spare = keep - t.done.count
+                t.ids = t.ids.filter { id in if d.contains(id) { return true }; spare -= 1; return spare >= 0 }
+            } else { t.ids += fresh(keep - t.ids.count, except: Set(t.ids)) }
+            s.today[s.book] = t
+        } else { s.today[s.book] = Today(day: day, ids: fresh(s.perDay, except: [])) }
+    }
+    /// Adds another day's worth of words after today's are finished.
+    func addMore() {
+        var t = today
+        t.ids += fresh(s.perDay, except: Set(t.ids))
+        s.today[s.book] = t; save()
+    }
+    var hasMore: Bool { !fresh(1, except: Set(today.ids)).isEmpty }
+
+    // MARK: answers
+    func answer(_ id: String, right: Bool, firstTry: Bool) {
+        var m = mark(id)
+        m.seen = true
+        if right {
+            m.ok = true
+            m.step = firstTry ? min(m.step + 1, Self.gaps.count) : 1
+            m.due = day + Self.gaps[min(m.step, Self.gaps.count) - 1]
+            finishToday(id)
+        } else { m.ok = false; m.step = 0; m.due = day }
+        s.marks[id] = m
+        touchDay(); save()
+    }
+    /// "もう覚えた": the word is learned and does not come back.
+    func skip(_ id: String) {
+        var m = mark(id)
+        m.seen = true; m.ok = true; m.step = Self.gaps.count
+        s.marks[id] = m
+        finishToday(id); touchDay(); save()
+    }
+    func toggleStar(_ id: String) { var m = mark(id); m.star.toggle(); s.marks[id] = m; save() }
+    func toggleOK(_ id: String) {
+        var m = mark(id)
+        if m.ok { m.ok = false; m.step = 0; m.due = day } else { m.ok = true; m.step = Self.gaps.count; finishToday(id) }
+        m.seen = true
+        s.marks[id] = m; save()
+    }
+    private func finishToday(_ id: String) {
+        for (k, var t) in s.today where t.ids.contains(id) && !t.done.contains(id) { t.done.append(id); s.today[k] = t }
+    }
+    private func touchDay() { if !s.days.contains(day) { s.days.append(day) } }
+    func eraseAll() { let keep = s; s = Saved(); s.book = keep.book; s.perDay = keep.perDay; s.sound = keep.sound; prepareToday(); save() }
+}

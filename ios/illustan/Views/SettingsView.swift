@@ -1,0 +1,42 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(Study.self) private var study
+    @Environment(\.dismiss) private var dismiss
+    @State private var plan = false
+    @State private var erase = false
+    private let site = "https://illustan.artemisapp.fyi/"
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PageHead(title: "設定") { EmptyView() } right: { IconButton(name: "xmark", label: "閉じる") { dismiss() }.padding(.trailing, -10).accessibilityIdentifier("close") }
+            ScrollView {
+                VStack(spacing: 0) {
+                    Toggle("問題が出た時に音声を流す", isOn: Binding(get: { study.s.sound }, set: { study.setSound($0) })).tint(Color.ink).frame(height: 56).line()
+                    Button { plan = true } label: { row("1日の単語数", "\(study.s.perDay)語") }
+                    Link(destination: URL(string: site + "terms/")!) { row("利用規約") }
+                    Link(destination: URL(string: site + "privacy/")!) { row("プライバシーポリシー") }
+                    Link(destination: URL(string: site + "credits/")!) { row("出典とライセンス") }
+                    Button { erase = true } label: { row("学習の記録を消す") }
+                    Text("TOEIC、TOEFL、TOEFL iBT は ETS の登録商標です。英検® は、公益財団法人 日本英語検定協会の登録商標です。IELTS は共同所有者（British Council、IDP IELTS、Cambridge University Press & Assessment）の登録商標です。このアプリは、これらの団体の承認や推奨を受けたものではありません。")
+                        .font(.system(size: 12)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 20)
+                }
+                .buttonStyle(.plain).font(.system(size: 16, weight: .bold)).padding(.horizontal, 20).padding(.bottom, 24)
+            }
+        }
+        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .fullScreenCover(isPresented: $plan) { PlanView() }
+        .confirmationDialog("学習の記録を消しますか？", isPresented: $erase, titleVisibility: .visible) {
+            Button("消す", role: .destructive) { study.eraseAll() }
+            Button("やめる", role: .cancel) {}
+        } message: { Text("覚えた単語、星、カレンダーの記録が全部消えます。元に戻せません。") }
+    }
+    private func row(_ t: String, _ v: String = "") -> some View {
+        HStack { Text(t); Spacer(); Text(v); Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)) }
+            .foregroundStyle(Color.ink).frame(height: 56).contentShape(Rectangle()).line()
+    }
+}
+
+private extension View {
+    func line() -> some View { overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) } }
+}
