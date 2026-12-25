@@ -6,7 +6,10 @@ import Observation
 @Observable
 final class Study {
     struct Mark: Codable { var step = 0, due = 0, ok = false, star = false, seen = false }
-    struct Today: Codable { var day: Int; var ids: [String]; var done: [String] = [] }
+    struct Today: Codable {
+        var day: Int; var ids: [String]; var done: [String] = []
+        var plus: Bool?  // chosen while Plus was on: this list stays whole until the day ends
+    }
     struct Saved: Codable {
         var marks: [String: Mark] = [:]
         var book = "toeic/500"
@@ -15,10 +18,12 @@ final class Study {
         var today: [String: Today] = [:]
         var sound = true
     }
+    static let freeLimit = 10  // new words a day without Plus, all books together
     static let gaps = [1, 3, 7, 14, 30, 60], over = gaps.count + 1  // a word at "over" does not come back
 
     private(set) var s: Saved
     private(set) var day: Int
+    private(set) var plus = PlusStore.saved
     private let file: URL
     private let lib = Library.shared
 
@@ -26,7 +31,7 @@ final class Study {
         let dir = URL.applicationSupportDirectory
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         file = dir.appending(path: "progress.json")
-        day = Self.dayNumber(.now)
+        day = Self.now
         if let d = try? Data(contentsOf: file) {
             if let v = try? JSONDecoder().decode(Saved.self, from: d) { s = v } else {
                 // Never write over a file that could not be read: keep it beside the new one.
@@ -46,8 +51,14 @@ final class Study {
         let c = calendar
         return c.dateComponents([.day], from: c.date(from: first)!, to: c.startOfDay(for: d)).day!
     }
+    static var now: Int {
+        #if DEBUG  // the UI test goes to the next day with this
+        if let n = ProcessInfo.processInfo.environment["DAYS"].flatMap(Int.init) { return dayNumber(.now) + n }
+        #endif
+        return dayNumber(.now)
+    }
     func refreshDay() {
-        let n = Self.dayNumber(.now)
+        let n = Self.now
         if n != day { day = n; prepareToday() }
     }
     var streak: Int {
@@ -61,6 +72,18 @@ final class Study {
     var book: Book { lib.book(s.book) }
     func setBook(_ id: String) { s.book = id; prepareToday(); save() }
     func setPerDay(_ n: Int) { s.perDay = n; prepareToday(resize: true); save() }
+    /// What counts today. The number the user chose stays in the file, and comes back with Plus.
+    var perDay: Int { plus ? s.perDay : min(s.perDay, Self.freeLimit) }
+    /// Plus was bought, or ended on the day "ended".
+    func setPlus(_ on: Bool, ended: Int? = nil) {
+        guard on != plus else { return }
+        plus = on
+        if on { prepareToday() } else if let ended, ended < day {
+            // It ended before today, so the words chosen for today go back to the free number.
+            for k in s.today.keys { s.today[k]?.plus = nil }
+        }
+        save()
+    }
     func setSound(_ on: Bool) { s.sound = on; save() }
 
     func mark(_ id: String) -> Mark { s.marks[id] ?? Mark() }
@@ -68,7 +91,17 @@ final class Study {
     func learned(in b: Book) -> Int { b.words.reduce(0) { $0 + (isOK(lib.words[$1].id) ? 1 : 0) } }
     var learnedAll: Int { s.marks.values.reduce(0) { $0 + ($1.ok ? 1 : 0) } }
 
-    var today: Today { s.today[s.book] ?? Today(day: day, ids: []) }
+    /// New words the user has met today, in every book.
+    private var met: Int { Set(s.today.values.lazy.filter { $0.day == self.day }.flatMap { $0.ids }.filter { self.s.marks[$0]?.seen ?? false }).count }
+    var today: Today {
+        guard var t = s.today[s.book] else { return Today(day: day, ids: []) }
+        if plus || t.plus == true { return t }
+        var spare = max(0, Self.freeLimit - met)
+        t.ids = t.ids.filter { if s.marks[$0]?.seen ?? false { return true }; spare -= 1; return spare >= 0 }
+        return t
+    }
+    /// Today's free words are used up; the next ones need Plus.
+    var needsPlus: Bool { !plus && met >= Self.freeLimit && hasMore }
     var newLeft: [String] { let t = today, d = Set(t.done); return t.ids.filter { !d.contains($0) } }
     var reviews: [String] {
         let t = Set(today.ids)
@@ -91,19 +124,26 @@ final class Study {
     private func prepareToday(resize: Bool = false) {
         s.today = s.today.filter { $0.value.day == day }
         if var t = s.today[s.book] {
-            guard resize else { return }
-            let keep = max(s.perDay, t.done.count)
+            if !resize {
+                guard plus, t.plus != true else { return }
+                t.plus = true  // chosen before Plus: grows to the user's own number
+                t.ids += fresh(perDay - t.ids.count, except: Set(t.ids))
+                s.today[s.book] = t; return
+            }
+            if plus { t.plus = true }
+            let keep = max(perDay, t.done.count)
             if t.ids.count > keep {
                 let d = Set(t.done); var spare = keep - t.done.count
                 t.ids = t.ids.filter { id in if d.contains(id) { return true }; spare -= 1; return spare >= 0 }
             } else { t.ids += fresh(keep - t.ids.count, except: Set(t.ids)) }
             s.today[s.book] = t
-        } else { s.today[s.book] = Today(day: day, ids: fresh(s.perDay, except: [])) }
+        } else { s.today[s.book] = Today(day: day, ids: fresh(perDay, except: []), plus: plus ? true : nil) }
     }
     /// Adds another day's worth of words after today's are finished.
     func addMore() {
-        var t = today
-        t.ids += fresh(s.perDay, except: Set(t.ids))
+        guard var t = s.today[s.book], !needsPlus else { return }
+        if plus { t.plus = true }
+        t.ids += fresh(plus ? s.perDay : min(perDay, Self.freeLimit - met), except: Set(t.ids))
         s.today[s.book] = t; save()
     }
     var hasMore: Bool { !fresh(1, except: Set(today.ids)).isEmpty }

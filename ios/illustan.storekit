@@ -1,0 +1,79 @@
+{
+  "identifier": "ILLUSTAN-LOCAL-TEST",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "7200",
+      "familyShareable": false,
+      "internalID": "LIFETIME01",
+      "localizations": [
+        {
+          "description": "illustan Plus 買い切り",
+          "displayName": "買い切り",
+          "locale": "ja"
+        }
+      ],
+      "productID": "com.artemis.illustan.plus.lifetime",
+      "referenceName": "illustan Plus 買い切り",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_storeKitErrors": [],
+    "_storefront": "JPN",
+    "_locale": "ja"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "PLUSGROUP1",
+      "localizations": [],
+      "name": "illustan Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "displayPrice": "600",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "MONTHLY001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "illustan Plus 月額",
+              "displayName": "月額プラン",
+              "locale": "ja"
+            }
+          ],
+          "productID": "com.artemis.illustan.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "illustan Plus 月額",
+          "subscriptionGroupID": "PLUSGROUP1",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "displayPrice": "3600",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "YEARLY0001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "illustan Plus 年額",
+              "displayName": "年額プラン",
+              "locale": "ja"
+            }
+          ],
+          "productID": "com.artemis.illustan.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "illustan Plus 年額",
+          "subscriptionGroupID": "PLUSGROUP1",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

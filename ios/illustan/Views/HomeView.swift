@@ -5,6 +5,7 @@ struct HomeView: View {
     @State private var session: Session?
     @State private var books = false
     @State private var settings = false
+    @State private var buy = false
 
     var body: some View {
         let t = study.today, left = study.newLeft.count, reviews = study.reviews, done = left == 0 && reviews.isEmpty
@@ -29,7 +30,8 @@ struct HomeView: View {
             .frame(height: 62).padding(.vertical, 9)
             .overlay(alignment: .top) { Rectangle().fill(Color.line).frame(height: 2) }
             .overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) }
-            Button(done ? (study.hasMore ? "次の\(study.s.perDay)語" : "全部覚えた") : "学習開始") {
+            Button(done ? (study.hasMore ? "次の\(study.perDay)語" : "全部覚えた") : "学習開始") {
+                if done, study.needsPlus { buy = true; return }
                 if done { study.addMore() }
                 session = Session(study: study)
             }
@@ -37,6 +39,7 @@ struct HomeView: View {
         }
         .padding(.horizontal, 20)
         .fullScreenCover(item: $session) { SessionView(session: $0) }
+        .fullScreenCover(isPresented: $buy) { PlusView() }
         .sheet(isPresented: $books) { BookListView() }
         .sheet(isPresented: $settings) { SettingsView() }
         .onAppear { study.refreshDay() }
@@ -115,7 +118,7 @@ struct TodayRing: View {
         return LazyVGrid(columns: Array(repeating: GridItem(.fixed(z), spacing: f.gap), count: f.cols), alignment: .leading, spacing: f.gap) {
             ForEach(ids, id: \.self) { id in
                 if let w = Library.shared.word(id) {
-                    PictureView(word: w, side: z, inverted: done.contains(id))
+                    PictureView(word: w, side: z, learned: done.contains(id))
                         .clipShape(RoundedRectangle(cornerRadius: z / 6))
                         .overlay { RoundedRectangle(cornerRadius: z / 6).strokeBorder(Color.ink, lineWidth: line) }
                 }

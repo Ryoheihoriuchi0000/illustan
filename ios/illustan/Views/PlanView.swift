@@ -4,10 +4,11 @@ struct PlanView: View {
     @Environment(Study.self) private var study
     @Environment(\.dismiss) private var dismiss
     @State private var pick: Int?
+    @State private var buy = false
     private let row: CGFloat = 60
 
     var body: some View {
-        let b = study.book, ok = study.learned(in: b), left = b.words.count - ok, now = pick ?? study.s.perDay
+        let b = study.book, ok = study.learned(in: b), left = b.words.count - ok, now = pick ?? study.perDay
         VStack(spacing: 0) {
             PageHead(title: "1日の単語数") { IconButton(name: "chevron.left", label: "戻る") { dismiss() }.padding(.leading, -14).accessibilityIdentifier("back") } right: { EmptyView() }
             VStack(spacing: 18) {
@@ -35,6 +36,11 @@ struct PlanView: View {
                                     let far = abs(n - now) / 5
                                     HStack(spacing: 0) {
                                         Text("\(n)語").frame(maxWidth: .infinity)
+                                            .overlay {
+                                                if !study.plus, n > Study.freeLimit {
+                                                    Image(systemName: "lock.fill").font(.system(size: far == 0 ? 19 : 15, weight: .bold)).offset(x: far == 0 ? 52 : 42).accessibilityLabel("Plus")
+                                                }
+                                            }
                                         Text("\(((left + n - 1) / n).formatted())日").frame(maxWidth: .infinity)
                                     }
                                     .font(.system(size: far == 0 ? 28 : far == 1 ? 21 : 18, weight: far == 0 ? .heavy : .bold))
@@ -54,11 +60,15 @@ struct PlanView: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 18)).card(18)
                 Spacer(minLength: 0)
-                Button("決定") { study.setPerDay(now); dismiss() }.buttonStyle(BigButton()).accessibilityIdentifier("set")
+                Button("決定") {
+                    if now == study.perDay { dismiss() } else if !study.plus, now > Study.freeLimit { buy = true } else { study.setPerDay(now); dismiss() }
+                }
+                .buttonStyle(BigButton()).accessibilityIdentifier("set")
             }
             .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 12)
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
-        .onAppear { if pick == nil { pick = study.s.perDay } }
+        .onAppear { if pick == nil { pick = study.perDay } }
+        .fullScreenCover(isPresented: $buy, onDismiss: { if study.plus { study.setPerDay(now); dismiss() } }) { PlusView() }
     }
 }

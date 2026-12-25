@@ -100,10 +100,10 @@ enum Drawing {
 struct PictureView: View {
     let word: Word
     var side: CGFloat
-    var inverted = false
+    var learned = false  // on yellow
     @Environment(\.displayScale) private var scale
     var body: some View {
         let i = Image(uiImage: Drawing.image(word, side: side, scale: scale)).resizable().interpolation(.high).frame(width: side, height: side)
-        if inverted { i.colorInvert() } else { i }
+        if learned { i.colorMultiply(.sun) } else { i }
     }
 }

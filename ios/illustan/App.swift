@@ -2,15 +2,21 @@ import SwiftUI
 
 @main
 struct IllustanApp: App {
-    @State private var study = Study()
-    init() { _ = Speech.shared }
+    @State private var study: Study
+    @State private var store: PlusStore
+    init() {
+        _ = Speech.shared
+        let s = Study()
+        _study = State(initialValue: s); _store = State(initialValue: PlusStore(study: s))
+    }
     var body: some Scene {
-        WindowGroup { RootView().environment(study).preferredColorScheme(.light).tint(Color.ink) }
+        WindowGroup { RootView().environment(study).environment(store).preferredColorScheme(.light).tint(Color.ink) }
     }
 }
 
 struct RootView: View {
     @Environment(Study.self) private var study
+    @Environment(PlusStore.self) private var store
     @Environment(\.scenePhase) private var phase
     @State private var tab = 0
     var body: some View {
@@ -31,6 +37,7 @@ struct RootView: View {
         .onChange(of: phase, initial: true) { _, p in
             if p == .active {
                 study.refreshDay()
+                Task { await store.refresh() }
                 Task { await Pictures.shared.refresh() }
             } else { study.save() }
         }

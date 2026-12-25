@@ -2,6 +2,7 @@ import SwiftUI
 
 extension Color {
     static let ink = Color(red: 17 / 255, green: 17 / 255, blue: 17 / 255)
+    static let sun = Color(red: 1, green: 210 / 255, blue: 31 / 255)
     static let line = Color(white: 0.87), track = Color(white: 0.9), sub = Color(white: 0.33)
 }
 
@@ -14,11 +15,14 @@ extension View {
 }
 
 struct BigButton: ButtonStyle {
+    var fill = Color.sun
     @Environment(\.isEnabled) private var on
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.system(size: 20, weight: .heavy)).foregroundStyle(.white)
+        configuration.label.font(.system(size: 20, weight: .heavy)).foregroundStyle(on ? Color.ink : .white)
             .frame(maxWidth: .infinity).frame(height: 58)
-            .background(on ? Color.ink : Color(white: 0.7), in: RoundedRectangle(cornerRadius: 16))
+            .background(on ? fill : Color(white: 0.7), in: RoundedRectangle(cornerRadius: 16))
+            .overlay { if on { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) } }
+            .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }

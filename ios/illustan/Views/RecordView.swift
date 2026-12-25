@@ -4,11 +4,13 @@ struct RecordView: View {
     @Environment(Study.self) private var study
     @State private var back = 0  // months before this one
     @State private var plan = false
+    @State private var buy = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
                 HStack { Text("記録").font(.system(size: 24, weight: .bold)).accessibilityAddTraits(.isHeader); Spacer() }.frame(height: 48).padding(.bottom, -12)
+                if !study.plus { Button("Plusにアップグレード") { buy = true }.buttonStyle(BigButton()).accessibilityIdentifier("upgrade") }
                 HStack(spacing: 10) {
                     stat("連続日数", study.streak, "日", true)
                     stat("合計", study.s.days.count, "日", false)
@@ -20,7 +22,7 @@ struct RecordView: View {
                         Image(systemName: "calendar").font(.system(size: 20, weight: .bold))
                         Text("1日の単語数")
                         Spacer()
-                        Text("\(study.s.perDay)語")
+                        Text("\(study.perDay)語")
                         Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold))
                     }
                     .font(.system(size: 16, weight: .bold)).padding(.horizontal, 14).frame(height: 54).card().contentShape(Rectangle())
@@ -31,20 +33,21 @@ struct RecordView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .fullScreenCover(isPresented: $plan) { PlanView() }
+        .fullScreenCover(isPresented: $buy) { PlusView() }
         .onAppear { study.refreshDay() }
     }
 
-    private func stat(_ t: String, _ n: Int, _ unit: String, _ black: Bool) -> some View {
+    private func stat(_ t: String, _ n: Int, _ unit: String, _ main: Bool) -> some View {
         VStack(spacing: 2) {
-            Text(t).font(.system(size: 13)).foregroundStyle(black ? .white : Color.sub)
+            Text(t).font(.system(size: 13)).foregroundStyle(main ? Color.ink : Color.sub)
             HStack(alignment: .firstTextBaseline, spacing: 1) {
                 Text("\(n)").font(.system(size: 31, weight: .bold)).monospacedDigit()
                 if !unit.isEmpty { Text(unit).font(.system(size: 15, weight: .bold)) }
             }
         }
         .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
-        .foregroundStyle(black ? .white : Color.ink).frame(maxWidth: .infinity).frame(height: 80)
-        .background(black ? Color.ink : .white, in: RoundedRectangle(cornerRadius: 16))
+        .foregroundStyle(Color.ink).frame(maxWidth: .infinity).frame(height: 80)
+        .background(main ? Color.sun : .white, in: RoundedRectangle(cornerRadius: 16))
         .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) }
         .accessibilityElement(children: .combine)
     }

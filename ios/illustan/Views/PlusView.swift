@@ -1,0 +1,199 @@
+import SwiftUI
+import StoreKit
+
+/// What Plus does, then the yearly price beside the free plan, then every plan.
+struct PlusView: View {
+    @Environment(Study.self) private var study
+    @Environment(PlusStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var step = 1
+    @State private var pick = PlusStore.yearly
+    @State private var note: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 0) {
+                    PageHead(title: "Plusプラン") {
+                        IconButton(name: "chevron.left", label: "戻る") { if step > 1 { step -= 1 } else { dismiss() } }.padding(.leading, -14).accessibilityIdentifier("plus-back")
+                    } right: { EmptyView() }
+                    headline.multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7).frame(minHeight: 34).padding(.horizontal, 20).padding(.bottom, 12)
+                    Group { switch step { case 1: what; case 2: compare; default: plans } }.padding(.horizontal, 20)
+                }
+                .frame(maxWidth: 560).frame(maxWidth: .infinity)
+                .background(alignment: .top) {
+                    UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40).fill(Color.sun).frame(height: 1000 + 140).offset(y: -1000)
+                }
+                .padding(.bottom, 16)
+            }
+            .id(step).scrollBounceBehavior(.basedOnSize)
+            bottom.padding(.horizontal, 20).padding(.top, 10).padding(.bottom, 12).frame(maxWidth: 560)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(white: 0.955)).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .overlay { if store.busy { ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity).background(.white.opacity(0.6)) } }
+        .task { await store.load() }
+        .alert(note ?? "", isPresented: Binding(get: { note != nil }, set: { if !$0 { note = nil } })) { Button("OK") {} }
+    }
+
+    // MARK: 1
+    private var left: Int { study.book.words.count - study.learned(in: study.book) }
+    private func days(_ n: Int) -> Int { (left + n - 1) / n }
+    private var headline: Text {
+        if step == 3 { return Text("App Store でいつでも解約できます").font(.system(size: 17, weight: .bold)) }
+        if step == 2 || left < 30 { return Text("Plusで、1日の単語数の上限なし").font(.system(size: 17, weight: .bold)) }
+        return Text("1日20語なら").font(.system(size: 17, weight: .bold)) + Text("\(days(20))日").font(.system(size: 24, weight: .heavy)) + Text("で完了（\(study.book.title)）").font(.system(size: 17, weight: .bold))
+    }
+    private var what: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 16) {
+                Image(systemName: "infinity").font(.system(size: 26, weight: .bold)).frame(width: 40)
+                Text("1日の単語数の上限なし").font(.system(size: 18, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            if left >= 30 {
+                ForEach([10, 20, 30], id: \.self) { n in
+                    HStack(spacing: 12) {
+                        Text("\(n)語").font(.system(size: 15, weight: .bold)).frame(width: 44, alignment: .leading)
+                        GeometryReader { g in
+                            HStack(spacing: 8) {
+                                RoundedRectangle(cornerRadius: 6).fill(n > 10 ? Color.sun : Color(white: 0.82)).frame(width: max(8, (g.size.width - 76) * CGFloat(days(n)) / CGFloat(days(10))))
+                                Text("\(days(n))日").font(.system(size: n > 10 ? 22 : 16, weight: n > 10 ? .heavy : .bold)).fixedSize()
+                            }
+                            .frame(height: g.size.height)
+                        }
+                        .frame(height: 26)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+        .padding(18).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.white, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    // MARK: 2
+    private var compare: some View {
+        VStack(spacing: 0) {
+            line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.ink) }
+            line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { Text("上限なし").fontWeight(.heavy) }
+            line { Text("復習と記録") } _: { ring(Color.sub) } _: { ring(Color.ink) }
+        }
+        .font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+        .background(alignment: .trailing) { Color.sun.opacity(0.2).frame(width: 114) }
+        .background(.white).clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+    private func line<A: View, B: View, C: View>(top: Bool = false, @ViewBuilder _ a: () -> A, @ViewBuilder _ b: () -> B, @ViewBuilder _ c: () -> C) -> some View {
+        HStack(spacing: 0) {
+            a().frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 16)
+            b().frame(width: 100)
+            c().frame(width: 114)
+        }
+        .frame(height: 54).accessibilityElement(children: .combine)
+        .overlay(alignment: .top) { if !top { Rectangle().fill(Color.line).frame(height: 2) } }
+    }
+    private func tag(_ t: String, _ back: Color, _ front: Color) -> some View {
+        Text(t).font(.system(size: 16, weight: .heavy)).foregroundStyle(front).frame(width: 76, height: 32).background(back, in: Capsule())
+    }
+    private func ring(_ c: Color) -> some View { Circle().strokeBorder(c, lineWidth: 3).frame(width: 19, height: 19).accessibilityLabel("あり") }
+
+    // MARK: 3
+    private var plans: some View {
+        VStack(spacing: 14) {
+            plan(PlusStore.yearly) {
+                VStack(alignment: .leading, spacing: 4) { Text("年額プラン").font(.system(size: 19, weight: .heavy)); Text("12か月 \(price(PlusStore.yearly))").font(.system(size: 17, weight: .bold)) }
+                Spacer()
+                if let m = perMonth { Text("\(m)/月").font(.system(size: 17, weight: .bold)) }
+            }
+            plan(PlusStore.monthly) {
+                Text("月額プラン").font(.system(size: 19, weight: .heavy)); Spacer(); Text("\(price(PlusStore.monthly))/月").font(.system(size: 17, weight: .bold))
+            }
+            plan(PlusStore.lifetime) {
+                Text("買い切り").font(.system(size: 19, weight: .heavy)); Text("支払いは1回だけ").font(.system(size: 13)).foregroundStyle(Color.sub); Spacer(); Text(price(PlusStore.lifetime)).font(.system(size: 17, weight: .bold))
+            }
+        }
+    }
+    private func plan<V: View>(_ id: String, @ViewBuilder _ v: () -> V) -> some View {
+        let on = pick == id, best = id == PlusStore.yearly
+        return Button { pick = id } label: {
+            HStack(spacing: 10) { v() }.lineLimit(1).minimumScaleFactor(0.7)
+                .padding(.horizontal, 22).padding(.top, best ? 34 : 24).padding(.bottom, best ? 18 : 24)
+                .background(.white)
+                .overlay(alignment: .topLeading) {
+                    if best {
+                        Text("お買い得").font(.system(size: 14, weight: .heavy)).padding(.horizontal, 14).frame(height: 30)
+                            .background(Color.sun, in: UnevenRoundedRectangle(bottomTrailingRadius: 12))
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+                .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(on ? Color.ink : Color(white: 0.82), lineWidth: on ? 3 : 2) }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityIdentifier(id).accessibilityAddTraits(on ? .isSelected : [])
+    }
+    private func price(_ id: String) -> String { store.products[id]?.displayPrice ?? "—" }
+    private var perMonth: String? { store.products[PlusStore.yearly].map { $0.priceFormatStyle.format(($0.price / 12)) } }
+    private var whole: String? { store.products[PlusStore.monthly].map { $0.priceFormatStyle.format($0.price * 12) } }
+
+    // MARK: bottom
+    private var ready: Bool { store.products[step == 3 ? pick : PlusStore.yearly] != nil }
+    private var bottom: some View {
+        VStack(spacing: 12) {
+            if step == 1 {
+                Text("App Store でいつでも解約できます").font(.system(size: 14)).foregroundStyle(Color.sub)
+                Button("プランを選択する") { step = 2 }.buttonStyle(BigButton()).accessibilityIdentifier("plus-next")
+            } else {
+                if step == 2, ready {
+                    VStack(spacing: 4) {
+                        if let whole { (Text("月額プランの12か月分 ") + Text(whole).strikethrough().bold()).font(.system(size: 15)).foregroundStyle(Color.sub) }
+                        (Text("12か月 ").font(.system(size: 18, weight: .bold)) + Text(price(PlusStore.yearly)).font(.system(size: 32, weight: .heavy)))
+                        if let perMonth { Text("1か月あたり\(perMonth)").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.sub) }
+                        Text("App Store でいつでも解約できます").font(.system(size: 14)).padding(.top, 6)
+                    }
+                }
+                if !ready {
+                    if store.loading { ProgressView().frame(height: 44) } else {
+                        Text("価格を読み込めませんでした。").font(.system(size: 14))
+                        Button("再読み込み") { Task { await store.load() } }.buttonStyle(Pill())
+                    }
+                }
+                if step == 3 { links }
+                Button(step == 3 && pick == PlusStore.lifetime ? "購入する" : "購読する") { buy(step == 3 ? pick : PlusStore.yearly) }
+                    .buttonStyle(BigButton()).disabled(!ready || store.busy).accessibilityIdentifier("plus-buy")
+                if step == 2 {
+                    Button("全てのプランを見る") { step = 3 }.buttonStyle(BigButton(fill: .white)).accessibilityIdentifier("plus-all")
+                    links
+                } else {
+                    Text("購読は、期間が終わる24時間前までに解約しない限り、同じ期間・同じ価格で自動的に更新されます。解約は App Store からいつでもできます。")
+                        .font(.system(size: 12)).foregroundStyle(Color.sub).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                        .opacity(pick == PlusStore.lifetime ? 0 : 1).accessibilityHidden(pick == PlusStore.lifetime)
+                }
+            }
+        }
+    }
+    private var links: some View {
+        HStack {
+            Button("購入を復元") { restore() }.accessibilityIdentifier("plus-restore")
+            Spacer()
+            Link("利用規約", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+            Spacer()
+            Link("プライバシーポリシー", destination: URL(string: "https://illustan.artemisapp.fyi/privacy/")!)
+        }
+        .buttonStyle(.plain).font(.system(size: 13)).underline().foregroundStyle(Color.sub).frame(minHeight: 32).padding(.horizontal, 12)
+    }
+    private func buy(_ id: String) {
+        Task {
+            switch await store.buy(id) {
+            case .done: dismiss()
+            case .cancelled: break
+            case .waiting: note = "承認を待っています。承認されるとPlusになります。"
+            case .failed: note = "購入できませんでした。もう一度お試しください。"
+            }
+        }
+    }
+    private func restore() {
+        Task {
+            guard let on = await store.restore() else { return }
+            if on { dismiss() } else { note = "購入の記録が見つかりませんでした。" }
+        }
+    }
+}

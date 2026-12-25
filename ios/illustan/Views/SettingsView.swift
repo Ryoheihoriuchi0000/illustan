@@ -5,6 +5,8 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var plan = false
     @State private var erase = false
+    @State private var manage = false
+    @Environment(PlusStore.self) private var store
     private let site = "https://illustan.artemisapp.fyi/"
 
     var body: some View {
@@ -13,7 +15,8 @@ struct SettingsView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     Toggle("出題時に音声を再生", isOn: Binding(get: { study.s.sound }, set: { study.setSound($0) })).tint(Color.ink).frame(height: 56).line()
-                    Button { plan = true } label: { row("1日の単語数", "\(study.s.perDay)語") }
+                    Button { plan = true } label: { row("1日の単語数", "\(study.perDay)語") }
+                    if study.plus { Button { manage = true } label: { row("Plusプラン", store.planName) }.disabled(!store.renews) }
                     Link(destination: URL(string: site + "terms/")!) { row("利用規約") }
                     Link(destination: URL(string: site + "privacy/")!) { row("プライバシーポリシー") }
                     Link(destination: URL(string: site + "credits/")!) { row("出典とライセンス") }
@@ -26,6 +29,7 @@ struct SettingsView: View {
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .fullScreenCover(isPresented: $plan) { PlanView() }
+        .manageSubscriptionsSheet(isPresented: $manage)
         .confirmationDialog("学習の記録を削除しますか？", isPresented: $erase, titleVisibility: .visible) {
             Button("削除", role: .destructive) { study.eraseAll() }
             Button("キャンセル", role: .cancel) {}

@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 
 /// Goes through the app from the real start screen, as a user would, and keeps a picture of every screen.
@@ -20,6 +21,17 @@ class Screens: XCTestCase {
 
 final class ScreensTest: Screens {
     var today: String { app.staticTexts["today"].label }
+    /// The purchases of this test come from illustan.storekit: no money, no account.
+    var shop: SKTestSession!
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        shop = try SKTestSession(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("illustan.storekit"))
+        shop.clearTransactions(); shop.disableDialogs = true
+    }
+    func wait(_ what: String, _ ok: () -> Bool) {
+        for _ in 0..<40 where !ok() { usleep(500_000) }
+        XCTAssertTrue(ok(), what)
+    }
 
     func testA_Walk() throws {
         app.launch()
@@ -84,8 +96,20 @@ final class ScreensTest: Screens {
 
         tap("tab-2"); shot("12-record")
         tap("plan"); shot("13-plan")
+        // Ten new words are free. More of them, in this book or another, lead to Plus.
         tap("n-20"); shot("14-plan-20"); tap("set")
-        tap("tab-0")
+        XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); tap("plus-back"); tap("back"); tap("tab-0")
+        tap("book"); tap("book-toeic/730")
+        XCTAssertEqual(today, "今日の0語　覚えた 0"); shot("14b-other-book")
+        tap("start"); XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); tap("plus-back")
+        tap("book"); tap("book-toeic/500"); tap("tab-2"); tap("upgrade")
+        XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); shot("p1-plus"); tap("plus-back")
+        tap("plan"); tap("n-20"); tap("set"); tap("plus-next")
+        wait("no price") { app.buttons["plus-buy"].exists && app.buttons["plus-buy"].isEnabled }
+        shot("p2-plus"); tap("plus-all"); shot("p3-plus")
+        tap("com.artemis.illustan.plus.lifetime"); shot("p3b-plus"); tap("com.artemis.illustan.plus.yearly"); tap("plus-buy")
+        XCTAssertTrue(app.buttons["tab-0"].waitForExistence(timeout: 60)); wait("Plus is not on") { !app.buttons["upgrade"].exists && app.buttons["plan"].isHittable }
+        shot("p4-record-plus"); tap("tab-0")
         XCTAssertEqual(today, "今日の20語　覚えた 10")
         shot("15-home-20")
         app.descendants(matching: .any)["設定"].firstMatch.tap()
@@ -133,6 +157,30 @@ final class ScreensTest: Screens {
         let erase = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '学習の記録を削除'")).firstMatch
         XCTAssertTrue(erase.waitForExistence(timeout: 10)); erase.tap()
         XCTAssertTrue(app.buttons["削除"].firstMatch.waitForExistence(timeout: 10)); shot("20b-erase")
+    }
+
+    /// Plus ends: the next day has ten new words again, everything learned stays, and buying again brings the user's number back.
+    @MainActor func testE_End() async throws {
+        try await shop.buyProduct(identifier: "com.artemis.illustan.plus.yearly")
+        app.launch()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-2")
+        wait("Plus is not on") { app.buttons["plan"].exists && !app.buttons["upgrade"].exists }
+        tap("plan"); tap("n-15"); tap("set"); tap("tab-0")
+        app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("e0-settings-plus")
+        // Plus is there from the first screen, every time.
+        for i in 0..<10 {
+            app.terminate(); app.launch()
+            XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60)); XCTAssertTrue(today.hasPrefix("今日の15語"), "launch \(i): \(today)")
+        }
+        app.terminate(); try shop.expireSubscription(productIdentifier: "com.artemis.illustan.plus.yearly")
+        app.launchEnvironment["DAYS"] = "1"; app.launch()
+        XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60))
+        wait("still Plus: \(today)") { today.hasPrefix("今日の10語") }
+        shot("e1-home-ended"); tap("tab-1"); shot("e2-list-ended"); tap("tab-2")
+        XCTAssertTrue(app.buttons["upgrade"].waitForExistence(timeout: 10)); shot("e3-record-ended"); tap("tab-0")
+        try await shop.buyProduct(identifier: "com.artemis.illustan.plus.monthly")
+        wait("Plus did not come back: \(today)") { today.hasPrefix("今日の15語") }
+        shot("e4-home-again")
     }
 
     /// The longest idiom, meaning and example of a book still fit.
