@@ -172,7 +172,6 @@ want
 act
 ago
 air
-area
 bad
 before
 believe
@@ -181,8 +180,6 @@ come
 common
 day
 enough
-especially
-example
 feel
 field
 final
@@ -206,13 +203,11 @@ open
 position
 possible
 post
-reason
 red
 set
 show
 single
 space
-special
 state
 support
 tell
@@ -223,3 +218,6 @@ white
 yeah
 year
 young
+case
+action
+wrong
