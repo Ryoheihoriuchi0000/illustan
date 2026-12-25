@@ -114,8 +114,8 @@ struct QuizView: View {
         VStack(spacing: 0) {
             Spacer(minLength: 6)
             VStack(spacing: 4) {
-                Text(verbatim: word.w).font(.system(size: 42, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.45).accessibilityIdentifier("word")
-                Pron(word: word)
+                WordTitle(word: word, size: 42).multilineTextAlignment(.center).accessibilityIdentifier("word")
+                Pron(word: word, side: .center)
                 marked(word.en, underline: true).font(.system(size: 20)).multilineTextAlignment(.center).lineSpacing(3)
                     .minimumScaleFactor(0.7).padding(.top, 10).environment(\.locale, Locale(identifier: "en"))
             }
@@ -178,7 +178,7 @@ struct WordCard: View {
             .frame(minHeight: 150, maxHeight: 300).padding(.vertical, 12).accessibilityHidden(true)
             HStack(alignment: .center, spacing: 2) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: word.w).font(.system(size: 40, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.45)
+                    WordTitle(word: word, size: 40)
                     Pron(word: word)
                 }
                 Spacer(minLength: 4)

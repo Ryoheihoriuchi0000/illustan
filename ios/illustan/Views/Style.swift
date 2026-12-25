@@ -63,18 +63,33 @@ struct BookCover: View {
 func marked(_ s: String, underline: Bool) -> Text {
     s.split(separator: "*", omittingEmptySubsequences: false).enumerated().reduce(Text(verbatim: "")) { t, p in
         let x = Text(verbatim: String(p.element))
-        return t + (p.offset % 2 == 1 ? (underline ? x.bold().underline() : x.bold()) : x)
+        return t + (p.offset % 2 == 1 ? (underline ? x.bold().underline() : x.fontWeight(.heavy)) : x)
+    }
+}
+
+/// The word itself, as large as it can be; a long idiom takes two lines.
+struct WordTitle: View {
+    let word: Word, size: CGFloat
+    var body: some View {
+        let long = word.w.count > 22
+        Text(verbatim: word.w).font(.system(size: long ? 27 : size, weight: .heavy)).lineLimit(long ? 2 : 1).minimumScaleFactor(0.45)
     }
 }
 
 struct Pron: View {
     let word: Word
+    var side: HorizontalAlignment = .leading
+    /// On one line when it fits, otherwise one under the other.
     var body: some View {
-        HStack(spacing: 14) {
-            Text(verbatim: word.ip)
-            marked(word.kn, underline: false)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 14) { both }.lineLimit(1).fixedSize()
+            VStack(alignment: side, spacing: 2) { both }.multilineTextAlignment(side == .center ? .center : .leading)
         }
-        .font(.system(size: 16)).lineLimit(1).minimumScaleFactor(0.6)
+        .font(.system(size: 16))
+    }
+    @ViewBuilder private var both: some View {
+        Text(verbatim: word.ip)
+        marked(word.kn, underline: false)
     }
 }
 
