@@ -71,7 +71,7 @@ struct Pron: View {
     let word: Word
     var body: some View {
         HStack(spacing: 14) {
-            Text(verbatim: "/\(word.ip)/")
+            Text(verbatim: word.ip)
             marked(word.kn, underline: false)
         }
         .font(.system(size: 16)).lineLimit(1).minimumScaleFactor(0.6)

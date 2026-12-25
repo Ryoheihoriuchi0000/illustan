@@ -29,6 +29,7 @@ final class ScreensTest: XCTestCase {
             let w = app.staticTexts["word"]
             XCTAssertTrue(w.waitForExistence(timeout: 20))
             let id = w.label.lowercased().replacingOccurrences(of: " ", with: "-")
+            XCTAssertEqual(app.staticTexts["count"].label, "\(min(i, 2) + 1) / 10")
             if i == 0 { shot("02-question"); tap("hint"); shot("02b-hint") }
             if i == 2 {
                 let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pic-' AND identifier != %@", "pic-" + id)).firstMatch
@@ -51,12 +52,19 @@ final class ScreensTest: XCTestCase {
 
         // Finish the rest of today's words, the missed one included.
         tap("start")
+        XCTAssertEqual(app.staticTexts["word"].label, "people")
+        tap("pic-people")
+        XCTAssertEqual(app.descendants(matching: .any)["result"].firstMatch.label, "正解")
+        XCTAssertEqual(app.staticTexts["count"].label, "1 / 6")
+        tap("next")
+        XCTAssertEqual(app.staticTexts["count"].label, "2 / 6")
+        XCTAssertNotEqual(app.staticTexts["word"].label, "people")
         var n = 0
         while !app.buttons["finish"].exists, n < 12 {
             tap("skip"); n += 1
             _ = app.buttons["finish"].waitForExistence(timeout: 0.6)
         }
-        XCTAssertEqual(n, 6)
+        XCTAssertEqual(n, 5)
         shot("05-finished")
         tap("finish")
         XCTAssertEqual(today, "今日の10語　覚えた 10")

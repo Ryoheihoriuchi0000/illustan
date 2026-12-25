@@ -43,8 +43,9 @@ final class Session: Identifiable {
     }
     func next() {
         guard let w = word else { return }
+        let ok = right  // read before the word leaves the queue
         queue.removeFirst()
-        if right { done += 1 } else { queue.append(w.id) }
+        if ok { done += 1 } else { queue.append(w.id) }
         prepare()
     }
     func skip() {
@@ -67,7 +68,7 @@ struct SessionView: View {
             HStack(spacing: 10) {
                 IconButton(name: "xmark", label: "閉じる") { dismiss() }.accessibilityIdentifier("close")
                 Bar(value: session.total > 0 ? Double(session.done) / Double(session.total) : 1)
-                Text("\(min(session.done + (session.word == nil ? 0 : 1), session.total)) / \(session.total)").font(.system(size: 16, weight: .bold)).monospacedDigit()
+                Text("\(min(session.done + (session.word == nil ? 0 : 1), session.total)) / \(session.total)").font(.system(size: 16, weight: .bold)).monospacedDigit().accessibilityIdentifier("count")
             }
             .padding(.leading, 10).padding(.trailing, 20).frame(height: 52)
             if let w = session.word {
@@ -200,7 +201,7 @@ struct WordCard: View {
                 .multilineTextAlignment(.leading).padding(.top, 10).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityHint("例文を読み上げる")
-            Spacer(minLength: 8)
+            Spacer(minLength: 16)
         }
     }
 }
