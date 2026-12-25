@@ -57,6 +57,7 @@ final class ScreensTest: Screens {
         tap("start")
         XCTAssertEqual(app.staticTexts["word"].label, "people")
         tap("pic-people")
+        XCTAssertTrue(app.descendants(matching: .any)["result"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertEqual(app.descendants(matching: .any)["result"].firstMatch.label, "正解")
         XCTAssertEqual(app.staticTexts["count"].label, "1 / 6")
         tap("next")
@@ -158,13 +159,14 @@ final class StoreTest: Screens {
         let quiz = ["loud,stroke,loud,success,threat"] + ["reluctant", "unwavering", "stroke", "success", "possible", "university", "final", "level", "threat", "justice", "proof", "memorable"].map { "\($0),\($0),scan,plug,fax" }
         for q in quiz {
             let w = String(q.prefix { $0 != "," })
-            app.terminate(); app.launchEnvironment["QUIZ"] = q; app.launch()
+            app.terminate(); app.launchEnvironment["QUIZ"] = q; app.launchEnvironment["HOLD"] = w == "loud" ? "1" : nil; app.launch()
             XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
             if w == "loud" { tap("book"); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("books"); tap("close"); tap("tab-1"); shot("list"); tap("tab-0") }
             tap("start"); XCTAssertTrue(app.staticTexts["word"].waitForExistence(timeout: 20))
             if w == "loud" { shot("question") }
             tap("pic-" + w)
-            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 10)); shot("word-" + w)
+            if w == "loud" { shot("circle") }
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 20)); shot("word-" + w)
         }
     }
 }

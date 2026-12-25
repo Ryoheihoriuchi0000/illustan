@@ -114,6 +114,7 @@ struct SessionView: View {
 
 struct QuizView: View {
     let session: Session, word: Word
+    @State private var ring = false  // the red circle on the right drawing, for a moment before the answer page
     @Environment(Study.self) private var study
 
     var body: some View {
@@ -143,19 +144,29 @@ struct QuizView: View {
             }
             .padding(.bottom, 10)
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 20).allowsHitTesting(!ring)
         .onAppear { if study.s.sound { Speech.shared.say(word.w) } }
     }
 
     @ViewBuilder private func tile(_ i: Int, _ z: CGFloat) -> some View {
         if i < session.choices.count {
             let c = session.choices[i], off = session.faded.contains(c.id)
-            Button { session.pick(c) } label: {
+            Button { pick(c) } label: {
                 PictureView(word: c, side: z - 12).padding(6).card()
+                    .overlay { if ring, c.id == word.id { Circle().stroke(Color(red: 0.9, green: 0.1, blue: 0.15).opacity(0.6), lineWidth: z * 0.1).padding(z * 0.13) } }
             }
             .buttonStyle(.plain).disabled(off).opacity(off ? 0.15 : 1)
             .accessibilityLabel("絵 \(i + 1)").accessibilityIdentifier("pic-\(c.id)")
         } else { Color.clear.frame(width: z, height: z) }
+    }
+    private func pick(_ c: Word) {
+        guard c.id == word.id else { return session.pick(c) }
+        ring = true
+        var wait = 0.6
+        #if DEBUG  // long enough for the UI test to take a picture
+        if ProcessInfo.processInfo.environment["HOLD"] != nil { wait = 5 }
+        #endif
+        Task { try? await Task.sleep(for: .seconds(wait)); session.pick(c) }
     }
     private func tool(_ icon: String, _ t: String, _ go: @escaping () -> Void) -> some View {
         Button(action: go) {
