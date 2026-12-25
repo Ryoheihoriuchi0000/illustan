@@ -218,6 +218,33 @@ final class ScreensTest: Screens {
         XCTAssertFalse(strip.exists)
     }
 
+    /// The owner looks through the drawings: right, left, a tap; closing the note changes nothing; the three folders.
+    func testF_Check() throws {
+        open()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("check")
+        let card = app.descendants(matching: .any)["check-card"].firstMatch, rest = app.staticTexts["check-rest"]
+        XCTAssertTrue(card.waitForExistence(timeout: 20)); shot("c1-card")
+        func left() -> Int { Int(rest.label.filter(\.isNumber)) ?? -1 }
+        let n = left(), names = [card.label]
+        XCTAssertGreaterThan(n, 6000)
+        card.tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText("abc"); shot("c2-note"); tap("note-close")
+        XCTAssertTrue(app.buttons["note-save"].waitForNonExistence(timeout: 10)); XCTAssertEqual(left(), n); XCTAssertEqual([card.label], names)
+        card.tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText(" def"); tap("note-save"); wait("not saved") { left() == n - 1 }
+        let a = card.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.4))
+        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 260, dy: 0))); wait("right") { left() == n - 2 }
+        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: -260, dy: 0))); wait("left") { left() == n - 3 }
+        card.swipeRight(); wait("swipe") { left() == n - 4 }
+        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 60, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.5); sleep(1); XCTAssertEqual(left(), n - 4)
+        tap("check-list"); shot("c3-fix"); XCTAssertTrue(app.staticTexts["abc def"].exists || app.buttons.matching(NSPredicate(format: "label CONTAINS 'abc def'")).firstMatch.exists)
+        tap("folder-later"); shot("c4-later"); tap("folder-ok"); shot("c5-ok")
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'check-' AND label CONTAINS '20'")).firstMatch.tap()
+        XCTAssertTrue(app.buttons["未確認に戻す"].firstMatch.waitForExistence(timeout: 10)); shot("c6-change"); app.buttons["未確認に戻す"].firstMatch.tap(); tap("list-back")
+        wait("not back") { left() == n - 3 }
+        app.terminate(); open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("check"); wait("not kept") { left() == n - 3 }
+    }
+
     /// The longest idiom, meaning and example of a book still fit.
     func testC_Long() throws {
         open()

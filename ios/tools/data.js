@@ -19,6 +19,7 @@ let pos=0;const parts=[],same={};for(const o of words){const t=svg.text(fs.readF
 // more.json: the words under the pictures (data/notes/*.txt, "id|part＝meaning|...") and the colors for Plus (data/colors.txt and data/colors-hand.txt, "id hash line:rrggbb,...").
 const D=__dirname+'/../../data/',more={},rd=f=>fs.existsSync(D+f)?fs.readFileSync(D+f,'utf8').split('\n').filter(Boolean):[],known=i=>{if(at[i]===undefined)throw Error('no word '+i);return more[i]??={}};
 if(fs.existsSync(D+'notes'))for(const f of fs.readdirSync(D+'notes').sort())for(const l of rd('notes/'+f)){const i=l.indexOf('|');known(l.slice(0,i)).n=l.slice(i+1)}
+for(const i of rd('approved.txt').filter(l=>l[0]!='#'))known(i).a=true;
 const all=Buffer.concat(parts),hash=o=>require('crypto').createHash('sha256').update(all.subarray(o.o,o.o+o.l)).digest('hex').slice(0,8);
 for(const f of['colors.txt','colors-hand.txt'])for(const l of rd(f)){const[i,h,c]=l.split(' ');const m=known(i);if(hash(words[at[i]])!=h)continue;m.c=m.c&&m.h==h?m.c+','+c:c;m.h=h}
 fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(OUT+'/more.json',JSON.stringify(more));fs.writeFileSync(OUT+'/pics.txt',Buffer.concat(parts));fs.writeFileSync(OUT+'/words.json',JSON.stringify({words,books}));

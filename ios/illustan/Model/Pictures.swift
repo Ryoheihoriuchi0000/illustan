@@ -13,7 +13,7 @@ final class Pictures {
     /// Word id -> hash of the newer drawing that is already on this device.
     private var newer: [String: String] = [:]
     /// The words under the drawings and the colors, when the website has newer ones.
-    private var more: (hash: String, all: [String: More])?
+    private var extra: (hash: String, all: [String: More])?
     @ObservationIgnored private var lastCheck = Date.distantPast
     @ObservationIgnored private var busy = false
     private let dir: URL
@@ -43,9 +43,10 @@ final class Pictures {
     private nonisolated func file(_ h: String) -> URL { dir.appending(path: h + ".txt") }
     private nonisolated static func hash(_ d: Data) -> String { String(SHA256.hash(data: d).map { String(format: "%02x", $0) }.joined().prefix(16)) }
 
-    private func more(_ w: Word) -> More? { more.map { $0.all[w.id] } ?? Library.shared.more[w.id] }
-    var version: String { more?.hash ?? "" }
+    private func more(_ w: Word) -> More? { if let e = extra { e.all[w.id] } else { Library.shared.more[w.id] } }
+    var version: String { extra?.hash ?? "" }
     func note(_ w: Word) -> String? { more(w)?.n }
+    func approved(_ w: Word) -> Bool { more(w)?.a == true }
     /// Line of the drawing -> its color. Empty when the colors were made for another version of the drawing.
     func colors(_ w: Word, _ drawing: Data) -> [Int: Substring] {
         guard let m = more(w), let c = m.c, m.h == String(Self.hash(drawing).prefix(8)) else { return [:] }
@@ -63,7 +64,7 @@ final class Pictures {
             n[id] = h
         }
         if n != newer { newer = n }
-        if let h = i.more, h != more?.hash, let d = try? Data(contentsOf: file(h)), let a = try? JSONDecoder().decode([String: More].self, from: d) { more = (h, a) }
+        if let h = i.more, h != extra?.hash, let d = try? Data(contentsOf: file(h)), let a = try? JSONDecoder().decode([String: More].self, from: d) { extra = (h, a) }
     }
 
     /// Asks the website for newer drawings, at most once in ten minutes.

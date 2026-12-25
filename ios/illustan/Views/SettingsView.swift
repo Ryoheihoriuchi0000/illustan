@@ -6,6 +6,10 @@ struct SettingsView: View {
     @State private var plan = false
     @State private var erase = false
     @State private var manage = false
+    #if CHECK || DEBUG
+    @State private var check = false
+    @State private var checking = false
+    #endif
     @Environment(PlusStore.self) private var store
     private let site = "https://illustan.artemisapp.fyi/"
 
@@ -21,6 +25,9 @@ struct SettingsView: View {
                     Link(destination: URL(string: site + "privacy/")!) { row("プライバシーポリシー") }
                     Link(destination: URL(string: site + "credits/")!) { row("出典とライセンス") }
                     Button { erase = true } label: { row("学習の記録を削除") }
+                    #if CHECK || DEBUG
+                    if check { Button { checking = true } label: { row("絵の確認", "\(Checks.shared.rest.count)") }.accessibilityIdentifier("check") }
+                    #endif
                     Text("TOEIC、TOEFL、TOEFL iBT は ETS の登録商標です。英検® は、公益財団法人 日本英語検定協会の登録商標です。IELTS は共同所有者（British Council、IDP IELTS、Cambridge University Press & Assessment）の登録商標です。このアプリは、これらの団体の承認や推奨を受けたものではありません。")
                         .font(.system(size: 12)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 20)
                 }
@@ -29,6 +36,10 @@ struct SettingsView: View {
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .fullScreenCover(isPresented: $plan) { PlanView() }
+        #if CHECK || DEBUG
+        .task { check = await Checks.allowed() }
+        .fullScreenCover(isPresented: $checking) { CheckView() }
+        #endif
         .manageSubscriptionsSheet(isPresented: $manage)
         .confirmationDialog("学習の記録を削除しますか？", isPresented: $erase, titleVisibility: .visible) {
             Button("削除", role: .destructive) { study.eraseAll() }

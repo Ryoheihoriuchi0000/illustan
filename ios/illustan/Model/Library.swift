@@ -9,6 +9,7 @@ struct Word: Decodable, Identifiable {
 /// What goes with a drawing: the words under it, and the colors of its shapes ("line of the drawing:rrggbb" ...).
 struct More: Decodable {
     var n: String?
+    var a: Bool?  // the owner has approved the drawing
     var h: String?, c: String?  // the colors fit only the drawing with this hash
 }
 
