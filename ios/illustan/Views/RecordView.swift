@@ -10,7 +10,7 @@ struct RecordView: View {
             VStack(spacing: 16) {
                 HStack { Text("記録").font(.system(size: 24, weight: .bold)).accessibilityAddTraits(.isHeader); Spacer() }.frame(height: 48).padding(.bottom, -12)
                 HStack(spacing: 10) {
-                    stat("続けた日数", study.streak, "日", true)
+                    stat("連続日数", study.streak, "日", true)
                     stat("合計", study.s.days.count, "日", false)
                     stat("覚えた単語", study.learnedAll, "", false)
                 }

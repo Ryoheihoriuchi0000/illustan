@@ -97,7 +97,7 @@ struct SessionView: View {
     private var finished: some View {
         VStack(spacing: 0) {
             Spacer()
-            Text("今日の分は終わり").font(.system(size: 26, weight: .heavy))
+            Text("今日の学習完了").font(.system(size: 26, weight: .heavy))
             Text("今日覚えた単語 \(study.today.done.count)").font(.system(size: 17, weight: .bold)).padding(.top, 8)
             TodayRing(today: study.today, learned: study.learned(in: study.book), total: study.book.words.count).frame(height: 290).padding(.top, 26)
             Spacer()
@@ -132,7 +132,7 @@ struct QuizView: View {
             .frame(minHeight: 260, maxHeight: 362)
             Spacer(minLength: 12)
             HStack {
-                tool("checkmark", "もう覚えた") { session.skip() }.accessibilityIdentifier("skip")
+                tool("checkmark", "習得済み") { session.skip() }.accessibilityIdentifier("skip")
                 tool("lightbulb", "ヒント") { withAnimation { session.hint() } }.accessibilityIdentifier("hint")
                 tool("speaker.wave.2.fill", "音声") { Speech.shared.say(word.w) }.accessibilityIdentifier("sound")
             }

@@ -29,7 +29,7 @@ struct HomeView: View {
             .frame(height: 62).padding(.vertical, 9)
             .overlay(alignment: .top) { Rectangle().fill(Color.line).frame(height: 2) }
             .overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) }
-            Button(done ? (study.hasMore ? "次の\(study.s.perDay)語" : "全部覚えた") : "はじめる") {
+            Button(done ? (study.hasMore ? "次の\(study.s.perDay)語" : "全部覚えた") : "学習開始") {
                 if done { study.addMore() }
                 session = Session(study: study)
             }
@@ -50,7 +50,7 @@ struct HomeView: View {
                 Text(study.book.title).font(.system(size: 18, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
             }
             Spacer(minLength: 4)
-            Text("変える").font(.system(size: 14, weight: .bold)).padding(.horizontal, 13).padding(.vertical, 6)
+            Text("変更").font(.system(size: 14, weight: .bold)).padding(.horizontal, 13).padding(.vertical, 6)
                 .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 2) }
         }
         .padding(.horizontal, 14).padding(.vertical, 12).card()

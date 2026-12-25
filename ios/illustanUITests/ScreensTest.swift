@@ -128,6 +128,10 @@ final class ScreensTest: XCTestCase {
         tap("tab-2"); tap("plan")
         for n in [20, 30, 40, 50, 60, 70, 80, 90, 100] { tap("n-\(n)"); usleep(500_000) }
         tap("set"); tap("tab-0"); shot("20-home-100")
+        app.descendants(matching: .any)["設定"].firstMatch.tap()
+        let erase = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '学習の記録を削除'")).firstMatch
+        XCTAssertTrue(erase.waitForExistence(timeout: 10)); erase.tap()
+        XCTAssertTrue(app.buttons["削除"].firstMatch.waitForExistence(timeout: 10)); shot("20b-erase")
     }
 
     /// The longest idiom, meaning and example of a book still fit.
@@ -138,7 +142,7 @@ final class ScreensTest: XCTestCase {
             for (find, id) in ids {
                 tap("find"); app.typeText(find + "\n")
                 tap("row-" + id); shot("21-long-" + id); tap("close")
-                app.buttons["消す"].firstMatch.tap()
+                app.buttons["入力を削除"].firstMatch.tap()
             }
         }
     }

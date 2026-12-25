@@ -23,7 +23,7 @@ struct PlanView: View {
                 VStack(spacing: 0) {
                     HStack(spacing: 0) {
                         Text("1日の単語数").frame(maxWidth: .infinity)
-                        Text("終わるまで").frame(maxWidth: .infinity)
+                        Text("完了までの日数").frame(maxWidth: .infinity)
                     }
                     .font(.system(size: 14, weight: .bold)).frame(height: 44)
                     .overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) }
@@ -54,7 +54,7 @@ struct PlanView: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 18)).card(18)
                 Spacer(minLength: 0)
-                Button("この数にする") { study.setPerDay(now); dismiss() }.buttonStyle(BigButton()).accessibilityIdentifier("set")
+                Button("決定") { study.setPerDay(now); dismiss() }.buttonStyle(BigButton()).accessibilityIdentifier("set")
             }
             .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 12)
         }

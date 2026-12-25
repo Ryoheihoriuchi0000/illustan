@@ -30,14 +30,14 @@ struct WordListView: View {
             HStack {
                 Text("単語一覧").font(.system(size: 24, weight: .bold)).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Button(hide ? "意味を出す" : "意味を隠す") { hide.toggle(); shown = [] }.buttonStyle(Pill(filled: hide)).accessibilityIdentifier("hide")
+                Button(hide ? "意味を表示" : "意味を非表示") { hide.toggle(); shown = [] }.buttonStyle(Pill(filled: hide)).accessibilityIdentifier("hide")
             }
             .frame(height: 52)
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.sub)
-                TextField("単語を探す", text: $find).font(.system(size: 16)).focused($typing)
+                TextField("単語を検索", text: $find).font(.system(size: 16)).focused($typing)
                     .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.done).accessibilityIdentifier("find")
-                if !find.isEmpty { Button { find = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.sub) }.accessibilityLabel("消す") }
+                if !find.isEmpty { Button { find = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.sub) }.accessibilityLabel("入力を削除") }
             }
             .padding(.horizontal, 12).frame(height: 42).overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2) }
             HStack(spacing: 0) {
@@ -75,7 +75,7 @@ struct WordListView: View {
                         Text(verbatim: w.w).font(.system(size: 19, weight: .bold))
                         Text(w.ja).font(.system(size: 13)).foregroundStyle(Color.sub)
                             .overlay { if covered { RoundedRectangle(cornerRadius: 4).fill(Color.ink) } }
-                            .accessibilityLabel(covered ? "意味を隠しています" : w.ja)
+                            .accessibilityLabel(covered ? "意味は非表示" : w.ja)
                     }
                     .lineLimit(1)
                     Spacer(minLength: 0)

@@ -121,7 +121,7 @@ final class Study {
         s.marks[id] = m
         touchDay(); save()
     }
-    /// "もう覚えた": the word is learned and does not come back.
+    /// "習得済み": the word is learned and does not come back.
     func skip(_ id: String) {
         var m = mark(id)
         m.seen = true; m.ok = true; m.step = Self.over
