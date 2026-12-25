@@ -14,6 +14,8 @@
 		};
 		11A000000000000000000004 /* illustan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = illustan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11A000000000000000000005 /* illustanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = illustanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		11A00000000000000000001B /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 11A00000000000000000001C /* GoogleMobileAds */; };
+		11A00000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		11A000000000000000000006 /* illustan */ = {isa = PBXFileSystemSynchronizedRootGroup; path = illustan; sourceTree = "<group>"; };
 		11A000000000000000000007 /* illustanUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = illustanUITests; sourceTree = "<group>"; };
 		11A000000000000000000008 = {
@@ -21,6 +23,7 @@
 			children = (
 				11A000000000000000000006 /* illustan */,
 				11A000000000000000000007 /* illustanUITests */,
+				11A00000000000000000001E /* Info.plist */,
 				11A000000000000000000009 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -45,6 +48,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				11A00000000000000000001B /* GoogleMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,6 +96,9 @@
 				11A000000000000000000006 /* illustan */,
 			);
 			name = illustan;
+			packageProductDependencies = (
+				11A00000000000000000001C /* GoogleMobileAds */,
+			);
 			productName = illustan;
 			productReference = 11A000000000000000000004;
 			productType = "com.apple.product-type.application";
@@ -142,6 +149,9 @@
 			);
 			mainGroup = 11A000000000000000000008;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				11A00000000000000000001D /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 11A000000000000000000009 /* Products */;
 			projectDirPath = "";
@@ -205,6 +215,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
 				ENABLE_PREVIEWS = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = illustan;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -213,6 +224,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.artemis.illustan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -224,6 +236,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
 				ENABLE_PREVIEWS = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = illustan;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -232,6 +245,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.artemis.illustan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -281,6 +295,19 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		11A00000000000000000001D /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.14.0;
+			};
+		};
+		11A00000000000000000001C /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 11A00000000000000000001D /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
 		};
 	};
 	rootObject = 11A000000000000000000002 /* Project object */;

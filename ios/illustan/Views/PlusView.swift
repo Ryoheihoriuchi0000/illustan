@@ -45,6 +45,7 @@ struct PlusView: View {
         return Text("1日20語なら").font(.system(size: 17, weight: .bold)) + Text("\(days(20))日").font(.system(size: 24, weight: .heavy)) + Text("で完了（\(study.book.title)）").font(.system(size: 17, weight: .bold))
     }
     private var what: some View {
+        VStack(alignment: .leading, spacing: 18) {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 16) {
                 Image(systemName: "infinity").font(.system(size: 26, weight: .bold)).frame(width: 40)
@@ -67,6 +68,16 @@ struct PlusView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        Rectangle().fill(Color.line).frame(height: 2)
+        HStack(alignment: .top, spacing: 16) {
+            Image(systemName: "rectangle.slash").font(.system(size: 24, weight: .bold)).frame(width: 40)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("広告なし").font(.system(size: 18, weight: .bold))
+                Text("バナー広告と起動広告を非表示").font(.system(size: 15)).foregroundStyle(Color.sub)
+            }
+        }
+        }
         .padding(18).frame(maxWidth: .infinity, alignment: .leading)
         .background(.white, in: RoundedRectangle(cornerRadius: 18))
     }
@@ -76,6 +87,8 @@ struct PlusView: View {
         VStack(spacing: 0) {
             line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.ink) }
             line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { Text("上限なし").fontWeight(.heavy) }
+            line { Text("バナー広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
+            line { Text("起動広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
             line { Text("復習と記録") } _: { ring(Color.sub) } _: { ring(Color.ink) }
         }
         .font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)

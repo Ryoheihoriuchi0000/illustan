@@ -4,20 +4,25 @@ import SwiftUI
 struct IllustanApp: App {
     @State private var study: Study
     @State private var store: PlusStore
+    @State private var ads: Ads
     init() {
         _ = Speech.shared
         let s = Study()
-        _study = State(initialValue: s); _store = State(initialValue: PlusStore(study: s))
+        _study = State(initialValue: s); _store = State(initialValue: PlusStore(study: s)); _ads = State(initialValue: Ads(study: s))
     }
     var body: some Scene {
-        WindowGroup { RootView().environment(study).environment(store).preferredColorScheme(.light).tint(Color.ink) }
+        WindowGroup { RootView().environment(study).environment(store).environment(ads).preferredColorScheme(.light).tint(Color.ink) }
     }
 }
 
 struct RootView: View {
     @Environment(Study.self) private var study
     @Environment(PlusStore.self) private var store
+    @Environment(Ads.self) private var ads
     @Environment(\.scenePhase) private var phase
+    #if DEBUG
+    @State private var probe = ""
+    #endif
     @State private var tab = 0
     var body: some View {
         VStack(spacing: 0) {
@@ -30,10 +35,26 @@ struct RootView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             TabBar(tab: $tab)
+            AdStrip()
         }
         .background(Color.white)
         .foregroundStyle(Color.ink)
         .dynamicTypeSize(.large)
+        .overlay {
+            if ads.cover {
+                Text("illustan").font(.system(size: 34, weight: .heavy)).foregroundStyle(Color.ink)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.white.ignoresSafeArea())
+            }
+        }
+        // First of all the question about tracking; asked again whenever the app comes to the front without an answer.
+        .task(id: phase) {
+            if phase == .active { await ads.inFront() } else if phase == .background { ads.away() }
+        }
+        .onChange(of: study.plus) { if phase == .active { ads.startIfNeeded() } }
+        #if DEBUG
+        .overlay { if !probe.isEmpty { Text(probe).background(.white).accessibilityIdentifier("probe") } }
+        .task { if ProcessInfo.processInfo.environment["ADS"] == "probe" { probe = await ads.probe() } }
+        #endif
         .onChange(of: phase, initial: true) { _, p in
             if p == .active {
                 study.refreshDay()

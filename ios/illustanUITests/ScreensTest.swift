@@ -4,7 +4,20 @@ import XCTest
 /// Goes through the app from the real start screen, as a user would, and keeps a picture of every screen.
 class Screens: XCTestCase {
     let app = XCUIApplication()
+    static var asked = false
     override func setUp() { continueAfterFailure = false }
+
+    /// Opens the app. The first time, the question about tracking has to be the first thing on the screen.
+    func open() {
+        app.launch()
+        guard !Self.asked else { return }
+        Self.asked = true
+        let a = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        XCTAssertTrue(a.waitForExistence(timeout: 60), "no question about tracking"); shot("00-tracking")
+        print("TRACKING", a.label, a.staticTexts.allElementsBoundByIndex.map(\.label), a.buttons.allElementsBoundByIndex.map(\.label))
+        a.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(a.waitForNonExistence(timeout: 20))
+    }
 
     func shot(_ n: String) {
         usleep(700_000)  // let the pressed look and the sheet finish moving
@@ -34,7 +47,7 @@ final class ScreensTest: Screens {
     }
 
     func testA_Walk() throws {
-        app.launch()
+        open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         shot("01-home")
         XCTAssertEqual(today, "今日の10語　覚えた 0")
@@ -119,7 +132,7 @@ final class ScreensTest: Screens {
         shot("18-home-730")
 
         // The record is still there after the app is closed and opened again.
-        app.terminate(); app.launch()
+        app.terminate(); open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         tap("tab-2")
         if !app.buttons["plan"].waitForExistence(timeout: 5) {  // on a machine that is out of breath a tap can take seconds and be dropped
@@ -131,7 +144,7 @@ final class ScreensTest: Screens {
 
     /// The build for this test carries a wrong picture for "time"; the app has to replace it with the one on the website.
     func testD_NewPicture() throws {
-        app.launch()
+        open()
         tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-1")
         tap("find"); app.typeText("time\n")
         XCTAssertTrue(app.descendants(matching: .any)["row-time"].firstMatch.waitForExistence(timeout: 20))
@@ -148,7 +161,7 @@ final class ScreensTest: Screens {
     }
 
     func testB_Many() throws {
-        app.launch()
+        open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         tap("tab-2"); tap("plan")
         for n in [20, 30, 40, 50, 60, 70, 80, 90, 100] { tap("n-\(n)"); usleep(500_000) }
@@ -162,18 +175,18 @@ final class ScreensTest: Screens {
     /// Plus ends: the next day has ten new words again, everything learned stays, and buying again brings the user's number back.
     @MainActor func testE_End() async throws {
         try await shop.buyProduct(identifier: "com.artemis.illustan.plus.yearly")
-        app.launch()
+        open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-2")
         wait("Plus is not on") { app.buttons["plan"].exists && !app.buttons["upgrade"].exists }
         tap("plan"); tap("n-15"); tap("set"); tap("tab-0")
         app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("e0-settings-plus")
         // Plus is there from the first screen, every time.
         for i in 0..<10 {
-            app.terminate(); app.launch()
+            app.terminate(); open()
             XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60)); XCTAssertTrue(today.hasPrefix("今日の15語"), "launch \(i): \(today)")
         }
         app.terminate(); try shop.expireSubscription(productIdentifier: "com.artemis.illustan.plus.yearly")
-        app.launchEnvironment["DAYS"] = "1"; app.launch()
+        app.launchEnvironment["DAYS"] = "1"; open()
         XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60))
         wait("still Plus: \(today)") { today.hasPrefix("今日の10語") }
         shot("e1-home-ended"); tap("tab-1"); shot("e2-list-ended"); tap("tab-2")
@@ -183,9 +196,26 @@ final class ScreensTest: Screens {
         shot("e4-home-again")
     }
 
+    /// The strip and the advertisement at the start, with Google's test units. Run before Plus is bought.
+    func test0_Ads() throws {
+        app.launchEnvironment["ADS"] = "1"; open()
+        let strip = app.descendants(matching: .any)["ad-strip"].firstMatch
+        XCTAssertTrue(strip.waitForExistence(timeout: 60)); sleep(12); shot("ad1-home")
+        tap("tab-1"); shot("ad2-list"); tap("tab-2"); shot("ad3-record"); tap("tab-0")
+        // The third time the app is opened: it is started again twice.
+        for i in 0..<3 { app.terminate(); app.launch(); sleep(8); shot("ad4-open-\(i)") }
+        app.terminate(); app.launchEnvironment["ADS"] = "probe"; app.launch()
+        let p = app.staticTexts["probe"]
+        if p.waitForExistence(timeout: 90) { print("PROBE", p.label); shot("ad5-probe") }
+        // In the first 24 hours there is nothing.
+        app.terminate(); app.launchEnvironment["ADS"] = nil; app.launch()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); sleep(5)
+        XCTAssertFalse(strip.exists)
+    }
+
     /// The longest idiom, meaning and example of a book still fit.
     func testC_Long() throws {
-        app.launch()
+        open()
         for (book, ids) in [("toeic/860", [("first-come", "on-a-first-come-first-served-basis"), ("absence of", "in-the-absence-of")]), ("toeic/600", [("advance", "advance")])] {
             tap("tab-0"); tap("book"); tap("book-" + book); tap("tab-1")
             for (find, id) in ids {
@@ -204,7 +234,7 @@ final class StoreTest: Screens {
         let quiz = ["loud,stroke,loud,success,threat"] + ["reluctant", "unwavering", "stroke", "success", "possible", "university", "final", "level", "threat", "justice", "proof", "memorable"].map { "\($0),\($0),scan,plug,fax" }
         for q in quiz {
             let w = String(q.prefix { $0 != "," })
-            app.terminate(); app.launchEnvironment["QUIZ"] = q; app.launchEnvironment["HOLD"] = w == "loud" ? "1" : nil; app.launch()
+            app.terminate(); app.launchEnvironment["QUIZ"] = q; app.launchEnvironment["HOLD"] = w == "loud" ? "1" : nil; open()
             XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
             if w == "loud" { tap("book"); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("books"); tap("close"); tap("tab-1"); shot("list"); tap("tab-0") }
             tap("start"); XCTAssertTrue(app.staticTexts["word"].waitForExistence(timeout: 20))
