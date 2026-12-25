@@ -18,7 +18,6 @@ const seen={};const fileOf=w=>{const s=slug(w);if(seen[s]&&seen[s]!=w)throw Erro
 const hash=s=>require('crypto').createHash('md5').update(s).digest('hex').slice(0,8);
 const css=fs.readFileSync(__dirname+'/style.css','utf8');fs.writeFileSync(OUT+'/style.css',css);
 const quiz=fs.readFileSync(__dirname+'/quiz.js','utf8');fs.writeFileSync(OUT+'/quiz.js',quiz);const qv=hash(quiz);
-const bad=fs.readFileSync(__dirname+'/bad.js','utf8');fs.writeFileSync(OUT+'/bad.js',bad);const bv=hash(bad);
 // Exams. lv: [folder, short name for the level bar, name, note]. TOEIC levels come from the batch files, the others from data/exams.json.
 const EX=[
 {n:'TOEIC',d:'',lv:TV.map(([l,n,s])=>[l,l,n,s]),bar:'点数',h:'TOEIC 単語をイラストで覚える',foot:up=>`<p>点数の分け方は目安です。ETS が公表している点数と CEFR の対応を軸に、CEFR-J Wordlist の級と、英語全体・TOEIC 教材での出やすさから決めています。</p>`,tm:'TOEIC is a registered trademark of ETS. This website is not endorsed or approved by ETS.<br>TOEIC は ETS の登録商標です。このサイトは ETS の承認を受けたものではありません。'},
@@ -56,7 +55,7 @@ for(const e of EX){
  for(const l of e.lv){if(!l.on)continue;const[dir,,name,sub]=l,all=[...l.w,...l.p],base=e.d+dir+'/',full=e.k?`${e.n} ${name}`:name;
   all.forEach((b,i)=>{const cards=b.d.map((x,j)=>{const[w,pos,ja,en,tr]=x,s=pict(x);return`<li id="${s}"><img src="${up2}i/${s}.svg" alt="" width="600" height="600" loading="${j<5?'eager':'lazy'}"><div><h2 lang="en" data-n="${b.from+j}">${esc(w)}</h2>${pron(w)}<p class="ja"><span>${pos}</span>${esc(ja.replace(/；/g,'、').replace(/～/g,'〜'))}</p><p class="en" lang="en">${mark(en.replace(/'/g,"’"))}</p><p class="tr">${esc(tr)}</p></div></li>`}).join('');
    const go=(x,t)=>x?`<a href="../${x.n}/">${t}</a>`:'<span></span>',k=b.ph?'熟語 ':'',r=`${k}${b.from}〜${b.to}`;
-   wr(`${base}${b.n}/index.html`,page(up2,`${full} ${r} | illustan`,`${T}${name}レベルの英${b.ph?'熟語':'単語'}をイラストと例文で。`,`<p class="crumb"><a href="../">${name}</a></p><h1>${name}　${r}</h1><a class="tb" href="#_test">テスト</a><ol class="cards">${cards}</ol><div class="pn">${go(all[i-1],'前の回')}${go(all[i+1],'次の回')}</div><section id="_test" data-r="${r}" hidden></section><script src="${up2}bad.js?v=${bv}"></script><script src="${up2}quiz.js?v=${qv}"></script>`,e))});
+   wr(`${base}${b.n}/index.html`,page(up2,`${full} ${r} | illustan`,`${T}${name}レベルの英${b.ph?'熟語':'単語'}をイラストと例文で。`,`<p class="crumb"><a href="../">${name}</a></p><h1>${name}　${r}</h1><a class="tb" href="#_test">テスト</a><ol class="cards">${cards}</ol><div class="pn">${go(all[i-1],'前の回')}${go(all[i+1],'次の回')}</div><section id="_test" data-r="${r}" hidden></section><script src="${up2}quiz.js?v=${qv}"></script>`,e))});
   const pic=(b,n)=>b.d.filter((_,i)=>i%Math.floor(b.d.length/n)==0).slice(0,n).map(x=>`<img src="${up1}i/${slug(x[0])}.svg" alt="" width="600" height="600" loading="lazy">`).join('');
   const list=xs=>`<ul class="sets">${xs.map(b=>`<li><a href="${b.n}/"><strong>${b.from}〜${b.to}</strong><span class="pics">${pic(b,4)}</span><span class="ws" lang="en">${b.d.slice(0,b.ph?3:4).map(x=>esc(x[0])).join(', ')} …</span></a></li>`).join('')}</ul>`;
   wr(`${base}index.html`,page(up1,`${full}の単語 | illustan`,`${T}${name}レベルの英単語 ${l.cw}語${l.cp?`と熟語 ${l.cp}個`:''}。`,`<h1>${name}　${sub}</h1><p class="lead">${N0(l.cw)}語</p>${list(l.w)}${l.cp?`<h1 class="sec" id="jukugo">熟語</h1><p class="lead">${l.cp}個</p>${list(l.p)}`:''}`,e))}
