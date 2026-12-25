@@ -104,4 +104,17 @@ final class ScreensTest: XCTestCase {
         for n in [20, 30, 40, 50, 60, 70, 80, 90, 100] { tap("n-\(n)"); usleep(500_000) }
         tap("set"); tap("tab-0"); shot("20-home-100")
     }
+
+    /// The longest idiom, meaning and example of a book still fit.
+    func testC_Long() throws {
+        app.launch()
+        for (book, ids) in [("toeic/860", [("first-come", "on-a-first-come-first-served-basis"), ("absence of", "in-the-absence-of")]), ("toeic/600", [("advance", "advance")])] {
+            tap("tab-0"); tap("book"); tap("book-" + book); tap("tab-1")
+            for (find, id) in ids {
+                tap("find"); app.typeText(find + "\n")
+                tap("row-" + id); shot("21-long-" + id); tap("close")
+                app.buttons["消す"].firstMatch.tap()
+            }
+        }
+    }
 }
