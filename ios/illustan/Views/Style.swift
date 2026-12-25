@@ -89,7 +89,11 @@ struct Pron: View {
     }
     @ViewBuilder private var both: some View {
         Text(verbatim: word.ip)
-        marked(word.kn, underline: false)
+        marked(whole, underline: false)
+    }
+    /// An idiom goes to the next line between its words, never inside one (U+2060 holds the letters together).
+    private var whole: String {
+        word.kn.split(separator: " ").map { $0.map(String.init).joined(separator: "\u{2060}") }.joined(separator: " ")
     }
 }
 
