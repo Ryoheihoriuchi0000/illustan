@@ -86,6 +86,7 @@ struct SessionView: View {
                 .padding(.horizontal, 20).frame(height: 38)
                 .background(session.right ? Color.ink : .white, in: Capsule())
                 .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 3) }
+                .accessibilityElement(children: .ignore).accessibilityLabel(session.right ? "正解" : "不正解")
                 .accessibilityIdentifier("result")
             WordCard(word: w)
             Button("次へ") { session.next() }.buttonStyle(BigButton()).padding(.bottom, 12).accessibilityIdentifier("next")
