@@ -23,9 +23,7 @@ struct AccentView: View {
                                 .accessibilityIdentifier("tone-\(p.hex)")
                         }
                         cell("自分で選ぶ", on: hasOwn && pick == own, lock: true) {
-                            if hasOwn { Circle().fill(own.color) } else {
-                                Circle().fill(AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center))
-                            }
+                            if hasOwn { Circle().fill(own.color) } else { Wheel() }
                         } mark: { hasOwn ? own.text : .ink } go: { picking = true }
                             .accessibilityIdentifier("tone-own")
                     }
@@ -63,6 +61,11 @@ struct AccentView: View {
         .buttonStyle(Touch(feel: .pick)).accessibilityElement(children: .ignore)
         .accessibilityLabel(name + (lock && !study.plus ? "、Plus" : "")).accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton).accessibilityAction { go() }
     }
+}
+
+/// Every color in a circle, for "a color of your own".
+struct Wheel: View {
+    var body: some View { Circle().fill(AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)) }
 }
 
 /// Learned pictures and the large button, as they look in a color.

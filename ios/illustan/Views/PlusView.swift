@@ -135,6 +135,8 @@ struct PlusView: View {
                     if i > 0 { Spacer(minLength: 2) }
                     Circle().fill(Tone(p.hex).color).overlay { Circle().strokeBorder(Color.ink, lineWidth: 2) }.frame(maxWidth: 24).aspectRatio(1, contentMode: .fit)
                 }
+                Spacer(minLength: 2)
+                Wheel().overlay { Circle().strokeBorder(Color.ink, lineWidth: 2) }.frame(maxWidth: 24).aspectRatio(1, contentMode: .fit)
             }
             HStack(spacing: 12) { ForEach([0, 1, 2], id: \.self) { ToneSample(tone: Tone(Tone.presets[$0].hex), words: ["old", "help"], height: 34) } }
         }
