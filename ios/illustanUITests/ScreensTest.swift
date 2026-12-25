@@ -229,14 +229,17 @@ final class ScreensTest: Screens {
         app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("check")
         let card = app.descendants(matching: .any)["check-card"].firstMatch, rest = app.staticTexts["check-rest"]
         XCTAssertTrue(card.waitForExistence(timeout: 20)); shot("c1-card")
+        let picture = card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)), words = card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93))
+        XCTAssertEqual(card.value as? String, "白黒"); picture.tap(); wait("no color") { card.value as? String == "カラー" }; shot("c1b-color")
+        XCTAssertFalse(app.buttons["note-save"].exists); picture.tap(); wait("still color") { card.value as? String == "白黒" }; picture.tap(); wait("no color again") { card.value as? String == "カラー" }
         func left() -> Int { Int(rest.label.filter(\.isNumber)) ?? -1 }
         let n = left(), names = [card.label]
         XCTAssertGreaterThan(n, 6000)
-        card.tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText("abc"); shot("c2-note"); tap("note-close")
+        words.tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText("abc"); shot("c2-note"); tap("note-close")
         XCTAssertTrue(app.buttons["note-save"].waitForNonExistence(timeout: 10)); XCTAssertEqual(left(), n); XCTAssertEqual([card.label], names)
-        card.tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText(" def"); tap("note-save"); wait("not saved") { left() == n - 1 }
+        words.tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText(" def"); tap("note-save"); wait("not saved") { left() == n - 1 }
         let a = card.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.4))
-        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 260, dy: 0))); wait("right") { left() == n - 2 }
+        a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 260, dy: 0))); wait("right") { left() == n - 2 }; wait("the next card is in color") { card.value as? String == "白黒" }
         a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: -260, dy: 0))); wait("left") { left() == n - 3 }
         card.swipeRight(); wait("swipe") { left() == n - 4 }
         a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 60, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.5); sleep(1); XCTAssertEqual(left(), n - 4)

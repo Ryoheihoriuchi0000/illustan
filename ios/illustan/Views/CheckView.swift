@@ -63,6 +63,7 @@ struct CheckView: View {
     @State private var writing: Word?
     @State private var draft = ""
     @State private var list = false
+    @State private var color = false  // a tap on the picture shows it in color; the next card starts in black and white
     private let checks = Checks.shared
 
     var body: some View {
@@ -73,13 +74,14 @@ struct CheckView: View {
             Text("残り \(checks.rest.count)").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.sub).accessibilityIdentifier("check-rest")
             if let w = checks.rest.first {
                 ZStack {
-                    if checks.rest.count > 1 { card(checks.rest[1]) }
-                    card(w)
+                    if checks.rest.count > 1 { card(checks.rest[1], color: false) }
+                    card(w, color: color) { if !leaving { color.toggle() } }
                         .overlay(alignment: .top) { stamp }
                         .rotationEffect(.degrees(move.width / 25)).offset(move)
                         .onTapGesture { if !leaving { writing = w } }
                         .gesture(DragGesture(minimumDistance: 12).onChanged { if !leaving { move = $0.translation } }.onEnded { end($0, w) })
                         .accessibilityElement(children: .combine).accessibilityIdentifier("check-card")
+                        .accessibilityValue(color ? "カラー" : "白黒").accessibilityAction(named: "白黒とカラーの切り替え") { color.toggle() }
                         .accessibilityAction(named: "承認") { checks.set(w, .ok) }.accessibilityAction(named: "却下・後回し") { checks.set(w, .later) }
                 }
                 .id(w.id).padding(.horizontal, 20).padding(.vertical, 12)
@@ -87,7 +89,7 @@ struct CheckView: View {
                 Text("未確認の絵はありません").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             HStack {
-                Text("← 却下・後回し"); Spacer(); Text("タップ 却下・指示"); Spacer(); Text("承認 →")
+                Text("← 却下・後回し"); Spacer(); Text("文字をタップ 却下・指示"); Spacer(); Text("承認 →")
             }
             .font(.system(size: 13, weight: .bold)).foregroundStyle(Color.sub).padding(.horizontal, 20).padding(.bottom, 14)
         }
@@ -97,7 +99,7 @@ struct CheckView: View {
         .sheet(item: $writing) { w in
             CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft); draft = "" }
         }
-        .onChange(of: checks.rest.first?.id) { draft = "" }
+        .onChange(of: checks.rest.first?.id) { draft = ""; color = false }
         .fullScreenCover(isPresented: $list) { CheckList() }
     }
 
@@ -116,11 +118,12 @@ struct CheckView: View {
             checks.set(w, x > 0 ? .ok : .later); move = .zero; leaving = false
         }
     }
-    private func card(_ w: Word) -> some View {
+    private func card(_ w: Word, color: Bool, tap: @escaping () -> Void = {}) -> some View {
         VStack(spacing: 6) {
             GeometryReader { g in
                 let z = min(g.size.width, g.size.height)
-                PictureView(word: w, side: z, color: false).frame(width: g.size.width, height: g.size.height)
+                PictureView(word: w, side: z - 6, color: color).padding(3).clipShape(RoundedRectangle(cornerRadius: 14)).card(14, width: 2)
+                    .contentShape(Rectangle()).onTapGesture(perform: tap).frame(width: g.size.width, height: g.size.height)
             }
             if let n = Pictures.shared.note(w) { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.sub) }
             WordTitle(word: w, size: 34)
