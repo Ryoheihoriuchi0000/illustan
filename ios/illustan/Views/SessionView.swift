@@ -109,6 +109,7 @@ struct SessionView: View {
             Button("ホームに戻る") { dismiss() }.buttonStyle(BigButton()).padding(.bottom, 12).accessibilityIdentifier("finish")
         }
         .padding(.horizontal, 20)
+        .task { try? await Task.sleep(for: .seconds(0.25)); if !Task.isCancelled { Haptic.done.play() } }  // after the button that led here
     }
 }
 
@@ -138,9 +139,9 @@ struct QuizView: View {
             .frame(minHeight: 260, maxHeight: 362)
             Spacer(minLength: 12)
             HStack {
-                tool("checkmark", "習得済み") { session.skip() }.accessibilityIdentifier("skip")
-                tool("lightbulb", "ヒント") { withAnimation { session.hint() } }.accessibilityIdentifier("hint")
-                tool("speaker.wave.2.fill", "音声") { Speech.shared.say(word.w) }.accessibilityIdentifier("sound")
+                tool("checkmark", "習得済み", .learned) { session.skip() }.accessibilityIdentifier("skip")
+                tool("lightbulb", "ヒント", .hint) { withAnimation { session.hint() } }.accessibilityIdentifier("hint")
+                tool("speaker.wave.2.fill", "音声", .sound) { Speech.shared.say(word.w) }.accessibilityIdentifier("sound")
             }
             .padding(.bottom, 10)
         }
@@ -155,20 +156,20 @@ struct QuizView: View {
                 PictureView(word: c, side: z - 12).padding(6).card()
                     .overlay { if ring, c.id == word.id { Circle().stroke(Color(red: 0.9, green: 0.1, blue: 0.15).opacity(0.6), lineWidth: z * 0.1).padding(z * 0.13) } }
             }
-            .buttonStyle(.plain).disabled(off).opacity(off ? 0.15 : 1)
+            .buttonStyle(Touch(feel: nil)).disabled(off).opacity(off ? 0.15 : 1)
             .accessibilityLabel("絵 \(i + 1)").accessibilityIdentifier("pic-\(c.id)")
         } else { Color.clear.frame(width: z, height: z) }
     }
     private func pick(_ c: Word) {
-        guard c.id == word.id else { return session.pick(c) }
-        ring = true
+        guard c.id == word.id else { Haptic.wrong.play(); return session.pick(c) }
+        ring = true; Haptic.right.play()
         var wait = 0.6
         #if DEBUG  // long enough for the UI test to take a picture
         if ProcessInfo.processInfo.environment["HOLD"] != nil { wait = 5 }
         #endif
         Task { try? await Task.sleep(for: .seconds(wait)); session.pick(c) }
     }
-    private func tool(_ icon: String, _ t: String, _ go: @escaping () -> Void) -> some View {
+    private func tool(_ icon: String, _ t: String, _ feel: Haptic, _ go: @escaping () -> Void) -> some View {
         Button(action: go) {
             VStack(spacing: 3) {
                 Image(systemName: icon).font(.system(size: 23, weight: .bold)).frame(height: 28)
@@ -176,7 +177,7 @@ struct QuizView: View {
             }
             .frame(maxWidth: .infinity).contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(Touch(feel: feel))
     }
 }
 
@@ -205,8 +206,8 @@ struct WordCard: View {
                     Pron(word: word)
                 }
                 Spacer(minLength: 4)
-                IconButton(name: "speaker.wave.2.fill", label: "音声", size: 24) { Speech.shared.say(word.w) }
-                IconButton(name: study.mark(word.id).star ? "star.fill" : "star", label: study.mark(word.id).star ? "星を外す" : "星を付ける", size: 24) { study.toggleStar(word.id) }
+                IconButton(name: "speaker.wave.2.fill", label: "音声", size: 24, feel: .sound) { Speech.shared.say(word.w) }
+                IconButton(name: study.mark(word.id).star ? "star.fill" : "star", label: study.mark(word.id).star ? "星を外す" : "星を付ける", size: 24, feel: study.mark(word.id).star ? .back : .star) { study.toggleStar(word.id) }
                     .padding(.trailing, -8).accessibilityIdentifier("star")
             }
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -223,7 +224,7 @@ struct WordCard: View {
                 }
                 .multilineTextAlignment(.leading).padding(.top, 10).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }
-            .buttonStyle(.plain).accessibilityHint("例文を読み上げる")
+            .buttonStyle(Touch(feel: .sound)).accessibilityHint("例文を読み上げる")
             Spacer(minLength: 16)
         }
     }

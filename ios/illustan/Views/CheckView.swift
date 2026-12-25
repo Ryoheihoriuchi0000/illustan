@@ -75,10 +75,10 @@ struct CheckView: View {
             if let w = checks.rest.first {
                 ZStack {
                     if checks.rest.count > 1 { card(checks.rest[1], color: false) }
-                    card(w, color: color) { if !leaving { color.toggle() } }
+                    card(w, color: color) { if !leaving { color.toggle(); Haptic.pick.play() } }
                         .overlay(alignment: .top) { stamp }
                         .rotationEffect(.degrees(move.width / 25)).offset(move)
-                        .onTapGesture { if !leaving { writing = w } }
+                        .onTapGesture { if !leaving { writing = w; Haptic.tap.play() } }
                         .gesture(DragGesture(minimumDistance: 12).onChanged { if !leaving { move = $0.translation } }.onEnded { end($0, w) })
                         .accessibilityElement(children: .combine).accessibilityIdentifier("check-card")
                         .accessibilityValue(color ? "カラー" : "白黒").accessibilityAction(named: "白黒とカラーの切り替え") { color.toggle() }
@@ -99,10 +99,12 @@ struct CheckView: View {
         .sheet(item: $writing) { w in
             CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft); draft = "" }
         }
+        .onChange(of: side) { _, n in if !leaving { (n == 0 ? Haptic.back : .edge).play() } }
         .onChange(of: checks.rest.first?.id) { draft = ""; color = false }
         .fullScreenCover(isPresented: $list) { CheckList() }
     }
 
+    private var side: Int { move.width > 30 ? 1 : move.width < -30 ? -1 : 0 }  // which stamp shows
     @ViewBuilder private var stamp: some View {
         if abs(move.width) > 30 {
             Text(move.width > 0 ? "承認" : "却下・後回し").font(.system(size: 24, weight: .heavy)).foregroundStyle(move.width > 0 ? Color.ink : .white)
@@ -113,7 +115,7 @@ struct CheckView: View {
         guard !leaving else { return }
         let x = abs(g.predictedEndTranslation.width) > abs(g.translation.width) ? g.predictedEndTranslation.width : g.translation.width
         guard abs(x) > 130, abs(x) > abs(g.translation.height) else { withAnimation(.snappy) { move = .zero }; return }
-        leaving = true
+        leaving = true; (x > 0 ? Haptic.learned : .throwCard).play()
         withAnimation(.easeOut(duration: 0.18)) { move = CGSize(width: x > 0 ? 700 : -700, height: g.translation.height) } completion: {
             checks.set(w, x > 0 ? .ok : .later); move = .zero; leaving = false
         }
@@ -191,7 +193,7 @@ struct CheckList: View {
                     .accessibilityIdentifier("folder-\(k.rawValue)").accessibilityAddTraits(kind == k ? .isSelected : [])
                 }
             }
-            .buttonStyle(.plain).clipShape(RoundedRectangle(cornerRadius: 12)).overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2) }
+            .buttonStyle(Touch(feel: .pick)).clipShape(RoundedRectangle(cornerRadius: 12)).overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2) }
             .padding(.horizontal, 20).padding(.vertical, 10)
             if l.isEmpty {
                 Text("絵がありません").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -202,11 +204,11 @@ struct CheckList: View {
         .frame(maxWidth: 700).frame(maxWidth: .infinity)
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .confirmationDialog(change?.w ?? "", isPresented: Binding(get: { change != nil }, set: { if !$0 { change = nil } }), titleVisibility: .visible, presenting: change) { w in
-            Button("指示を書く") { draft = checks.all[w.id]?.text ?? ""; writing = w }
-            if kind != .ok { Button("承認") { checks.set(w, .ok) } }
-            if kind != .later { Button("却下・後回し") { checks.set(w, .later) } }
-            Button("未確認に戻す") { checks.set(w, nil) }
-            Button("キャンセル", role: .cancel) {}
+            Button("指示を書く") { draft = checks.all[w.id]?.text ?? ""; writing = w; Haptic.tap.play() }
+            if kind != .ok { Button("承認") { checks.set(w, .ok); Haptic.learned.play() } }
+            if kind != .later { Button("却下・後回し") { checks.set(w, .later); Haptic.throwCard.play() } }
+            Button("未確認に戻す") { checks.set(w, nil); Haptic.back.play() }
+            Button("キャンセル", role: .cancel) { Haptic.back.play() }
         }
         .sheet(item: $writing) { w in CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft) } }
     }
@@ -228,7 +230,7 @@ struct CheckList: View {
             .multilineTextAlignment(.leading).padding(.vertical, 12).contentShape(Rectangle())
             .overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) }
         }
-        .buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityIdentifier("check-\(w.id)")
+        .buttonStyle(Touch()).accessibilityElement(children: .combine).accessibilityIdentifier("check-\(w.id)")
     }
 }
 #endif

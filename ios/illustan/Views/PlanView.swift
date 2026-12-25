@@ -69,6 +69,7 @@ struct PlanView: View {
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onAppear { if pick == nil { pick = study.perDay } }
+        .onChange(of: pick) { old, _ in if old != nil { Haptic.pick.play() } }  // every number that passes the middle
         .fullScreenCover(isPresented: $buy, onDismiss: { if study.plus { study.setPerDay(now); dismiss() } }) { PlusView() }
     }
 }

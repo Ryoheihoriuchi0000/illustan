@@ -16,7 +16,7 @@ struct HomeView: View {
                 IconButton(name: "gearshape", label: "設定") { settings = true }.padding(.trailing, -10)
             }
             .frame(height: 50)
-            Button { books = true } label: { bookCard }.buttonStyle(.plain).accessibilityIdentifier("book")
+            Button { books = true } label: { bookCard }.buttonStyle(Touch()).accessibilityIdentifier("book")
             Text("今日の\(t.ids.count)語　覚えた \(t.done.count)").font(.system(size: 14, weight: .bold)).padding(.top, 12).padding(.bottom, 9)
                 .accessibilityIdentifier("today")
             TodayRing(today: t, learned: study.learned(in: study.book), total: study.book.words.count)

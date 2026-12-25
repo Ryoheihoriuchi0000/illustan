@@ -37,6 +37,6 @@ struct BookListView: View {
             .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(on ? Color.ink : Color(white: 0.8), lineWidth: on ? 3 : 2) }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).accessibilityIdentifier("book-\(b.id)").accessibilityAddTraits(on ? .isSelected : [])
+        .buttonStyle(Touch(feel: .pick)).accessibilityIdentifier("book-\(b.id)").accessibilityAddTraits(on ? .isSelected : [])
     }
 }

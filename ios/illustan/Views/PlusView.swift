@@ -33,7 +33,8 @@ struct PlusView: View {
         .background(Color(white: 0.955)).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .overlay { if store.busy { ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity).background(.white.opacity(0.6)) } }
         .task { await store.load() }
-        .alert(note ?? "", isPresented: Binding(get: { note != nil }, set: { if !$0 { note = nil } })) { Button("OK") {} }
+        .alert(note ?? "", isPresented: Binding(get: { note != nil }, set: { if !$0 { note = nil } })) { Button("OK") { Haptic.tap.play() } }
+        .onChange(of: note) { _, n in if n != nil { Haptic.warn.play() } }
     }
 
     // MARK: 1
@@ -181,7 +182,7 @@ struct PlusView: View {
                 .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(on ? Color.ink : Color(white: 0.82), lineWidth: on ? 3 : 2) }
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).accessibilityIdentifier(id).accessibilityAddTraits(on ? .isSelected : [])
+        .buttonStyle(Touch(feel: .pick)).accessibilityIdentifier(id).accessibilityAddTraits(on ? .isSelected : [])
     }
     private func price(_ id: String) -> String { store.products[id]?.displayPrice ?? "—" }
     private var perMonth: String? { store.products[PlusStore.yearly].map { $0.priceFormatStyle.format(($0.price / 12)) } }
@@ -231,13 +232,13 @@ struct PlusView: View {
             Spacer()
             Link("プライバシーポリシー", destination: URL(string: "https://illustan.artemisapp.fyi/privacy/")!)
         }
-        .buttonStyle(.plain).font(.system(size: 13)).underline().foregroundStyle(Color.sub).frame(minHeight: 32).padding(.horizontal, 12)
+        .buttonStyle(Touch()).font(.system(size: 13)).underline().foregroundStyle(Color.sub).frame(minHeight: 32).padding(.horizontal, 12)
     }
     private func buy(_ id: String) {
         Task {
             switch await store.buy(id) {
-            case .done: dismiss()
-            case .cancelled: break
+            case .done: Haptic.done.play(); dismiss()
+            case .cancelled: Haptic.back.play()
             case .waiting: note = "承認を待っています。承認されるとPlusになります。"
             case .failed: note = "購入できませんでした。もう一度お試しください。"
             }
@@ -246,7 +247,7 @@ struct PlusView: View {
     private func restore() {
         Task {
             guard let on = await store.restore() else { return }
-            if on { dismiss() } else { note = "購入の記録が見つかりませんでした。" }
+            if on { Haptic.done.play(); dismiss() } else { note = "購入の記録が見つかりませんでした。" }
         }
     }
 }

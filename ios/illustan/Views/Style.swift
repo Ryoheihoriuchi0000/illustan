@@ -14,8 +14,14 @@ extension View {
     }
 }
 
-struct BigButton: ButtonStyle {
+struct BigButton: PrimitiveButtonStyle {
     var fill = Color.sun
+    func makeBody(configuration: Configuration) -> some View {
+        Button(role: configuration.role) { Haptic.main.play(); configuration.trigger() } label: { configuration.label }.buttonStyle(BigLook(fill: fill))
+    }
+}
+private struct BigLook: ButtonStyle {
+    let fill: Color
     @Environment(\.isEnabled) private var on
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.system(size: 20, weight: .heavy)).foregroundStyle(on ? Color.ink : .white)
@@ -27,8 +33,14 @@ struct BigButton: ButtonStyle {
     }
 }
 
-struct Pill: ButtonStyle {
+struct Pill: PrimitiveButtonStyle {
     var filled = false
+    func makeBody(configuration: Configuration) -> some View {
+        Button(role: configuration.role) { Haptic.tap.play(); configuration.trigger() } label: { configuration.label }.buttonStyle(PillLook(filled: filled))
+    }
+}
+private struct PillLook: ButtonStyle {
+    let filled: Bool
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.system(size: 14, weight: .bold)).foregroundStyle(filled ? .white : Color.ink)
             .padding(.horizontal, 13).padding(.vertical, 6)
@@ -117,12 +129,13 @@ struct PageHead<L: View, R: View>: View {
 struct IconButton: View {
     let name: String, label: String
     var size: CGFloat = 22
+    var feel: Haptic?  // nil: "back" for close and back, "tap" for the rest
     let action: () -> Void
     var body: some View {
         Button(action: action) {
             Image(systemName: name).font(.system(size: size, weight: .bold)).foregroundStyle(Color.ink)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
-        .buttonStyle(.plain).accessibilityLabel(label)
+        .buttonStyle(Touch(feel: feel ?? (label == "閉じる" || label == "戻る" ? .back : .tap))).accessibilityLabel(label)
     }
 }

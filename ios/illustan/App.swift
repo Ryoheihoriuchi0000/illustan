@@ -82,7 +82,7 @@ struct TabBar: View {
                 .accessibilityIdentifier("tab-\(i)").accessibilityAddTraits(tab == i ? .isSelected : [])
             }
         }
-        .buttonStyle(.plain).padding(.top, 9).padding(.bottom, 2)
+        .buttonStyle(Touch(feel: .pick)).padding(.top, 9).padding(.bottom, 2)
         .background(Color.white)
         .overlay(alignment: .top) { Rectangle().fill(Color.ink).frame(height: 2).ignoresSafeArea(edges: .horizontal) }
     }

@@ -37,7 +37,7 @@ struct WordListView: View {
                 Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.sub)
                 TextField("単語を検索", text: $find).font(.system(size: 16)).focused($typing)
                     .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.done).accessibilityIdentifier("find")
-                if !find.isEmpty { Button { find = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.sub) }.accessibilityLabel("入力を削除") }
+                if !find.isEmpty { Button { find = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.sub) }.buttonStyle(Touch(feel: .back)).accessibilityLabel("入力を削除") }
             }
             .padding(.horizontal, 12).frame(height: 42).overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2) }
             HStack(spacing: 0) {
@@ -50,7 +50,7 @@ struct WordListView: View {
                     if i < kinds.count - 1 { Rectangle().fill(Color.ink).frame(width: 2, height: 36) }
                 }
             }
-            .buttonStyle(.plain).clipShape(RoundedRectangle(cornerRadius: 12))
+            .buttonStyle(Touch(feel: .pick)).clipShape(RoundedRectangle(cornerRadius: 12))
             .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2) }.padding(.vertical, 12)
             if list.isEmpty {
                 Text("単語がありません").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -83,12 +83,12 @@ struct WordListView: View {
                 .contentShape(Rectangle())
             }
             .accessibilityIdentifier("row-\(w.id)")
-            IconButton(name: m.star ? "star.fill" : "star", label: m.star ? "星を外す" : "星を付ける", size: 19) { study.toggleStar(w.id) }
+            IconButton(name: m.star ? "star.fill" : "star", label: m.star ? "星を外す" : "星を付ける", size: 19, feel: m.star ? .back : .star) { study.toggleStar(w.id) }
                 .opacity(m.star ? 1 : 0.3).frame(width: 40)
-            IconButton(name: "checkmark", label: m.ok ? "覚えたを外す" : "覚えたにする", size: 18) { study.toggleOK(w.id) }
+            IconButton(name: "checkmark", label: m.ok ? "覚えたを外す" : "覚えたにする", size: 18, feel: m.ok ? .back : .learned) { study.toggleOK(w.id) }
                 .opacity(m.ok ? 1 : 0.15).frame(width: 36).padding(.trailing, -8)
         }
-        .buttonStyle(.plain).frame(height: 66)
+        .buttonStyle(Touch()).frame(height: 66)
         .overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) }
     }
 }

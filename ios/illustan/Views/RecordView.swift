@@ -27,7 +27,7 @@ struct RecordView: View {
                     }
                     .font(.system(size: 16, weight: .bold)).padding(.horizontal, 14).frame(height: 54).card().contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).accessibilityIdentifier("plan")
+                .buttonStyle(Touch()).accessibilityIdentifier("plan")
             }
             .padding(.horizontal, 20).padding(.bottom, 20)
         }
@@ -58,11 +58,11 @@ struct RecordView: View {
         let first = Study.dayNumber(now), days = Set(study.s.days), v = c.dateComponents([.year, .month], from: now)
         return VStack(spacing: 6) {
             HStack {
-                IconButton(name: "chevron.left", label: "前の月", size: 17) { back += 1 }
+                IconButton(name: "chevron.left", label: "前の月", size: 17, feel: .pick) { back += 1 }
                 Spacer()
                 Text(verbatim: "\(v.year!)年\(v.month!)月").font(.system(size: 18, weight: .bold))
                 Spacer()
-                IconButton(name: "chevron.right", label: "次の月", size: 17) { back -= 1 }.disabled(back == 0).opacity(back == 0 ? 0.2 : 1)
+                IconButton(name: "chevron.right", label: "次の月", size: 17, feel: .pick) { back -= 1 }.disabled(back == 0).opacity(back == 0 ? 0.2 : 1)
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 8) {
                 ForEach(Array("日月火水木金土".enumerated()), id: \.offset) { Text(String($0.element)).font(.system(size: 13, weight: .bold)).foregroundStyle(Color.sub) }
