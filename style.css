@@ -36,6 +36,7 @@ h1{font-size:clamp(24px,6vw,36px);line-height:1.35;margin:0;font-weight:800;text
 .cards{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:28px}
 .cards li{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:14px;align-items:center;border-top:2px solid #111;padding:14px 0}
 .cards img{order:1}
+.cards h2[data-n]::before{content:attr(data-n);margin-right:8px;font-size:13px;color:#777;font-variant-numeric:tabular-nums}
 h2{margin:0;font-size:22px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
 .cards p{margin:0}
 .ja{font-weight:700;display:flex;gap:8px;align-items:baseline}
