@@ -22,6 +22,7 @@ struct RootView: View {
     @Environment(\.scenePhase) private var phase
     #if DEBUG
     @State private var probe = ""
+    @State private var one: Word?
     #endif
     @State private var tab = 0
     var body: some View {
@@ -53,6 +54,9 @@ struct RootView: View {
         .onChange(of: study.plus) { if phase == .active { ads.startIfNeeded() } }
         #if DEBUG
         .overlay { if !probe.isEmpty { Text(probe).background(.white).accessibilityIdentifier("probe") } }
+        // The page of one word, for the pictures on the App Store.
+        .sheet(item: $one) { WordSheet(word: $0) }
+        .task { one = ProcessInfo.processInfo.environment["CARD"].flatMap { Library.shared.word($0) } }
         .task { if ProcessInfo.processInfo.environment["ADS"] == "probe" { probe = await ads.probe() } }
         #endif
         .onChange(of: phase, initial: true) { _, p in

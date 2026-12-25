@@ -66,7 +66,7 @@ struct WordListView: View {
     }
 
     private func row(_ w: Word) -> some View {
-        let m = study.mark(w.id), covered = hide && !shown.contains(w.id)
+        let covered = hide && !shown.contains(w.id)
         return HStack(spacing: 0) {
             Button { if covered { shown.insert(w.id) } else { typing = false; open = w } } label: {
                 HStack(spacing: 12) {
@@ -83,10 +83,7 @@ struct WordListView: View {
                 .contentShape(Rectangle())
             }
             .accessibilityIdentifier("row-\(w.id)")
-            IconButton(name: m.star ? "star.fill" : "star", label: m.star ? "星を外す" : "星を付ける", size: 19, feel: m.star ? .back : .star) { study.toggleStar(w.id) }
-                .opacity(m.star ? 1 : 0.3).frame(width: 40)
-            IconButton(name: "checkmark", label: m.ok ? "覚えたを外す" : "覚えたにする", size: 18, feel: m.ok ? .back : .learned) { study.toggleOK(w.id) }
-                .opacity(m.ok ? 1 : 0.15).frame(width: 36).padding(.trailing, -8)
+            MarkButtons(word: w).padding(.trailing, -8)
         }
         .buttonStyle(Touch()).frame(height: 66)
         .overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) }
@@ -103,5 +100,20 @@ struct WordSheet: View {
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onDisappear { Speech.shared.stop() }
+    }
+}
+
+/// The star and "覚えた" at the end of a row.
+struct MarkButtons: View {
+    let word: Word
+    @Environment(Study.self) private var study
+    var body: some View {
+        let m = study.mark(word.id)
+        HStack(spacing: 0) {
+            IconButton(name: m.star ? "star.fill" : "star", label: m.star ? "星を外す" : "星を付ける", size: 19, feel: m.star ? .back : .star) { study.toggleStar(word.id) }
+                .opacity(m.star ? 1 : 0.3).frame(width: 40)
+            IconButton(name: "checkmark", label: m.ok ? "覚えたを外す" : "覚えたにする", size: 18, feel: m.ok ? .back : .learned) { study.toggleOK(word.id) }
+                .opacity(m.ok ? 1 : 0.15).frame(width: 36)
+        }
     }
 }

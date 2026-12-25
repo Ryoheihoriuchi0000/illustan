@@ -46,55 +46,62 @@ final class ScreensTest: Screens {
         XCTAssertTrue(ok(), what)
     }
 
+    var count: String { app.staticTexts["count"].label }
+    /// The id of the word that is asked.
+    var word: String {
+        let w = app.staticTexts["word"]
+        XCTAssertTrue(w.waitForExistence(timeout: 20))
+        return w.label.lowercased().replacingOccurrences(of: " ", with: "-")
+    }
+    @discardableResult func right(now: String? = nil) -> String {
+        let id = word, c = count
+        tap("pic-" + id)
+        if let now { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = now; a.lifetime = .keepAlways; add(a) }
+        wait("no next question after \(c)") { app.buttons["finish"].exists || (app.staticTexts["count"].exists && count != c) }
+        return id
+    }
+    func wrong(_ name: String, star: Bool = false) -> String {
+        let id = word
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pic-' AND identifier != %@", "pic-" + id)).firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["result"].firstMatch.waitForExistence(timeout: 10))
+        if star { tap("star") }
+        shot(name); tap("next")
+        return id
+    }
+
     func testA_Walk() throws {
         open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         shot("01-home")
         XCTAssertEqual(today, "今日の10語　覚えた 0")
         tap("start")
-        // The words of the book in order: the picture button carries the id of its word.
-        for i in 0..<4 {
-            let w = app.staticTexts["word"]
-            XCTAssertTrue(w.waitForExistence(timeout: 20))
-            let id = w.label.lowercased().replacingOccurrences(of: " ", with: "-")
-            XCTAssertEqual(app.staticTexts["count"].label, "\(min(i, 2) + 1) / 10")
-            if i == 0 { shot("02-question"); tap("hint"); shot("02b-hint") }
-            if i == 2 {
-                let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pic-' AND identifier != %@", "pic-" + id)).firstMatch
-                wrong.tap()
-                XCTAssertEqual(app.descendants(matching: .any)["result"].firstMatch.label, "不正解")
-                shot("03b-wrong")
-            } else {
-                tap("pic-" + id)
-                XCTAssertTrue(app.descendants(matching: .any)["result"].firstMatch.waitForExistence(timeout: 10))
-                XCTAssertEqual(app.descendants(matching: .any)["result"].firstMatch.label, "正解")
-                if i == 0 { tap("star"); shot("03-answer") }
-            }
-            tap("next")
-        }
-        tap("skip")
+        XCTAssertEqual(count, "1 / 30"); shot("02-question"); tap("hint"); shot("02b-hint")
+        let first = right(); XCTAssertEqual(count, "2 / 30")
+        XCTAssertTrue(app.descendants(matching: .any)["before"].firstMatch.label.hasPrefix("正解"))
+        right(); shot("03-before"); XCTAssertEqual(count, "3 / 30")
+        let missed = wrong("03b-wrong", star: true); XCTAssertEqual(count, "3 / 30"); XCTAssertNotEqual(word, missed)
+        tap("skip"); wait("skip leaves all three") { count == "6 / 30" }
         tap("close")
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 10))
-        XCTAssertEqual(today, "今日の10語　覚えた 4")
-        shot("04-home-after")
+        XCTAssertEqual(today, "今日の10語　覚えた 1"); shot("04-home-after")
 
-        // Finish the rest of today's words, the missed one included.
-        tap("start")
-        XCTAssertEqual(app.staticTexts["word"].label, "people")
-        tap("pic-people")
-        XCTAssertTrue(app.descendants(matching: .any)["result"].firstMatch.waitForExistence(timeout: 10))
-        XCTAssertEqual(app.descendants(matching: .any)["result"].firstMatch.label, "正解")
-        XCTAssertEqual(app.staticTexts["count"].label, "1 / 6")
-        tap("next")
-        XCTAssertEqual(app.staticTexts["count"].label, "2 / 6")
-        XCTAssertNotEqual(app.staticTexts["word"].label, "people")
-        var n = 0
-        while !app.buttons["finish"].exists, n < 12 {
-            tap("skip"); n += 1
-            _ = app.buttons["finish"].waitForExistence(timeout: 0.6)
+        // Again: what was right before the app was left counts. Two words are asked twice more, the others three times.
+        tap("start"); XCTAssertEqual(count, "1 / 25")
+        var forms: [String: Int] = [:], times: [String: Int] = [:]
+        while !app.buttons["finish"].exists, times.values.reduce(0, +) < 30 {
+            let id = word, plain = !app.staticTexts["example"].exists, text = plain && !app.buttons["pic-" + id].label.hasPrefix("絵")
+            let form = text ? "japanese" : plain ? "picture" : "example"
+            forms[form, default: 0] += 1
+            if forms[form] == 1, plain { shot("02c-" + form) }
+            if text, forms[form] == 2 { let c = count; _ = wrong("03c-wrong-japanese"); wait("wrong counts nothing") { count == c }; continue }
+            right(now: text && forms[form] == 1 ? "02d-japanese-right" : nil); times[id, default: 0] += 1
         }
-        XCTAssertEqual(n, 5)
+        print("FORMS", forms, times)
+        XCTAssertEqual(times.count, 9); XCTAssertEqual(times[first], 2); XCTAssertEqual(times[missed], 3)
+        XCTAssertEqual(times.values.reduce(0, +), 25); XCTAssertEqual(forms["picture"], 9); XCTAssertEqual(forms["japanese"], 10)
         shot("05-finished")
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'done-'")).firstMatch.tap()
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); tap("close"); XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
         tap("finish")
         XCTAssertEqual(today, "今日の10語　覚えた 10")
         shot("06-home-done")
@@ -252,6 +259,20 @@ final class ScreensTest: Screens {
         app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("check"); wait("not kept") { left() == n - 3 }
     }
 
+    /// Three days in a row: nothing on the first, the page with the share button from the second, the question for a rating on the third.
+    func testG_Streak() throws {
+        for d in 0..<3 {
+            app.terminate(); app.launchEnvironment["DAYS"] = "\(10 + d)"; open()
+            XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("book"); tap("book-toeic/500"); tap("start")
+            var n = 0
+            while !app.buttons["finish"].exists, !app.buttons["to-streak"].exists, n < 40 { app.buttons["skip"].tap(); usleep(500_000); n += 1 }
+            if d == 0 { XCTAssertTrue(app.buttons["finish"].exists); shot("g0-first-day"); continue }
+            shot("g\(d)-finished"); tap("to-streak")
+            XCTAssertTrue(app.staticTexts["streak"].waitForExistence(timeout: 10)); XCTAssertEqual(app.staticTexts["streak"].label, "\(d + 1)日連続"); shot("g\(d)-streak")
+            if d == 1 { tap("share"); sleep(4); shot("g1-share") } else { sleep(5); shot("g2-rating") }
+        }
+    }
+
     /// The longest idiom, meaning and example of a book still fit.
     func testC_Long() throws {
         open()
@@ -280,7 +301,8 @@ final class StoreTest: Screens {
             if w == "loud" { shot("question") }
             tap("pic-" + w)
             if w == "loud" { shot("circle") }
-            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 20)); shot("word-" + w)
+            app.terminate(); app.launchEnvironment["CARD"] = w; open()
+            XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 20)); shot("word-" + w); app.launchEnvironment["CARD"] = nil
         }
     }
 }

@@ -1,13 +1,14 @@
 import Foundation
 import Observation
 
-/// What the user has learned. A word answered correctly is "覚えた" and comes back after 1, 3, 7, 14, 30 and 60 days;
+/// What the user has learned. A new word is asked three times on its first day; after the third right answer it is "覚えた" and comes back after 1, 3, 7, 14, 30 and 60 days;
 /// a wrong answer sends it back to the start.
 @Observable
 final class Study {
     struct Mark: Codable { var step = 0, due = 0, ok = false, star = false, seen = false }
     struct Today: Codable {
         var day: Int; var ids: [String]; var done: [String] = []
+        var stage: [String: Int]?  // right answers today of a new word that is not done yet
         var plus: Bool?  // chosen while Plus was on: this list stays whole until the day ends
     }
     struct Saved: Codable {
@@ -18,6 +19,7 @@ final class Study {
         var today: [String: Today] = [:]
         var sound = true
     }
+    static let rounds = 3  // right answers a new word needs on its first day
     static let freeLimit = 10  // new words a day without Plus, all books together
     static let gaps = [1, 3, 7, 14, 30, 60], over = gaps.count + 1  // a word at "over" does not come back
 
@@ -67,6 +69,9 @@ final class Study {
         while d.contains(n) { c += 1; n -= 1 }
         return c
     }
+
+    /// Monday to Sunday of this week: was there a day of study? (Day 0 was a Monday.)
+    var week: [Bool] { let d = Set(s.days), monday = day - (day % 7 + 7) % 7; return (0..<7).map { d.contains(monday + $0) } }
 
     // MARK: book and today's words
     var book: Book { lib.book(s.book) }
@@ -149,10 +154,18 @@ final class Study {
     var hasMore: Bool { !fresh(1, except: Set(today.ids)).isEmpty }
 
     // MARK: answers
+    /// How often a new word of today was right so far; nil for a word to review.
+    func stage(_ id: String) -> Int? {
+        guard let t = s.today[s.book], t.ids.contains(id), !t.done.contains(id) else { return nil }
+        return t.stage?[id] ?? 0
+    }
     func answer(_ id: String, right: Bool, firstTry: Bool) {
         var m = mark(id)
         m.seen = true
-        if right {
+        if right, let n = stage(id), n + 1 < Self.rounds {
+            s.today[s.book]?.stage = (s.today[s.book]?.stage ?? [:]).merging([id: n + 1]) { $1 }
+            m.due = day
+        } else if right {
             m.ok = true
             m.step = firstTry ? min(m.step + 1, Self.over) : 1
             m.due = day + Self.gaps[min(m.step, Self.gaps.count) - 1]
