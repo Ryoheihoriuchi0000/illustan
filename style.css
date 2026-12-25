@@ -69,13 +69,21 @@ legend{font-weight:700;padding:0;margin-bottom:8px}
 .pick :checked+span{background:#111;color:#fff}
 .end{margin:28px 0 0;text-align:center}
 .no{margin:0 0 8px;font-weight:700;font-variant-numeric:tabular-nums}
-.q:not(.nopic){display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:center}
+.q{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
 .q h2{font-size:32px}
-.q .pr{margin:4px 0 0;font-size:16px}
+.q .pr{margin:0;font-size:16px}
 .a{margin-top:18px}
 #_test .c{display:flex;align-items:center;gap:10px;text-align:left;margin-top:10px}
 .c i{font-style:normal;flex:none;width:1.2em;text-align:center}
 .c:disabled{cursor:default}
+.a.pics{display:flex;flex-wrap:wrap;column-gap:10px}
+.a.pics>:not(.c){flex:0 0 100%}
+#_test .a.pics .c{flex:1 1 0;width:0;min-width:0;flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;font-size:14px;margin:0;padding:10px 4px}
+.a.pics .c i:empty{display:none}
+.a.pics .c i{order:1;width:auto}
+.a img{width:100%;height:auto;background:#fff;border-radius:6px}
+.a .ans+img{display:block;width:150px;margin-top:10px}
+.a.pics .c:disabled:not(.ok,.ng) img{opacity:.35}
 #_test .c:disabled:not(.ok,.ng){border-color:#999;color:#666}
 #_test .ok{background:#111;color:#fff}
 #_test .ng{border-style:dashed}
