@@ -48,3 +48,5 @@ module.exports=svg=>{const L=[],clips={},tok=[...svg.matchAll(/<(\/?)([a-zA-Z]+)
   if(self){st.push(e);const q=st.pop();if(q.clip)L.push('E')}else st.push(e)}
  return L.join('\n')};
 module.exports.bad=bad;
+// The bytes the app keeps for a picture, in its bundle and on the server alike (the white background is left out).
+module.exports.text=s=>Buffer.from(module.exports(s).replace(/^Fffffffff\|M0 0L600 0L600 600L0 600Z\n/,'')+'\n');

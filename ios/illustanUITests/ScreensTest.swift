@@ -97,6 +97,15 @@ final class ScreensTest: XCTestCase {
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS '覚えた単語'")).firstMatch.exists || app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '覚えた単語' AND label CONTAINS '10'")).firstMatch.exists)
     }
 
+    /// The build for this test carries a wrong picture for "time"; the app has to replace it with the one on the website.
+    func testD_NewPicture() throws {
+        app.launch()
+        tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-1")
+        tap("find"); app.typeText("time\n")
+        XCTAssertTrue(app.descendants(matching: .any)["row-time"].firstMatch.waitForExistence(timeout: 20))
+        tap("row-time"); shot("22-new-picture"); tap("close")
+    }
+
     func testB_Many() throws {
         app.launch()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))

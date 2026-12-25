@@ -11,16 +11,16 @@ jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[check]')
     concurrency: { group: "ios-${{ github.ref }}-${{ matrix.do }}", cancel-in-progress: true }  # 新しい確認が始まったら前の分はやめる
-    runs-on: ${{ matrix.on }}
+    runs-on: ${{ matrix.vm }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:  # 折りたたみの Duo は Xcode 27 にしかない。ほかは空きの多い機械で動かす
-          - { do: build, on: xcode-27 }
-          - { do: Duo, on: xcode-27 }
-          - { do: Pro, on: macos-26 }
-          - { do: small, on: macos-26 }
+          - { do: build, vm: xcode-27 }
+          - { do: Duo, vm: xcode-27 }
+          - { do: Pro, vm: macos-26 }
+          - { do: small, vm: macos-26 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -31,6 +31,11 @@ jobs:
           xcodebuild -version
       - name: 単語と絵のデータを作る
         run: node ios/tools/data.js live ios/illustan/Data
+      - name: 確認用に、time の絵だけ古い絵にしておく（アプリがサイトの絵に替えるかを見る）
+        if: matrix.do != 'build'
+        run: |
+          echo '<svg viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><path d="M100 100L500 500M500 100L100 500" fill="none" stroke="#111" stroke-width="60"/></svg>' > live/i/time.svg
+          node ios/tools/data.js live ios/illustan/Data
       - name: 署名なしのビルドの確認
         if: matrix.do == 'build'
         run: xcodebuild -project ios/illustan.xcodeproj -scheme illustan -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build -quiet

@@ -14,7 +14,7 @@ for(const[ex,dir,lv]of EX)for(const[l,name]of Object.entries(lv).sort((a,b)=>ex=
   if(at[id]===undefined){at[id]=words.push(o)-1}else if(JSON.stringify(words[at[id]])!=JSON.stringify(o))throw Error('two versions of '+id);
   ids.push(at[id])}}
  if(new Set(ids).size!=ids.length)throw Error('twice in '+d);books.push({id:(dir||'toeic')+'/'+l,exam:ex,name,cover:ex=='TOEIC'?l:name.replace(/[級点]$/,''),words:ids})}
-let pos=0;const parts=[],same={};for(const o of words){const t=Buffer.from(svg(fs.readFileSync(path.join(SITE,'i',o.id+'.svg'),'utf8')).replace(/^Fffffffff\|M0 0L600 0L600 600L0 600Z\n/,'')+'\n'),k=t.toString('base64');
+let pos=0;const parts=[],same={};for(const o of words){const t=svg.text(fs.readFileSync(path.join(SITE,'i',o.id+'.svg'),'utf8')),k=t.toString('base64');
  if(same[k]){[o.o,o.l]=same[k]}else{same[k]=[o.o,o.l]=[pos,t.length];parts.push(t);pos+=t.length}}
 fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(OUT+'/pics.txt',Buffer.concat(parts));fs.writeFileSync(OUT+'/words.json',JSON.stringify({words,books}));
 console.log(words.length+' words, '+parts.length+' pictures, '+books.map(b=>b.id+':'+b.words.length).join(' '));

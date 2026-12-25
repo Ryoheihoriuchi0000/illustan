@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// One run of questions: today's new words, then the words to review. A missed word comes back at the end.
-@Observable
+@MainActor @Observable
 final class Session: Identifiable {
     let id = UUID()
     let study: Study
@@ -31,7 +31,7 @@ final class Session: Identifiable {
         while o.count < 4, tries < 400 {
             tries += 1
             let c = Library.shared.words[pool.randomElement()!]
-            if !o.contains(where: { $0.o == c.o || $0.ja == c.ja || $0.w == c.w }) { o.append(c) }
+            if !o.contains(where: { Pictures.shared.key($0) == Pictures.shared.key(c) || $0.ja == c.ja || $0.w == c.w }) { o.append(c) }
         }
         choices = o.shuffled()
     }

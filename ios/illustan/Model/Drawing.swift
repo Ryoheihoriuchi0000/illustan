@@ -5,15 +5,15 @@ import UIKit
 enum Drawing {
     private static let cache: NSCache<NSString, UIImage> = { let c = NSCache<NSString, UIImage>(); c.countLimit = 600; return c }()
 
-    static func image(_ w: Word, side: CGFloat, scale: CGFloat) -> UIImage {
-        let px = max(1, Int((side * scale).rounded())), key = "\(w.o)-\(px)" as NSString
+    @MainActor static func image(_ w: Word, side: CGFloat, scale: CGFloat) -> UIImage {
+        let px = max(1, Int((side * scale).rounded())), key = "\(Pictures.shared.key(w))-\(px)" as NSString
         if let i = cache.object(forKey: key) { return i }
         let f = UIGraphicsImageRendererFormat()
         f.scale = 1; f.opaque = true
         let i = UIGraphicsImageRenderer(size: CGSize(width: px, height: px), format: f).image { c in
             UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: px, height: px))
             c.cgContext.scaleBy(x: CGFloat(px) / 600, y: CGFloat(px) / 600)
-            draw(String(decoding: Library.shared.pics[w.o ..< w.o + w.l], as: UTF8.self), c.cgContext)
+            draw(String(decoding: Pictures.shared.text(w), as: UTF8.self), c.cgContext)
         }
         cache.setObject(i, forKey: key)
         return i

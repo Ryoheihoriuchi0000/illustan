@@ -28,7 +28,12 @@ struct RootView: View {
         .background(Color.white)
         .foregroundStyle(Color.ink)
         .dynamicTypeSize(.large)
-        .onChange(of: phase) { _, p in if p == .active { study.refreshDay() } else { study.save() } }
+        .onChange(of: phase, initial: true) { _, p in
+            if p == .active {
+                study.refreshDay()
+                Task { await Pictures.shared.refresh() }
+            } else { study.save() }
+        }
     }
 }
 
