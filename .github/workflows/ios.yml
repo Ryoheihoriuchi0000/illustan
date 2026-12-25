@@ -1,5 +1,5 @@
 # iOS アプリ（ios/）のビルドの確認。コミット文に [check] がある push で動く。App Store Connect には送らない。
-# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけにする。
+# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけにする。[store] も入れると、ストア画像に使う画面だけを撮る。
 # 単語と絵は、公開中のサイト（gh-pages）から取り出して入れる。
 name: iOS build
 on:
@@ -31,19 +31,20 @@ jobs:
       - name: 単語と絵のデータを作る
         run: node ios/tools/data.js live ios/illustan/Data
       - name: 確認用に、time の絵だけ古い絵にしておく（アプリがサイトの絵に替えるかを見る）
+        if: "!contains(github.event.head_commit.message, '[store]')"
         run: |
           echo '<svg viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><path d="M100 100L500 500M500 100L100 500" fill="none" stroke="#111" stroke-width="60"/></svg>' > live/i/time.svg
           node ios/tools/data.js live ios/illustan/Data
       - name: 画面を順に開いて撮る
-        env: { ONLY: "${{ contains(github.event.head_commit.message, '[icon]') && '-only-testing:illustanUITests/ScreensTest/testD_NewPicture' || '' }}" }
+        env: { ONLY: "${{ contains(github.event.head_commit.message, '[icon]') && '-only-testing:illustanUITests/ScreensTest/testD_NewPicture' || contains(github.event.head_commit.message, '[store]') && '-only-testing:illustanUITests/StoreTest' || '-skip-testing:illustanUITests/StoreTest' }}", PHONES: "${{ contains(github.event.head_commit.message, '[store]') && matrix.vm == 'macos-26' && 'Pro' || matrix.phones }}" }
         run: |
           bad=0; mkdir -p "$RUNNER_TEMP/shots"
-          for p in ${{ matrix.phones }}; do
+          for p in $PHONES; do
             id=$(xcrun simctl list devices available -j | python3 ios/tools/device.py $p)
             xcrun simctl boot "$id" &
             xcodebuild build-for-testing -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet
             wait; xcrun simctl bootstatus "$id"
-            xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState discharging --batteryLevel 100 --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 || true
             xcodebuild test-without-building -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd -resultBundlePath "$RUNNER_TEMP/$p.xcresult" $ONLY || bad=1
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$p.xcresult" --output-path "$RUNNER_TEMP/shots/$p" || true
             xcrun simctl shutdown "$id" || true

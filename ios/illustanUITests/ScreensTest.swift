@@ -1,7 +1,7 @@
 import XCTest
 
 /// Goes through the app from the real start screen, as a user would, and keeps a picture of every screen.
-final class ScreensTest: XCTestCase {
+class Screens: XCTestCase {
     let app = XCUIApplication()
     override func setUp() { continueAfterFailure = false }
 
@@ -16,6 +16,9 @@ final class ScreensTest: XCTestCase {
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", line: line)
         e.tap()
     }
+}
+
+final class ScreensTest: Screens {
     var today: String { app.staticTexts["today"].label }
 
     func testA_Walk() throws {
@@ -142,6 +145,30 @@ final class ScreensTest: XCTestCase {
             for (find, id) in ids {
                 tap("find"); app.typeText(find + "\n")
                 tap("row-" + id); shot("21-long-" + id); tap("close")
+                app.buttons["入力を削除"].firstMatch.tap()
+            }
+        }
+    }
+}
+
+/// The screens for the pictures on the App Store.
+final class StoreTest: Screens {
+    func testStore() throws {
+        app.launchEnvironment["QUIZ"] = "loud,stroke,loud,success,threat"
+        app.launch()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        tap("start"); XCTAssertTrue(app.staticTexts["word"].waitForExistence(timeout: 20)); shot("question"); tap("close")
+        tap("tab-1"); shot("list"); tap("tab-0")
+        // Only words whose drawing the owner has approved.
+        for (book, words) in [("toeic/500", ["success", "possible", "university", "final", "level"]), ("toeic/600", ["threat", "justice", "proof", "loud"]), ("toeic/860", ["reluctant", "stroke"]), ("toeic/990", ["unwavering"]), ("toefl/4", ["memorable"])] {
+            tap("tab-0"); tap("book")
+            let b = app.descendants(matching: .any)["book-" + book].firstMatch
+            XCTAssertTrue(b.waitForExistence(timeout: 20))
+            if book == "toeic/500" { shot("books") }
+            tap("book-" + book); tap("tab-1")
+            for w in words {
+                tap("find"); app.typeText(w + "\n")
+                tap("row-" + w); shot("word-" + w); tap("close")
                 app.buttons["入力を削除"].firstMatch.tap()
             }
         }

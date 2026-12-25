@@ -18,6 +18,11 @@ final class Session: Identifiable {
         let q = study.newLeft + study.reviews
         queue = q; total = q.count
         prepare()
+        #if DEBUG  // the picture on the App Store shows only drawings the owner has approved: "word,choice,choice,choice,choice"
+        if let f = ProcessInfo.processInfo.environment["QUIZ"]?.split(separator: ",").map({ Library.shared.word(String($0)) }), f.count == 5, !f.contains(where: { $0 == nil }) {
+            queue[0] = f[0]!.id; choices = f.dropFirst().compactMap { $0 }
+        }
+        #endif
     }
     var word: Word? { queue.first.flatMap { Library.shared.word($0) } }
     var right: Bool { picked == word?.id }
