@@ -27,15 +27,13 @@ struct RootView: View {
     @State private var tab = 0
     var body: some View {
         VStack(spacing: 0) {
-            Group {
-                switch tab {
-                case 1: WordListView()
-                case 2: RecordView()
-                default: HomeView()
-                }
+            TabView(selection: $tab) {
+                Tab("ホーム", systemImage: "house", value: 0) { page(HomeView()) }
+                Tab("単語一覧", systemImage: "list.bullet", value: 1) { page(WordListView()) }
+                Tab("記録", systemImage: "calendar", value: 2) { page(RecordView()) }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            TabBar(tab: $tab)
+            .tint(Color.sun)
+            .onChange(of: tab) { Haptic.pick.play() }
             AdStrip()
         }
         .background(Color.white)
@@ -67,27 +65,8 @@ struct RootView: View {
             } else { study.save() }
         }
     }
-}
-
-struct TabBar: View {
-    @Binding var tab: Int
-    private let items = [("house", "ホーム"), ("list.bullet", "単語一覧"), ("calendar", "記録")]
-    var body: some View {
-        HStack(spacing: 0) {
-            ForEach(items.indices, id: \.self) { i in
-                Button { tab = i } label: {
-                    VStack(spacing: 3) {
-                        Image(systemName: items[i].0).font(.system(size: 22, weight: .bold)).frame(height: 26)
-                        Text(items[i].1).font(.system(size: 12, weight: .bold))
-                    }
-                    .foregroundStyle(tab == i ? Color.ink : Color(white: 0.6))
-                    .frame(maxWidth: .infinity).contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("tab-\(i)").accessibilityAddTraits(tab == i ? .isSelected : [])
-            }
-        }
-        .buttonStyle(Touch(feel: .pick)).padding(.top, 9).padding(.bottom, 2)
-        .background(Color.white)
-        .overlay(alignment: .top) { Rectangle().fill(Color.ink).frame(height: 2).ignoresSafeArea(edges: .horizontal) }
+    /// The accent color is for the chosen tab only, not for what is inside.
+    private func page(_ v: some View) -> some View {
+        v.frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.white).tint(Color.ink)
     }
 }

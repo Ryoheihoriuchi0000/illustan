@@ -25,8 +25,10 @@ class Screens: XCTestCase {
         a.name = n; a.lifetime = .keepAlways
         add(a)
     }
+    /// A button of Apple's tab bar.
+    func tab(_ i: Int) -> XCUIElement { app.tabBars.buttons[["ホーム", "単語一覧", "記録"][i]].firstMatch }
     func tap(_ id: String, line: UInt = #line) {
-        let e = app.descendants(matching: .any)[id].firstMatch
+        let e = id.hasPrefix("tab-") ? tab(Int(id.suffix(1))!) : app.descendants(matching: .any)[id].firstMatch
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", line: line)
         e.tap()
     }
@@ -132,7 +134,7 @@ final class ScreensTest: Screens {
         wait("no price") { app.buttons["plus-buy"].exists && app.buttons["plus-buy"].isEnabled }
         shot("p2-plus"); tap("plus-all"); shot("p3-plus")
         tap("com.artemis.illustan.plus.lifetime"); shot("p3b-plus"); tap("com.artemis.illustan.plus.yearly"); tap("plus-buy")
-        XCTAssertTrue(app.buttons["tab-0"].waitForExistence(timeout: 60)); wait("Plus is not on") { !app.buttons["upgrade"].exists && app.buttons["plan"].isHittable }
+        XCTAssertTrue(tab(0).waitForExistence(timeout: 60)); wait("Plus is not on") { !app.buttons["upgrade"].exists && app.buttons["plan"].isHittable }
         shot("p4-record-plus"); tap("tab-0")
         XCTAssertEqual(today, "今日の20語　覚えた 10")
         shot("15-home-20")
