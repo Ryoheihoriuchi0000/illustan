@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct IllustanApp: App {
     @State private var study = Study()
+    init() { _ = Speech.shared }
     var body: some Scene {
         WindowGroup { RootView().environment(study).preferredColorScheme(.light).tint(Color.ink) }
     }

@@ -5,6 +5,7 @@ on:
   push:
     branches: ['**', '!gh-pages', '!bad-reports']
   workflow_dispatch:
+concurrency: { group: "ios-${{ github.ref }}", cancel-in-progress: true }  # 新しい push が来たら前の実行はやめる
 permissions:
   contents: read
 jobs:
