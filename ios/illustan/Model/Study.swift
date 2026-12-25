@@ -15,7 +15,7 @@ final class Study {
         var today: [String: Today] = [:]
         var sound = true
     }
-    static let gaps = [1, 3, 7, 14, 30, 60]
+    static let gaps = [1, 3, 7, 14, 30, 60], over = gaps.count + 1  // a word at "over" does not come back
 
     private(set) var s: Saved
     private(set) var day: Int
@@ -74,7 +74,7 @@ final class Study {
         let t = Set(today.ids)
         return book.words.compactMap { i in
             let id = lib.words[i].id
-            guard let m = s.marks[id], m.seen, m.due <= day, m.step < Self.gaps.count, !t.contains(id) else { return nil }
+            guard let m = s.marks[id], m.seen, m.due <= day, m.step < Self.over, !t.contains(id) else { return nil }
             return id
         }
     }
@@ -114,7 +114,7 @@ final class Study {
         m.seen = true
         if right {
             m.ok = true
-            m.step = firstTry ? min(m.step + 1, Self.gaps.count) : 1
+            m.step = firstTry ? min(m.step + 1, Self.over) : 1
             m.due = day + Self.gaps[min(m.step, Self.gaps.count) - 1]
             finishToday(id)
         } else { m.ok = false; m.step = 0; m.due = day }
@@ -124,14 +124,14 @@ final class Study {
     /// "もう覚えた": the word is learned and does not come back.
     func skip(_ id: String) {
         var m = mark(id)
-        m.seen = true; m.ok = true; m.step = Self.gaps.count
+        m.seen = true; m.ok = true; m.step = Self.over
         s.marks[id] = m
         finishToday(id); touchDay(); save()
     }
     func toggleStar(_ id: String) { var m = mark(id); m.star.toggle(); s.marks[id] = m; save() }
     func toggleOK(_ id: String) {
         var m = mark(id)
-        if m.ok { m.ok = false; m.step = 0; m.due = day } else { m.ok = true; m.step = Self.gaps.count; finishToday(id) }
+        if m.ok { m.ok = false; m.step = 0; m.due = day } else { m.ok = true; m.step = Self.over; finishToday(id) }
         m.seen = true
         s.marks[id] = m; save()
     }

@@ -5,8 +5,12 @@ import SwiftUI
 final class Session: Identifiable {
     let id = UUID()
     let study: Study
-    private(set) var queue: [String], total: Int, done = 0
-    private(set) var choices: [Word] = [], picked: String?, faded: Set<String> = []
+    private(set) var queue: [String]
+    private(set) var total: Int
+    private(set) var done = 0
+    private(set) var choices: [Word] = []
+    private(set) var picked: String?
+    private(set) var faded: Set<String> = []
     private var missed: Set<String> = []
 
     init(study: Study) {
