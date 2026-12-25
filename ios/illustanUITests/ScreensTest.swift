@@ -110,7 +110,12 @@ final class ScreensTest: XCTestCase {
         tap("row-time"); shot("22-new-picture"); tap("close")
 
         // The icon on the Home Screen.
-        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
+        for _ in 0..<3 where app.state == .runningForeground {  // a press while a sheet is still closing can be dropped
+            XCUIDevice.shared.press(.home); _ = app.wait(for: .runningBackground, timeout: 10)
+        }
+        shot("23-after-home")
+        XCTAssertNotEqual(app.state, .runningForeground)
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icon = board.icons["illustan"].firstMatch
         XCTAssertTrue(icon.waitForExistence(timeout: 20))
         for _ in 0..<4 where !icon.isHittable { board.swipeLeft() }
