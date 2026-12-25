@@ -221,3 +221,7 @@ young
 case
 action
 wrong
+area
+special
+reason
+especially
