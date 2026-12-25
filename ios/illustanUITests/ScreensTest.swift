@@ -108,6 +108,13 @@ final class ScreensTest: XCTestCase {
         tap("find"); app.typeText("time\n")
         XCTAssertTrue(app.descendants(matching: .any)["row-time"].firstMatch.waitForExistence(timeout: 20))
         tap("row-time"); shot("22-new-picture"); tap("close")
+
+        // The icon on the Home Screen.
+        XCUIDevice.shared.press(.home)
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icon = board.icons["illustan"].firstMatch
+        XCTAssertTrue(icon.waitForExistence(timeout: 20))
+        for _ in 0..<4 where !icon.isHittable { board.swipeLeft() }
+        XCTAssertTrue(icon.isHittable); shot("23-icon")
     }
 
     func testB_Many() throws {
