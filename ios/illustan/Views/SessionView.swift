@@ -15,8 +15,8 @@ final class Session: Identifiable {
 
     init(study: Study) {
         self.study = study
-        queue = study.newLeft + study.reviews
-        total = queue.count
+        let q = study.newLeft + study.reviews
+        queue = q; total = q.count
         prepare()
     }
     var word: Word? { queue.first.flatMap { Library.shared.word($0) } }
