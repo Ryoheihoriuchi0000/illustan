@@ -70,6 +70,8 @@ struct PlusView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         Rectangle().fill(Color.line).frame(height: 2)
+        colors
+        Rectangle().fill(Color.line).frame(height: 2)
         HStack(alignment: .top, spacing: 16) {
             Image(systemName: "rectangle.slash").font(.system(size: 24, weight: .bold)).frame(width: 40)
             VStack(alignment: .leading, spacing: 2) {
@@ -82,11 +84,49 @@ struct PlusView: View {
         .background(.white, in: RoundedRectangle(cornerRadius: 18))
     }
 
+    private var colors: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 16) {
+                Image(systemName: "paintpalette").font(.system(size: 26, weight: .bold)).frame(width: 40)
+                Text("カラーの絵").font(.system(size: 18, weight: .bold))
+            }
+            ForEach([false, true], id: \.self) { c in
+                HStack(spacing: 8) {
+                    ForEach(["red", "staple", "exotic", "venture", "stroke"].compactMap { Library.shared.word($0) }) { w in
+                        GeometryReader { g in PictureView(word: w, side: g.size.width, color: c) }
+                            .aspectRatio(1, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 10))
+                            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.ink, lineWidth: 2) }
+                    }
+                }
+                .accessibilityElement().accessibilityLabel(c ? "カラーの絵" : "白黒の絵")
+            }
+            (Text("思い出せた画像の数が").font(.system(size: 15, weight: .bold)) + Text("1.4倍").font(.system(size: 22, weight: .heavy))).padding(.top, 4)
+            ForEach([(name: "白黒", n: 6.15), (name: "カラー", n: 8.71)], id: \.name) { r in
+                HStack(spacing: 12) {
+                    Text(r.name).font(.system(size: 15, weight: .bold)).frame(width: 52, alignment: .leading)
+                    GeometryReader { g in
+                        HStack(spacing: 8) {
+                            RoundedRectangle(cornerRadius: 6).fill(r.n > 7 ? Color.sun : Color(white: 0.82)).frame(width: max(8, (g.size.width - 88) * r.n / 8.71))
+                            Text("\(r.n, format: .number.precision(.fractionLength(2)))枚").font(.system(size: r.n > 7 ? 19 : 15, weight: r.n > 7 ? .heavy : .bold)).fixedSize()
+                        }
+                        .frame(height: g.size.height)
+                    }
+                    .frame(height: 22)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            Text("大学生34人が、カラーと白黒の画像を15枚ずつ見た後に思い出せた平均。出典：Duman, Aytulum (2026), Faculty of Letters Journal of Social Sciences 50(2)")
+                .font(.system(size: 11)).foregroundStyle(Color.sub).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     // MARK: 2
     private var compare: some View {
         VStack(spacing: 0) {
             line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.ink) }
             line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { Text("上限なし").fontWeight(.heavy) }
+            line { Text("絵") } _: { Text("白黒").foregroundStyle(Color.sub) } _: { Text("カラー").fontWeight(.heavy) }
             line { Text("バナー広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
             line { Text("起動広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
             line { Text("復習と記録") } _: { ring(Color.sub) } _: { ring(Color.ink) }

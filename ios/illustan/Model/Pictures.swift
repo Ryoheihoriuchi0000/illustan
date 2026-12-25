@@ -8,10 +8,12 @@ import Observation
 final class Pictures {
     static let shared = Pictures()
     private static let server = URL(string: "https://illustan.artemisapp.fyi/app/1/")!
-    private struct Index: Codable { var pics: [String: String] }
+    private struct Index: Codable { var pics: [String: String]; var more: String? }
 
     /// Word id -> hash of the newer drawing that is already on this device.
     private var newer: [String: String] = [:]
+    /// The words under the drawings and the colors, when the website has newer ones.
+    private var more: (hash: String, all: [String: More])?
     @ObservationIgnored private var lastCheck = Date.distantPast
     @ObservationIgnored private var busy = false
     private let dir: URL
@@ -41,6 +43,18 @@ final class Pictures {
     private nonisolated func file(_ h: String) -> URL { dir.appending(path: h + ".txt") }
     private nonisolated static func hash(_ d: Data) -> String { String(SHA256.hash(data: d).map { String(format: "%02x", $0) }.joined().prefix(16)) }
 
+    private func more(_ w: Word) -> More? { more.map { $0.all[w.id] } ?? Library.shared.more[w.id] }
+    var version: String { more?.hash ?? "" }
+    func note(_ w: Word) -> String? { more(w)?.n }
+    /// Line of the drawing -> its color. Empty when the colors were made for another version of the drawing.
+    func colors(_ w: Word, _ drawing: Data) -> [Int: Substring] {
+        guard let m = more(w), let c = m.c, m.h == String(Self.hash(drawing).prefix(8)) else { return [:] }
+        return Dictionary(c.split(separator: ",").compactMap { p in
+            let q = p.split(separator: ":")
+            return q.count == 2 ? Int(q[0]).map { ($0, q[1]) } : nil
+        }, uniquingKeysWith: { $1 })
+    }
+
     /// Keeps what the index lists, is not already in the app, and is here in full.
     private func use(_ i: Index) {
         var n: [String: String] = [:]
@@ -49,6 +63,7 @@ final class Pictures {
             n[id] = h
         }
         if n != newer { newer = n }
+        if let h = i.more, h != more?.hash, let d = try? Data(contentsOf: file(h)), let a = try? JSONDecoder().decode([String: More].self, from: d) { more = (h, a) }
     }
 
     /// Asks the website for newer drawings, at most once in ten minutes.
@@ -57,11 +72,12 @@ final class Pictures {
         busy = true
         defer { busy = false }
         guard let data = await get("index.json"), let i = try? JSONDecoder().decode(Index.self, from: data),
-              i.pics.values.allSatisfy({ $0.count == 16 && $0.allSatisfy(\.isHexDigit) }) else { return }
-        let want = Set(i.pics.compactMap { id, h -> String? in
+              (Array(i.pics.values) + (i.more.map { [$0] } ?? [])).allSatisfy({ $0.count == 16 && $0.allSatisfy(\.isHexDigit) }) else { return }
+        var want = Set(i.pics.compactMap { id, h -> String? in
             guard let w = Library.shared.word(id), !FileManager.default.fileExists(atPath: file(h).path), Self.hash(bundled(w)) != h else { return nil }
             return h
         })
+        if let h = i.more, !FileManager.default.fileExists(atPath: file(h).path) { want.insert(h) }
         var whole = true
         await withTaskGroup(of: Bool.self) { g in
             for h in want {
@@ -74,7 +90,7 @@ final class Pictures {
         }
         try? data.write(to: dir.appending(path: "index.json"), options: .atomic)
         use(i)
-        let keep = Set(i.pics.values.map { $0 + ".txt" } + ["index.json"])
+        let keep = Set(i.pics.values.map { $0 + ".txt" } + [(i.more ?? "") + ".txt", "index.json"])
         for f in (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? [] where !keep.contains(f) { try? FileManager.default.removeItem(at: dir.appending(path: f)) }
         if whole { lastCheck = .now }  // otherwise the rest is taken the next time the app opens
     }

@@ -16,5 +16,10 @@ for(const[ex,dir,lv]of EX)for(const[l,name]of Object.entries(lv).sort((a,b)=>ex=
  if(new Set(ids).size!=ids.length)throw Error('twice in '+d);books.push({id:(dir||'toeic')+'/'+l,exam:ex,name,cover:ex=='TOEIC'?l:name.replace(/[級点]$/,''),words:ids})}
 let pos=0;const parts=[],same={};for(const o of words){const t=svg.text(fs.readFileSync(path.join(SITE,'i',o.id+'.svg'),'utf8')),k=t.toString('base64');
  if(same[k]){[o.o,o.l]=same[k]}else{same[k]=[o.o,o.l]=[pos,t.length];parts.push(t);pos+=t.length}}
-fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(OUT+'/pics.txt',Buffer.concat(parts));fs.writeFileSync(OUT+'/words.json',JSON.stringify({words,books}));
+// more.json: the words under the pictures (data/notes/*.txt, "id|part＝meaning|...") and the colors for Plus (data/colors.txt and data/colors-hand.txt, "id hash line:rrggbb,...").
+const D=__dirname+'/../../data/',more={},rd=f=>fs.existsSync(D+f)?fs.readFileSync(D+f,'utf8').split('\n').filter(Boolean):[],known=i=>{if(at[i]===undefined)throw Error('no word '+i);return more[i]??={}};
+if(fs.existsSync(D+'notes'))for(const f of fs.readdirSync(D+'notes').sort())for(const l of rd('notes/'+f)){const i=l.indexOf('|');known(l.slice(0,i)).n=l.slice(i+1)}
+const all=Buffer.concat(parts),hash=o=>require('crypto').createHash('sha256').update(all.subarray(o.o,o.o+o.l)).digest('hex').slice(0,8);
+for(const f of['colors.txt','colors-hand.txt'])for(const l of rd(f)){const[i,h,c]=l.split(' ');const m=known(i);if(hash(words[at[i]])!=h)continue;m.c=m.c&&m.h==h?m.c+','+c:c;m.h=h}
+fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(OUT+'/more.json',JSON.stringify(more));fs.writeFileSync(OUT+'/pics.txt',Buffer.concat(parts));fs.writeFileSync(OUT+'/words.json',JSON.stringify({words,books}));
 console.log(words.length+' words, '+parts.length+' pictures, '+books.map(b=>b.id+':'+b.words.length).join(' '));

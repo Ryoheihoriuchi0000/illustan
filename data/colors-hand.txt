@@ -1,0 +1,8 @@
+red 4cd90e05 0:4b5563,2:ff4b4b,4:6b7280,6:6b7280
+staple 73e1acdf 0:4aa8ff,8:e2a35c,2:ffffff
+loud f433c6f8 0:ffd21f,3:4aa8ff,6:ffd9b3,11:ffb27a,13:ffb27a
+stroke 2f0c4dc5 2:ffb35c,4:ffb35c,6:ffb35c,9:ffd9b3
+venture 58ab7d65 0:eef3f8,2:ff4b4b,4:ff4b4b,6:4aa8ff,8:ff8a1f,10:ffd21f,13:ffd21f,16:ffd21f
+wound 51cc262b 0:ffd9b3,2:3b82c4,5:ff4b4b,7:ff4b4b
+exotic f3765133 0:7cc7ff,2:4fc26b,4:4fc26b,6:ff4b4b,9:ffd21f,11:ffd21f
+die 2649c592 0:c98a4b,3:4fc26b,4:ff4b4b,6:ff4b4b,8:ff4b4b,10:ff4b4b,12:ff4b4b,14:ffd21f,17:c98a4b,20:c9a27a,22:c9a27a,24:c9a27a,26:c9a27a,28:c9a27a,30:a8835c,32:b9a06a,33:c9a27a,35:c9a27a

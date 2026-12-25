@@ -193,6 +193,12 @@ struct WordCard: View {
                     .frame(width: g.size.width, height: g.size.height)
             }
             .frame(minHeight: 150, maxHeight: 300).padding(.vertical, 12).accessibilityHidden(true)
+            if let n = Pictures.shared.note(word) {
+                Text(n.split(separator: "|").map { $0.map(String.init).joined(separator: "\u{2060}") }.joined(separator: "　")).accessibilityLabel(n.replacingOccurrences(of: "|", with: "、"))
+                    .font(.system(size: 14, weight: .bold)).foregroundStyle(Color.sub).multilineTextAlignment(.center)
+                    .lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity).padding(.top, -4).padding(.bottom, 10).accessibilityIdentifier("note")
+            }
             HStack(alignment: .center, spacing: 2) {
                 VStack(alignment: .leading, spacing: 2) {
                     WordTitle(word: word, size: 40)

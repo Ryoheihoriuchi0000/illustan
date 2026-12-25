@@ -5,28 +5,31 @@ import UIKit
 enum Drawing {
     private static let cache: NSCache<NSString, UIImage> = { let c = NSCache<NSString, UIImage>(); c.countLimit = 600; return c }()
 
-    @MainActor static func image(_ w: Word, side: CGFloat, scale: CGFloat) -> UIImage {
-        let px = max(1, Int((side * scale).rounded())), key = "\(Pictures.shared.key(w))-\(px)" as NSString
+    @MainActor static func image(_ w: Word, side: CGFloat, scale: CGFloat, color: Bool = false, ground: UIColor = .white) -> UIImage {
+        let px = max(1, Int((side * scale).rounded()))
+        let key = "\(Pictures.shared.key(w))-\(px)" + (color ? "-\(w.id)-\(ground == .white)-\(Pictures.shared.version)" : "") as NSString
         if let i = cache.object(forKey: key) { return i }
         let f = UIGraphicsImageRendererFormat()
         f.scale = 1; f.opaque = true
         let i = UIGraphicsImageRenderer(size: CGSize(width: px, height: px), format: f).image { c in
-            UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: px, height: px))
+            ground.setFill(); c.fill(CGRect(x: 0, y: 0, width: px, height: px))
             c.cgContext.scaleBy(x: CGFloat(px) / 600, y: CGFloat(px) / 600)
-            draw(String(decoding: Pictures.shared.text(w), as: UTF8.self), c.cgContext)
+            let d = Pictures.shared.text(w)
+            draw(String(decoding: d, as: UTF8.self), c.cgContext, color ? Pictures.shared.colors(w, d) : [:])
         }
         cache.setObject(i, forKey: key)
         return i
     }
 
-    static func draw(_ s: String, _ c: CGContext) {
-        for line in s.split(separator: "\n") {
+    static func draw(_ s: String, _ c: CGContext, _ colors: [Int: Substring] = [:]) {
+        for (n, line) in s.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
             guard let k = line.first else { continue }
             let p = line.dropFirst().split(separator: "|", omittingEmptySubsequences: false)
             switch k {
             case "F" where p.count == 2:
-                c.addPath(path(p[1])); c.setFillColor(color(p[0])); c.fillPath()
+                c.addPath(path(p[1])); c.setFillColor(colors[n].map { color($0 + "ff") } ?? color(p[0])); c.fillPath()
             case "S" where p.count == 6:
+                if let f = colors[n] { c.addPath(path(p[5])); c.setFillColor(color(f + "ff")); c.fillPath() }
                 c.addPath(path(p[5])); c.setStrokeColor(color(p[0])); c.setLineWidth(num(p[1]))
                 c.setLineCap(p[2] == "r" ? .round : p[2] == "s" ? .square : .butt)
                 c.setLineJoin(p[3] == "r" ? .round : p[3] == "b" ? .bevel : .miter)
@@ -44,7 +47,7 @@ enum Drawing {
     }
 
     private static func num<S: StringProtocol>(_ s: S) -> CGFloat { CGFloat(Double(String(s)) ?? 0) }
-    private static func color(_ h: Substring) -> CGColor {
+    private static func color<S: StringProtocol>(_ h: S) -> CGColor {
         let v = UInt32(h, radix: 16) ?? 0x111111FF
         func q(_ n: UInt32) -> CGFloat { CGFloat((v >> n) & 255) / 255 }
         return UIColor(red: q(24), green: q(16), blue: q(8), alpha: q(0)).cgColor
@@ -101,9 +104,13 @@ struct PictureView: View {
     let word: Word
     var side: CGFloat
     var learned = false  // on yellow
+    var color: Bool?  // nil: in color with Plus
+    @Environment(Study.self) private var study
     @Environment(\.displayScale) private var scale
     var body: some View {
-        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale)).resizable().interpolation(.high).frame(width: side, height: side)
-        if learned { i.colorMultiply(.sun) } else { i }
+        let c = color ?? study.plus
+        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale, color: c, ground: c && learned ? UIColor(Color.sun) : .white))
+            .resizable().interpolation(.high).frame(width: side, height: side)
+        if learned && !c { i.colorMultiply(.sun) } else { i }
     }
 }

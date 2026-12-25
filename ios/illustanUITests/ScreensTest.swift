@@ -185,12 +185,17 @@ final class ScreensTest: Screens {
             app.terminate(); open()
             XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60)); XCTAssertTrue(today.hasPrefix("今日の15語"), "launch \(i): \(today)")
         }
+        // Pictures in color and the words under them; without Plus the same pictures are black and white.
+        tap("tab-0"); shot("e0-home-color"); tap("book"); tap("book-toeic/860"); tap("tab-1"); tap("find"); app.typeText("venture\n"); tap("row-venture")
+        XCTAssertTrue(app.staticTexts["note"].waitForExistence(timeout: 10)); shot("e0-word-color"); tap("close"); tap("tab-0"); tap("book"); tap("book-toeic/500")
         app.terminate(); try shop.expireSubscription(productIdentifier: "com.artemis.illustan.plus.yearly")
         app.launchEnvironment["DAYS"] = "1"; open()
         XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60))
         wait("still Plus: \(today)") { today.hasPrefix("今日の10語") }
         shot("e1-home-ended"); tap("tab-1"); shot("e2-list-ended"); tap("tab-2")
         XCTAssertTrue(app.buttons["upgrade"].waitForExistence(timeout: 10)); shot("e3-record-ended"); tap("tab-0")
+        tap("book"); tap("book-toeic/860"); tap("tab-1"); tap("find"); app.typeText("venture\n"); tap("row-venture"); shot("e3-word-ended"); tap("close")
+        tap("tab-0"); tap("book"); tap("book-toeic/500")
         try await shop.buyProduct(identifier: "com.artemis.illustan.plus.monthly")
         wait("Plus did not come back: \(today)") { today.hasPrefix("今日の15語") }
         shot("e4-home-again")

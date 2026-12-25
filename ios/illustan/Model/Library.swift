@@ -6,6 +6,12 @@ struct Word: Decodable, Identifiable {
     let o: Int, l: Int  // where its drawing sits in pics.txt; words that share a drawing share these
 }
 
+/// What goes with a drawing: the words under it, and the colors of its shapes ("line of the drawing:rrggbb" ...).
+struct More: Decodable {
+    var n: String?
+    var h: String?, c: String?  // the colors fit only the drawing with this hash
+}
+
 struct Book: Decodable, Identifiable {
     let id: String, exam: String, name: String, cover: String
     let words: [Int]
@@ -16,7 +22,7 @@ struct Book: Decodable, Identifiable {
 final class Library {
     static let shared = Library()
     let words: [Word], books: [Book], pics: Data
-    let index: [String: Int], exams: [String]
+    let index: [String: Int], exams: [String], more: [String: More]
 
     private struct File: Decodable { let words: [Word]; let books: [Book] }
     private init() {
@@ -25,6 +31,7 @@ final class Library {
         words = f.words; books = f.books
         pics = try! Data(contentsOf: url("pics", "txt"), options: .mappedIfSafe)
         index = Dictionary(uniqueKeysWithValues: f.words.enumerated().map { ($1.id, $0) })
+        more = (try? JSONDecoder().decode([String: More].self, from: Data(contentsOf: url("more", "json")))) ?? [:]
         var e: [String] = []
         for b in f.books where !e.contains(b.exam) { e.append(b.exam) }
         exams = e
