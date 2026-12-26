@@ -1,0 +1,304 @@
+# ロゼを App Store Connect に送る手順。鍵はこのリポジトリのシークレットにある（ASC_KEY_ID・ASC_ISSUER_ID・ASC_KEY_P8・GOOGLE_PLIST）。
+# 記録は誰でも見られるので、メールアドレス・名前・証明書の名前を出さない。
+#   コミット文に [illustan-name]   … App Store の名前・サブタイトル・キーワード・説明文を、下の NAME・SUBTITLE・KEYWORDS・DESCRIPTION にする
+#   コミット文に [illustan-shots]  … ストア画像（ios/store/ の7枚）を App Store の iPhone の欄に入れる
+#   コミット文に [illustan-send]   … ビルドして送り、本人の TestFlight に届ける。「絵の確認」と「広告を表示」が入る
+#   コミット文に [illustan-review] … 上と同じ。ただし、審査に出す版なので、その2つは入らない
+#   コミット文に [illustan-tf]     … 送った後の、TestFlight に届ける所だけをやり直す
+# どれも、審査への提出はしない。
+name: App Store Connect
+on:
+  push:
+    branches: [main, 'claude/**']
+permissions:
+  contents: read
+env:
+  APP_ID: com.artemis.illustan
+jobs:
+  name:
+    if: contains(github.event.head_commit.message, '[illustan-name]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: シークレットが4つともあるかを見る（中身は出さない）
+        env: { A: "${{ secrets.ASC_KEY_ID }}", B: "${{ secrets.ASC_ISSUER_ID }}", C: "${{ secrets.ASC_KEY_P8 }}", D: "${{ secrets.GOOGLE_PLIST }}" }
+        run: |
+          ok=1; see() { if [ "$2" = 1 ]; then echo "$1 ある"; else echo "$1 無いか、形が違う"; ok=0; fi; }
+          see ASC_KEY_ID "$(printf %s "$A" | tr -d '[:space:]' | grep -cE '^[A-Z0-9]{10}$')"
+          see ASC_ISSUER_ID "$(printf %s "$B" | tr -d '[:space:]' | grep -cE '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$')"
+          see ASC_KEY_P8 "$(printf %s "$C" | tr -d '\r\n' | grep -c -- '-----BEGIN PRIVATE KEY-----.*-----END PRIVATE KEY-----')"
+          see GOOGLE_PLIST "$(printf %s "$D" | tr -d '\r\n' | grep -c '<plist.*com\.artemis\.illustan.*</plist>')"
+          [ $ok = 1 ]
+      - name: 名前・サブタイトル・キーワード・説明文を入れる
+        env:
+          NAME: ロゼ：ピクトグラムで覚える英単語帳・前置詞・英語の勉強アプリ
+          SUBTITLE: 図・絵・画像・イメージ・イラストで暗記・英熟語・英会話・発音
+          KEYWORDS: TOEIC,英検,TOEFL,IELTS,大学受験,高校受験,共通テスト,準2級,3級,4級,5級,中学生,高校生,小学生,中学英語,高校英語,高校入試,発音記号,学習,クイズ,単語カード,語源,例文
+          DESCRIPTION: |-
+            英単語を直感と紐付くピクトグラムで表現する英単語帳です。
+            意味が直感で分かるので、日本語訳の丸暗記は不要です。
+
+            【全部の英単語と英熟語にピクトグラム】
+            収録した英単語と英熟語の全部に、意味を表すピクトグラムが付いています。
+            動詞、形容詞、抽象的な単語も、白黒のイラストで表しています。
+
+            【英単語帳】
+            ・TOEIC：500点、600点、730点、860点、990点
+            ・英検：5級、4級、3級、準2級、準2級プラス
+            ・TOEFL iBT：3〜3.5、4〜4.5
+            ・IELTS：5、5.5〜6.5
+            ・大学受験：基礎、共通テスト、標準大
+            ・高校受験：中1、中2、中3、難関高
+            ・英会話：初級、中級、上級
+
+            【勉強の流れ】
+            1. 単語帳と1日の単語数を選びます。
+            2. 英単語が出題されます。意味に合うピクトグラムを選びます。
+            3. 間違えた単語は、同じ日にもう一度出題されます。
+            4. 覚えた単語は、日を空けて復習に出題されます。
+
+            【単語ごとに確認できる内容】
+            ・イラスト
+            ・日本語の意味と品詞
+            ・発音記号
+            ・カタカナの発音（強く読む所は太字です）
+            ・英語の例文と日本語訳
+            ・単語と例文の音声
+
+            【単語一覧と記録】
+            単語一覧では、日本語の意味を隠して暗記を確認できます。
+            星を付けた単語だけを表示できます。
+            記録のカレンダーでは、勉強した日、続けた日数、覚えた単語の数を確認できます。
+
+            利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+            プライバシーポリシー: https://ryoheihoriuchi0000.github.io/roze-privacy.html
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          node - <<'JS'
+          const PEM = k => { const m = String(k).match(/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/); if (!m) throw Error('ASC_KEY_P8 が鍵の形になっていない'); return '-----BEGIN PRIVATE KEY-----\n' + m[1].replace(/\s+/g, '').match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n'; };
+          const crypto = require('crypto'), id = process.env.APP_ID;
+          const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'), now = Math.floor(Date.now() / 1000);
+          const head = b({ alg: 'ES256', kid: process.env.ASC_KEY_ID.trim(), typ: 'JWT' });
+          const body = b({ iss: process.env.ASC_ISSUER_ID.trim(), iat: now, exp: now + 600, aud: 'appstoreconnect-v1' });
+          const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: PEM(process.env.ASC_KEY_P8), dsaEncoding: 'ieee-p1363' }).toString('base64url');
+          const api = async (path, data, method = data ? 'POST' : 'GET') => {
+            const r = await fetch('https://api.appstoreconnect.apple.com' + path, { method, headers: { Authorization: `Bearer ${head}.${body}.${sig}`, 'Content-Type': 'application/json' }, body: data && JSON.stringify(data) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) throw Error(r.status + ' ' + (j.errors || []).map(e => e.code + ': ' + e.detail).join(' / '));
+            return j.data;
+          };
+          (async () => {
+            const want = { name: process.env.NAME, subtitle: process.env.SUBTITLE };
+            for (const k in want) if ([...want[k]].length > 30) throw Error(k + ' が30字を超えている');
+            const app = (await api('/v1/apps?limit=200&filter[bundleId]=' + id)).find(x => x.attributes.bundleId === id);
+            const info = (await api(`/v1/apps/${app.id}/appInfos`)).find(x => x.attributes.state === 'PREPARE_FOR_SUBMISSION' || x.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
+            const ja = (await api(`/v1/appInfos/${info.id}/appInfoLocalizations`)).find(x => x.attributes.locale === 'ja');
+            console.log('今：', ja.attributes.name, '／', ja.attributes.subtitle);
+            await api('/v1/appInfoLocalizations/' + ja.id, { data: { type: 'appInfoLocalizations', id: ja.id, attributes: want } }, 'PATCH');
+            const now = (await api('/v1/appInfoLocalizations/' + ja.id)).attributes;
+            console.log('後：', now.name, [...now.name].length, '／', now.subtitle, [...now.subtitle].length);
+            const ver = (await api(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).find(x => x.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
+            const vl = (await api(`/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).find(x => x.attributes.locale === 'ja');
+            console.log('版', ver.attributes.versionString, '今のキーワード：', vl.attributes.keywords);
+            await api('/v1/appStoreVersionLocalizations/' + vl.id, { data: { type: 'appStoreVersionLocalizations', id: vl.id, attributes: { keywords: process.env.KEYWORDS, description: process.env.DESCRIPTION } } }, 'PATCH');
+            const kw = (await api('/v1/appStoreVersionLocalizations/' + vl.id)).attributes.keywords;
+            const de = (await api('/v1/appStoreVersionLocalizations/' + vl.id)).attributes.description;
+            console.log('後の説明文：', [...de].length, '字、控えと同じ：', de === process.env.DESCRIPTION);
+            console.log('後のキーワード：', kw, [...kw].length);
+          })().catch(e => { console.log(e.message); process.exit(1); });
+          JS
+
+  shots:
+    if: contains(github.event.head_commit.message, '[illustan-shots]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ios/store, path: site }
+      - name: ストア画像を入れる
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          node - <<'JS'
+          const PEM = k => { const m = String(k).match(/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/); if (!m) throw Error('ASC_KEY_P8 が鍵の形になっていない'); return '-----BEGIN PRIVATE KEY-----\n' + m[1].replace(/\s+/g, '').match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n'; };
+          const crypto = require('crypto'), fs = require('fs'), id = process.env.APP_ID, TYPE = 'APP_IPHONE_67';
+          const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'), now = Math.floor(Date.now() / 1000);
+          const head = b({ alg: 'ES256', kid: process.env.ASC_KEY_ID.trim(), typ: 'JWT' });
+          const body = b({ iss: process.env.ASC_ISSUER_ID.trim(), iat: now, exp: now + 1100, aud: 'appstoreconnect-v1' });
+          const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: PEM(process.env.ASC_KEY_P8), dsaEncoding: 'ieee-p1363' }).toString('base64url');
+          const api = async (path, data, method = data ? 'POST' : 'GET') => {
+            const r = await fetch('https://api.appstoreconnect.apple.com' + path, { method, headers: { Authorization: `Bearer ${head}.${body}.${sig}`, 'Content-Type': 'application/json' }, body: data && JSON.stringify(data) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) throw Error(r.status + ' ' + (j.errors || []).map(e => e.code + ': ' + e.detail).join(' / '));
+            return j.data;
+          };
+          (async () => {
+            const files = [1, 2, 3, 4, 5, 6, 7].map(n => ({ name: n + '.png', data: fs.readFileSync(`site/ios/store/${n}.png`) }));
+            for (const f of files) {
+              const w = f.data.readUInt32BE(16), h = f.data.readUInt32BE(20), kind = f.data[25];
+              if (w !== 1320 || h !== 2868 || kind !== 2) throw Error(`${f.name} の大きさか形式が違う ${w}x${h} ${kind}`);
+            }
+            const app = (await api('/v1/apps?limit=200&filter[bundleId]=' + id)).find(x => x.attributes.bundleId === id);
+            const ver = (await api(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).find(x => x.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
+            const vl = (await api(`/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).find(x => x.attributes.locale === 'ja');
+            const sets = await api(`/v1/appStoreVersionLocalizations/${vl.id}/appScreenshotSets`);
+            const set = sets.find(x => x.attributes.screenshotDisplayType === TYPE) || await api('/v1/appScreenshotSets', { data: { type: 'appScreenshotSets', attributes: { screenshotDisplayType: TYPE }, relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: vl.id } } } } });
+            const old = await api(`/v1/appScreenshotSets/${set.id}/appScreenshots`);
+            console.log('今ある枚数', old.length);
+            if (old.some(x => !/^[1-7]\.png$/.test(x.attributes.fileName))) throw Error('この仕組みで入れた物ではない画像があるので止める');
+            for (const o of old) await api('/v1/appScreenshots/' + o.id, undefined, 'DELETE');
+            const ids = [];
+            for (const f of files) {
+              const s = await api('/v1/appScreenshots', { data: { type: 'appScreenshots', attributes: { fileName: f.name, fileSize: f.data.length }, relationships: { appScreenshotSet: { data: { type: 'appScreenshotSets', id: set.id } } } } });
+              for (const o of s.attributes.uploadOperations) {
+                const r = await fetch(o.url, { method: o.method, headers: Object.fromEntries(o.requestHeaders.map(h => [h.name, h.value])), body: f.data.subarray(o.offset, o.offset + o.length) });
+                if (!r.ok) throw Error(f.name + ' を送れない ' + r.status);
+              }
+              await api('/v1/appScreenshots/' + s.id, { data: { type: 'appScreenshots', id: s.id, attributes: { uploaded: true, sourceFileChecksum: crypto.createHash('md5').update(f.data).digest('hex') } } }, 'PATCH');
+              ids.push(s.id);
+            }
+            for (let t = 0; ; t++) {
+              const all = await api(`/v1/appScreenshotSets/${set.id}/appScreenshots`), st = all.map(x => x.attributes.assetDeliveryState.state);
+              if (st.includes('FAILED')) throw Error(all.map(x => x.attributes.fileName + ' ' + JSON.stringify(x.attributes.assetDeliveryState)).join(' / '));
+              if (st.length === files.length && st.every(x => x === 'COMPLETE')) {
+                console.log('後：', all.map(x => x.attributes.fileName).join(' '), '順番は合っている：', all.every((x, i) => x.id === ids[i]));
+                for (const x of all) console.log(x.attributes.fileName, x.attributes.imageAsset.templateUrl);
+                break;
+              }
+              if (t > 40) throw Error('処理が終わらない ' + st);
+              await new Promise(r => setTimeout(r, 10000));
+            }
+          })().catch(e => { console.log(e.message); process.exit(1); });
+          JS
+
+  send:
+    if: contains(github.event.head_commit.message, '[illustan-send]') || contains(github.event.head_commit.message, '[illustan-review]')
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: live }
+      - name: Xcode を選ぶ
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: アカウント機能の設定ファイルを入れる（リポジトリには置かない）
+        env: { GOOGLE_PLIST: "${{ secrets.GOOGLE_PLIST }}" }
+        run: |
+          f=ios/illustan/GoogleService-Info.plist
+          printf '%s' "$GOOGLE_PLIST" > "$f"
+          [ "$(plutil -extract BUNDLE_ID raw "$f")" = com.artemis.illustan ] && plutil -extract CLIENT_ID raw "$f" > /dev/null && echo 設定ファイルはロゼの物
+      - name: 単語と絵のデータを作る
+        run: node ios/tools/data.js live ios/illustan/Data
+      - name: App Store Connect に送る
+        env:
+          MSG: "${{ github.event.head_commit.message }}"
+          PEM: "const m = process.env.ASC_KEY_P8.match(/-----BEGIN PRIVATE KEY-----([^-]+)-----END PRIVATE KEY-----/); if (!m) { console.error('ASC_KEY_P8 が鍵の形になっていない'); process.exit(1) } console.log('-----BEGIN PRIVATE KEY-----'); console.log(m[1].replace(/[^A-Za-z0-9+/=]/g, '').match(/.{1,64}/g).join(String.fromCharCode(10))); console.log('-----END PRIVATE KEY-----')"
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"; umask 077
+          node -e "$PEM" > "$key"
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$(echo $ASC_KEY_ID)" -authenticationKeyIssuerID "$(echo $ASC_ISSUER_ID)")
+          # 全文は証明書の名前を含むので、失敗の行だけを、名前とメールアドレスを消して出す
+          run() { "$@" > "$RUNNER_TEMP/log.txt" 2>&1 || { grep -iE "error|failed|\*\*" "$RUNNER_TEMP/log.txt" | sed -E 's/(Apple|iPhone) (Development|Distribution): .*/\1 \2: ＊/; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/＊/g' | tail -30; return 1; }; }
+          check='$(inherited) CHECK'; case "$MSG" in *'[illustan-review]'*) check='$(inherited)';; esac
+          run xcodebuild -project ios/illustan.xcodeproj -scheme illustan -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/app.xcarchive" \
+            CURRENT_PROJECT_VERSION="$((GITHUB_RUN_NUMBER + 1000))" SWIFT_ACTIVE_COMPILATION_CONDITIONS="$check" "${auth[@]}" archive
+          echo ビルド済み
+          cat > "$RUNNER_TEMP/export.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>PU8BS2QNR5</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          run xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" "${auth[@]}"
+          echo 送った版 "$((GITHUB_RUN_NUMBER + 1000))"
+      # このマシンで今回作られた「Created via API」の開発用の証明書だけを無効にする（残すと上限に達して失敗する）
+      - name: 今回作った開発用の証明書を無効にする
+        if: always()
+        continue-on-error: true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          node - <<'JS'
+          const PEM = k => { const m = String(k).match(/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/); if (!m) throw Error('ASC_KEY_P8 が鍵の形になっていない'); return '-----BEGIN PRIVATE KEY-----\n' + m[1].replace(/\s+/g, '').match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n'; };
+          const crypto = require('crypto'), { execSync } = require('child_process');
+          const norm = s => (s || '').replace(/^0+/, '').toUpperCase();
+          const pem = execSync('security find-certificate -a -c "Apple Development" -p || true').toString();
+          const mine = (pem.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) || []).map(c => norm(new crypto.X509Certificate(c).serialNumber));
+          const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'), now = Math.floor(Date.now() / 1000);
+          const head = b({ alg: 'ES256', kid: process.env.ASC_KEY_ID.trim(), typ: 'JWT' });
+          const body = b({ iss: process.env.ASC_ISSUER_ID.trim(), iat: now, exp: now + 600, aud: 'appstoreconnect-v1' });
+          const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: PEM(process.env.ASC_KEY_P8), dsaEncoding: 'ieee-p1363' }).toString('base64url');
+          const api = (path, method = 'GET') => fetch('https://api.appstoreconnect.apple.com' + path, { method, headers: { Authorization: 'Bearer ' + head + '.' + body + '.' + sig } });
+          (async () => {
+            const list = (await (await api('/v1/certificates?limit=200&fields[certificates]=serialNumber,displayName')).json()).data || [];
+            for (const c of list) {
+              if (c.attributes.displayName !== 'Created via API' || !mine.includes(norm(c.attributes.serialNumber))) continue;
+              console.log('無効にした', (await api('/v1/certificates/' + c.id, 'DELETE')).status);
+            }
+          })();
+          JS
+      - name: 鍵を削除
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+
+  tf:
+    needs: send
+    if: always() && (needs.send.result == 'success' || contains(github.event.head_commit.message, '[illustan-tf]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 本人の TestFlight に届ける
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          node - <<'JS'
+          const PEM = k => { const m = String(k).match(/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/); if (!m) throw Error('ASC_KEY_P8 が鍵の形になっていない'); return '-----BEGIN PRIVATE KEY-----\n' + m[1].replace(/\s+/g, '').match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n'; };
+          const crypto = require('crypto'), id = process.env.APP_ID;
+          const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'), now = Math.floor(Date.now() / 1000);
+          const head = b({ alg: 'ES256', kid: process.env.ASC_KEY_ID.trim(), typ: 'JWT' });
+          const body = b({ iss: process.env.ASC_ISSUER_ID.trim(), iat: now, exp: now + 600, aud: 'appstoreconnect-v1' });
+          const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: PEM(process.env.ASC_KEY_P8), dsaEncoding: 'ieee-p1363' }).toString('base64url');
+          const api = async (path, data) => {
+            const r = await fetch('https://api.appstoreconnect.apple.com' + path, { method: data ? 'POST' : 'GET', headers: { Authorization: `Bearer ${head}.${body}.${sig}`, 'Content-Type': 'application/json' }, body: data && JSON.stringify(data) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) throw Error(r.status + ' ' + (j.errors || []).map(e => e.code + ': ' + e.detail).join(' / '));
+            return j.data;
+          };
+          (async () => {
+            const app = (await api('/v1/apps?limit=200&filter[bundleId]=' + id)).find(x => x.attributes.bundleId === id);
+            let build;
+            for (let n = 0; n < 40; n++) {
+              build = (await api(`/v1/builds?filter[app]=${app.id}&sort=-uploadedDate&limit=1`))[0];
+              // 送った直後は、前のビルドしか出てこない。3時間以内に送った物が処理を終えるまで待つ
+              if (build && build.attributes.processingState !== 'PROCESSING' && Date.now() - Date.parse(build.attributes.uploadedDate) < 3 * 3600e3 && Number(build.attributes.version) > 2) break;
+              await new Promise(r => setTimeout(r, 15000));
+            }
+            console.log('ビルド', build?.attributes.version, build?.attributes.processingState, '送った時刻', build?.attributes.uploadedDate);
+            const groups = async () => (await api(`/v1/betaGroups?filter[app]=${app.id}&limit=50`)).filter(g => g.attributes.isInternalGroup);
+            let g = (await groups())[0];
+            if (!g) g = await api('/v1/betaGroups', { data: { type: 'betaGroups', attributes: { name: '本人', isInternalGroup: true, hasAccessToAllBuilds: true }, relationships: { app: { data: { type: 'apps', id: app.id } } } } });
+            // メールアドレスは記録に出さない
+            const me = (await api('/v1/users?filter[roles]=ACCOUNT_HOLDER&limit=5'))[0].attributes;
+            const count = async () => (await api(`/v1/betaGroups/${g.id}/betaTesters?limit=50`)).length;
+            if (!await count()) await api('/v1/betaTesters', { data: { type: 'betaTesters', attributes: { email: me.username, firstName: me.firstName, lastName: me.lastName }, relationships: { betaGroups: { data: [{ type: 'betaGroups', id: g.id }] } } } });
+            console.log('受け取る人', await count(), '人、全部のビルドを受け取る：', g.attributes.hasAccessToAllBuilds);
+            const d = await api(`/v1/builds/${build.id}/buildBetaDetail`);
+            console.log('内部テストの状態', d.attributes.internalBuildState);
+          })().catch(e => { console.log(e.message.replace(/[^\s"']+@[^\s"']+/g, '＊')); process.exit(1); });
+          JS
