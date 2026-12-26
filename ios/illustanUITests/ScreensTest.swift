@@ -70,19 +70,23 @@ final class ScreensTest: Screens {
         XCTAssertTrue(w.waitForExistence(timeout: 20))
         return w.label.lowercased().replacingOccurrences(of: " ", with: "-")
     }
-    @discardableResult func right(now: String? = nil) -> String {
+    /// The right answer: the page stays, with the translation, until "次へ" or a tap anywhere.
+    @discardableResult func right(now: String? = nil, anywhere: Bool = false) -> String {
         let id = word, c = count
         tap("pic-" + id)
-        if let now { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = now; a.lifetime = .keepAlways; add(a) }
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 10)); XCTAssertEqual(count, c)
+        if let now { XCTAssertTrue(app.staticTexts["translation"].exists); XCTAssertTrue(app.buttons["pic-" + id].label.hasPrefix("正解、")); shot(now) }
+        usleep(500_000); tap(anywhere ? "translation" : "next")
         wait("no next question after \(c)") { app.buttons["finish"].exists || (app.staticTexts["count"].exists && count != c) }
         return id
     }
-    func wrong(_ name: String, star: Bool = false) -> String {
+    func wrong(_ name: String) -> String {
         let id = word
-        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pic-' AND identifier != %@", "pic-" + id)).firstMatch.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["result"].firstMatch.waitForExistence(timeout: 10))
-        if star { tap("star") }
-        shot(name); tap("next")
+        let other = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pic-' AND identifier != %@", "pic-" + id)).firstMatch, o = other.identifier
+        other.tap()
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons[o].label.hasPrefix("不正解、")); XCTAssertTrue(app.buttons["pic-" + id].label.hasPrefix("正解、"))
+        shot(name); usleep(500_000); tap("next"); XCTAssertTrue(app.buttons["next"].waitForNonExistence(timeout: 10))
         return id
     }
 
@@ -93,10 +97,9 @@ final class ScreensTest: Screens {
         XCTAssertEqual(today, "今日の10語　覚えた 0")
         tap("start")
         XCTAssertEqual(count, "1 / 30"); shot("02-question"); tap("hint"); shot("02b-hint")
-        let first = right(); XCTAssertEqual(count, "2 / 30")
-        XCTAssertTrue(app.descendants(matching: .any)["before"].firstMatch.label.hasPrefix("正解"))
-        right(); shot("03-before"); XCTAssertEqual(count, "3 / 30")
-        let missed = wrong("03b-wrong", star: true); XCTAssertEqual(count, "3 / 30"); XCTAssertNotEqual(word, missed)
+        let first = right(now: "03-right"); XCTAssertEqual(count, "2 / 30")
+        right(anywhere: true); XCTAssertEqual(count, "3 / 30")
+        let missed = wrong("03b-wrong"); XCTAssertEqual(count, "3 / 30"); XCTAssertNotEqual(word, missed)
         tap("skip"); wait("skip leaves all three") { count == "6 / 30" }
         tap("close")
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 10))
@@ -118,7 +121,7 @@ final class ScreensTest: Screens {
         XCTAssertEqual(times.values.reduce(0, +), 25); XCTAssertEqual(forms["picture"], 9); XCTAssertEqual(forms["japanese"], 10)
         shot("05-finished")
         app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'done-'")).firstMatch.tap()
-        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); tap("close"); XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); tap("star"); tap("close"); XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
         tap("finish")
         XCTAssertEqual(today, "今日の10語　覚えた 10")
         shot("06-home-done")
@@ -291,7 +294,7 @@ final class ScreensTest: Screens {
 
     /// "コア": the five groups, a drawing with its phrases, one with its words, one with sentences, and the questions with a miss.
     func testH_Core() throws {
-        app.launchEnvironment["HOLD"] = "1"; open()
+        open()
         func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
         // The row of groups moves sideways, so the one to tap may be outside the screen.
         func group(_ i: Int) {
@@ -322,10 +325,10 @@ final class ScreensTest: Screens {
             if !missed {
                 shot("k6-question")
                 let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pick-' AND identifier != %@", "pick-" + w)).firstMatch
-                wrong.tap(); XCTAssertTrue(app.buttons["core-next"].waitForExistence(timeout: 10)); shot("k6-wrong"); tap("core-next"); missed = true; continue
+                wrong.tap(); XCTAssertTrue(app.buttons["core-next"].waitForExistence(timeout: 10)); shot("k6-wrong"); usleep(500_000); tap("core-next"); missed = true; continue
             }
-            tap("pick-" + w); if n == 2 { shot("k6-right") }
-            sleep(6)
+            tap("pick-" + w); XCTAssertTrue(app.buttons["core-next"].waitForExistence(timeout: 10)); if n == 2 { shot("k6-right") }
+            usleep(500_000); tap("core-next"); usleep(500_000)
         }
         XCTAssertEqual(app.staticTexts["core-score"].label, "8 / 9 正解"); shot("k7-score"); tap("core-end"); tap("core-back")
         XCTAssertTrue(app.descendants(matching: .any)["core-count"].firstMatch.label.contains("/ 48"))
@@ -470,7 +473,7 @@ final class StoreTest: Screens {
         let quiz = ["loud,stroke,loud,success,threat"] + ["reluctant", "unwavering", "stroke", "success", "possible", "university", "final", "level", "threat", "justice", "proof", "memorable"].map { "\($0),\($0),scan,plug,fax" }
         for q in quiz {
             let w = String(q.prefix { $0 != "," })
-            app.terminate(); app.launchEnvironment["QUIZ"] = q; app.launchEnvironment["HOLD"] = w == "loud" ? "1" : nil; open()
+            app.terminate(); app.launchEnvironment["QUIZ"] = q; open()
             XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
             if w == "loud" { tap("book"); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("books"); tap("close"); tap("tab-1"); shot("list"); tap("tab-0") }
             tap("start"); XCTAssertTrue(app.staticTexts["word"].waitForExistence(timeout: 20))

@@ -12,10 +12,23 @@ extension Color {
         let v = c[min(Library.shared.level(b), c.count - 1)]
         return Color(red: v.0 / 255, green: v.1 / 255, blue: v.2 / 255)
     }
+    /// The circle on the right answer and the cross on a wrong one.
+    static let right = Color(red: 230 / 255, green: 26 / 255, blue: 38 / 255), wrong = Color(red: 22 / 255, green: 104 / 255, blue: 232 / 255)
     static let line = Color(white: 0.87), track = Color(white: 0.9), sub = Color(white: 0.33)
 }
 
+struct Cross: Shape {
+    func path(in r: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: r.minX, y: r.minY)); p.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+            p.move(to: CGPoint(x: r.maxX, y: r.minY)); p.addLine(to: CGPoint(x: r.minX, y: r.maxY))
+        }
+    }
+}
+
 extension View {
+    /// Takes its place either way.
+    func shown(_ on: Bool) -> some View { opacity(on ? 1 : 0).accessibilityHidden(!on) }
     /// The black frame used for every card.
     func card(_ r: CGFloat = 16, width: CGFloat = 3) -> some View {
         background(Color.white, in: RoundedRectangle(cornerRadius: r))

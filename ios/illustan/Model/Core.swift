@@ -33,7 +33,7 @@ final class CoreQuiz: Identifiable {
     let total: Int
     private(set) var queue: [Question] = []
     private(set) var right = 0  // at the first try
-    private(set) var missed: Question?
+    private(set) var picked: Core?  // the answer; the drawings stay until the user goes on
     private let study: Study
 
     init(_ core: Core, in group: CoreGroup, study: Study) {
@@ -55,13 +55,14 @@ final class CoreQuiz: Identifiable {
     var now: Question? { queue.first }
     var done: Int { total - queue.count }
     func pick(_ c: Core) {
-        guard missed == nil, let q = now else { return }
-        let ok = c == q.core
-        study.answerCore(q.core.w, right: ok, firstTry: !q.again)
-        if ok { if !q.again { right += 1 }; queue.removeFirst() } else {
-            missed = q
-            queue.removeFirst(); queue.append(Question(core: q.core, en: q.en, tr: q.tr, choices: q.choices.shuffled(), again: true))
-        }
+        guard picked == nil, let q = now else { return }
+        study.answerCore(q.core.w, right: c == q.core, firstTry: !q.again)
+        if c == q.core, !q.again { right += 1 }
+        picked = c
     }
-    func next() { missed = nil }
+    func next() {
+        guard let c = picked, let q = now else { return }
+        picked = nil; queue.removeFirst()
+        if c != q.core { queue.append(Question(core: q.core, en: q.en, tr: q.tr, choices: q.choices.shuffled(), again: true)) }
+    }
 }

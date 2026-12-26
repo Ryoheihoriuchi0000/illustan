@@ -236,20 +236,20 @@ struct CoreItemSheet: View {
 /// A sentence with a gap and three drawings.
 struct CoreQuizView: View {
     let quiz: CoreQuiz
-    @State private var ring = false
+    @State private var ready = false  // a finger that is still on the screen after the answer must not turn the page
     @Environment(\.dismiss) private var dismiss
     @Environment(Study.self) private var study
 
     var body: some View {
         VStack(spacing: 0) {
-            if quiz.missed == nil, quiz.now == nil { finished } else {
+            if quiz.now == nil { finished } else {
                 HStack(spacing: 10) {
                     IconButton(name: "xmark", label: "閉じる") { dismiss() }.accessibilityIdentifier("core-close")
                     Bar(value: Double(quiz.done) / Double(quiz.total), tint: Color.sun)
                     Text("\(min(quiz.done + 1, quiz.total)) / \(quiz.total)").font(.system(size: 16, weight: .bold)).monospacedDigit()
                 }
                 .padding(.leading, 10).padding(.trailing, 20).frame(height: 52)
-                if let q = quiz.missed { answer(q) } else if let q = quiz.now { question(q).id(q.id) }
+                if let q = quiz.now { question(q).id(q.id) }
             }
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
@@ -272,55 +272,54 @@ struct CoreQuizView: View {
         .multilineTextAlignment(.center).padding(.horizontal, 20)
     }
 
+    private var answered: Bool { quiz.picked != nil }
+    /// After the answer the drawings stay where they are; only as much smaller as the button needs.
     private func question(_ q: CoreQuiz.Question) -> some View {
         VStack(spacing: 0) {
-            words(q, filled: ring).padding(.top, 16).padding(.bottom, 18).layoutPriority(1)
+            words(q, filled: answered).padding(.top, 16).padding(.bottom, 18).layoutPriority(1)
             GeometryReader { g in
-                let wide = g.size.width > g.size.height * 1.3
-                let z = wide ? min(210, (g.size.width - 28) / 3, g.size.height) : min(200, (g.size.height - 28) / 3)
+                let h = g.size.height, wide = g.size.width > h * 1.3
+                let z = wide ? min(210, (g.size.width - 28) / 3, h) : min(200, (h - 28) / 3)
+                let all = wide ? z : 3 * z + 28, room = h - 58, k = answered ? min(1, room / all) : 1, mid = answered ? min(h / 2, room - all * k / 2) : h / 2
                 let l = wide ? AnyLayout(HStackLayout(spacing: 14)) : AnyLayout(VStackLayout(spacing: 14))
-                l { ForEach(q.choices) { tile($0, q, z) } }.frame(width: g.size.width, height: g.size.height)
+                l { ForEach(q.choices) { tile($0, q, z) } }.scaleEffect(k).position(x: g.size.width / 2, y: mid)
             }
+            .overlay(alignment: .bottom) { if answered { Button("次へ") { quiz.next() }.buttonStyle(BigButton()).offset(y: 8).accessibilityIdentifier("core-next").transition(.opacity) } }
             .padding(.horizontal, 20).padding(.bottom, 20)
         }
-        .allowsHitTesting(!ring)
+        .contentShape(Rectangle()).onTapGesture { if answered, ready { Haptic.main.play(); quiz.next() } }
+        .allowsHitTesting(!answered || ready)
     }
     private func tile(_ c: Core, _ q: CoreQuiz.Question, _ z: CGFloat) -> some View {
-        let on = ring && c == q.core
+        let right = answered && c == q.core, miss = !right && c == quiz.picked
         return Button { pick(c, q) } label: {
             VStack(spacing: z * 0.02) {
                 CoreArt(p: c.p, side: z * 0.66)
                 Text(verbatim: c.w).font(.system(size: max(15, z * 0.11), weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
+                if answered { Text(c.ja).font(.system(size: max(13, z * 0.085), weight: right ? .heavy : .medium)).foregroundStyle(right ? Color.ink : Color.sub).lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 8) }
             }
             .frame(width: z, height: z).background(Color.white, in: RoundedRectangle(cornerRadius: 24))
-            .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(ring && !on ? Color(white: 0.8) : Color.ink, lineWidth: 3) }
-            .overlay(alignment: .top) { if on { Circle().stroke(Color(red: 0.9, green: 0.1, blue: 0.15).opacity(0.6), lineWidth: z * 0.06).frame(width: z * 0.62, height: z * 0.62).padding(.top, z * 0.11) } }
+            .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(Color.ink, lineWidth: 3) }
+            .overlay(alignment: .top) {
+                Group {
+                    if right { Circle().stroke(Color.right.opacity(0.62), lineWidth: z * 0.07) } else if miss { Cross().stroke(Color.wrong.opacity(0.66), style: StrokeStyle(lineWidth: z * 0.07, lineCap: .round)).padding(z * 0.04) }
+                }
+                .frame(width: z * 0.56, height: z * 0.56).padding(.top, z * 0.1)
+            }
             .contentShape(Rectangle())
         }
-        .buttonStyle(Touch(feel: nil)).accessibilityLabel("\(c.w)、\(c.ja)").accessibilityIdentifier("pick-\(c.w)")
+        .buttonStyle(Touch(feel: nil)).allowsHitTesting(!answered)
+        .accessibilityLabel((right ? "正解、" : miss ? "不正解、" : "") + "\(c.w)、\(c.ja)").accessibilityIdentifier("pick-\(c.w)")
     }
     private func pick(_ c: Core, _ q: CoreQuiz.Question) {
-        guard c == q.core else { Haptic.wrong.play(); return quiz.pick(c) }
-        ring = true; Haptic.right.play()
-        if study.s.sound, !q.core.isPart { Speech.shared.say(q.core.w) }
-        var wait = 0.9
-        #if DEBUG
-        if ProcessInfo.processInfo.environment["HOLD"] != nil { wait = 5 }
-        #endif
-        Task { try? await Task.sleep(for: .seconds(wait)); quiz.pick(c); ring = false }
-    }
-    private func answer(_ q: CoreQuiz.Question) -> some View {
-        VStack(spacing: 0) {
-            Label("不正解", systemImage: "xmark").font(.system(size: 19, weight: .heavy)).padding(.horizontal, 20).frame(height: 38)
-                .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 3) }.accessibilityElement(children: .ignore).accessibilityLabel("不正解").accessibilityIdentifier("result")
-            Spacer(minLength: 12)
-            CoreArt(p: q.core.p, side: 172).padding(17).card(26).accessibilityHidden(true)
-            Text(verbatim: q.core.w).font(.system(size: 32, weight: .heavy)).padding(.top, 10)
-            Text(q.core.ja).font(.system(size: 20, weight: .heavy)).padding(.top, 2).padding(.bottom, 24)
-            words(q, filled: true)
-            Spacer(minLength: 12)
-            Button("次へ") { quiz.next() }.buttonStyle(BigButton()).padding(.horizontal, 20).padding(.bottom, 12).accessibilityIdentifier("core-next")
-        }
+        guard !answered else { return }
+        let right = c == q.core
+        (right ? Haptic.right : .wrong).play()
+        withAnimation(.snappy(duration: 0.25)) { quiz.pick(c) }
+        if right, study.s.sound, !q.core.isPart { Speech.shared.say(q.core.w) }
+        let said: String = right ? "正解" : "不正解"
+        AccessibilityNotification.Announcement(said).post()
+        ready = false; Task { try? await Task.sleep(for: .seconds(0.4)); ready = true }
     }
     private var finished: some View {
         VStack(spacing: 0) {

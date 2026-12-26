@@ -13,8 +13,8 @@ final class Session: Identifiable {
     private(set) var done = 0
     private(set) var form = Form.example
     private(set) var choices: [Word] = []
-    private(set) var picked: String?  // only a wrong one: after a right one the next question comes at once
-    private(set) var before: Word?  // the word just answered correctly
+    private(set) var picked: String?  // the answer; the four drawings stay, with their words, until the user goes on
+    private(set) var turn = 0  // every question is a new page, also when the same word comes twice
     private(set) var faded: Set<String> = []
     private var missed: Set<String> = []
 
@@ -46,7 +46,7 @@ final class Session: Identifiable {
     var word: Word? { queue.first.flatMap { Library.shared.word($0) } }
 
     private func prepare() {
-        picked = nil; faded = []
+        picked = nil; faded = []; turn += 1
         guard let w = word else { choices = []; return }
         form = switch study.stage(w.id) { case 1: .picture; case 2: .japanese; default: .example }
         var o = [w]
@@ -66,21 +66,22 @@ final class Session: Identifiable {
     private static func meanings(_ w: Word) -> Set<Substring> { Set(w.ja.split(separator: "、")) }
     func pick(_ c: Word) {
         guard picked == nil, let w = word else { return }
-        let ok = c.id == w.id
-        study.answer(w.id, right: ok, firstTry: !missed.contains(w.id))
-        if ok { queue.removeFirst(); done += 1; before = w; prepare() } else { picked = c.id; missed.insert(w.id) }
+        study.answer(w.id, right: c.id == w.id, firstTry: !missed.contains(w.id))
+        picked = c.id
+        if c.id != w.id { missed.insert(w.id) }
     }
-    /// From the page of a missed word to the next question.
+    /// From the answer to the next question.
     func next() {
-        guard let w = word else { return }
-        queue.removeFirst(); queue.append(w.id); before = nil
+        guard let p = picked, let w = word else { return }
+        queue.removeFirst()
+        if p == w.id { done += 1 } else { queue.append(w.id) }
         prepare()
     }
     func skip() {
-        guard let w = word else { return }
+        guard picked == nil, let w = word else { return }
         study.skip(w.id)
         let n = queue.count
-        queue.removeAll { $0 == w.id }; done += n - queue.count; before = nil
+        queue.removeAll { $0 == w.id }; done += n - queue.count
         prepare()
     }
     func hint() {
@@ -104,117 +105,126 @@ struct SessionView: View {
                         Text("\(session.done + 1) / \(session.total)").font(.system(size: 16, weight: .bold)).monospacedDigit().accessibilityIdentifier("count")
                     }
                     .padding(.leading, 10).padding(.trailing, 20).frame(height: 52)
-                    if session.picked == nil {
-                        before.frame(height: 20)
-                        QuizView(session: session, word: w).id("\(w.id)-\(session.queue.count)-\(session.done)")
-                    } else { answer(w) }
+                    QuizView(session: session, word: w).id(session.turn)
                 }
             } else { FinishedView(session: session) }
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onDisappear { Speech.shared.stop() }
     }
-
-    @ViewBuilder private var before: some View {
-        HStack(spacing: 7) {
-            Spacer(minLength: 0)
-            if let b = session.before {
-                Image(systemName: "circle").font(.system(size: 14, weight: .heavy))
-                Text(verbatim: b.w).fontWeight(.heavy).layoutPriority(1)
-                Text(b.ja)
-            }
-        }
-        .font(.system(size: 15)).lineLimit(1).padding(.horizontal, 20)
-        .accessibilityElement(children: .ignore).accessibilityLabel(session.before.map { "正解、\($0.w)、\($0.ja)" } ?? "")
-        .accessibilityHidden(session.before == nil).accessibilityIdentifier("before")
-    }
-    private func answer(_ w: Word) -> some View {
-        VStack(spacing: 0) {
-            Label("不正解", systemImage: "xmark").font(.system(size: 19, weight: .heavy))
-                .padding(.horizontal, 20).frame(height: 38)
-                .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 3) }
-                .accessibilityElement(children: .ignore).accessibilityLabel("不正解").accessibilityIdentifier("result")
-            WordCard(word: w)
-            Button("次へ") { session.next() }.buttonStyle(BigButton()).padding(.bottom, 12).accessibilityIdentifier("next")
-        }
-        .padding(.horizontal, 20)
-    }
 }
 
+/// A question, and in the same place its answer: the translation under the sentence, the word and its meaning under every drawing.
 struct QuizView: View {
     let session: Session, word: Word
-    @State private var ring = false  // the red circle on the right drawing, or the yellow answer, for a moment before the next question
+    @State private var ready = false  // a finger that is still on the screen after the answer must not turn the page
     @Environment(Study.self) private var study
+    private var answered: Bool { session.picked != nil }
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer(minLength: 6)
             VStack(spacing: 4) {
                 WordTitle(word: word, size: 42).multilineTextAlignment(.center).accessibilityIdentifier("word")
                 Pron(word: word, side: .center)
-                if session.form == .example {
-                    marked(word.en, underline: true).font(.system(size: 20)).multilineTextAlignment(.center).lineSpacing(3)
-                        .minimumScaleFactor(0.7).padding(.top, 10).environment(\.locale, Locale(identifier: "en")).accessibilityIdentifier("example")
-                }
+                // What comes with the answer has its place from the start, so that nothing jumps.
+                marked(word.en, underline: true).font(.system(size: 20)).lineSpacing(3).minimumScaleFactor(0.7).padding(.top, 10)
+                    .environment(\.locale, Locale(identifier: "en")).accessibilityIdentifier("example").shown(answered || session.form == .example)
+                Text(word.tr).font(.system(size: 16, weight: .medium)).foregroundStyle(Color.sub).minimumScaleFactor(0.7).accessibilityIdentifier("translation").shown(answered)
             }
-            .layoutPriority(1)
+            .multilineTextAlignment(.center).layoutPriority(1).padding(.top, 6)
             Spacer(minLength: 12)
             if session.form == .japanese {
                 VStack(spacing: 14) { ForEach(session.choices) { text($0) } }.frame(maxHeight: 340)
             } else { pictures }
             Spacer(minLength: 12)
-            HStack {
-                tool("checkmark", "習得済み", .learned) { session.skip() }.accessibilityIdentifier("skip")
-                tool("lightbulb", "ヒント", .hint) { withAnimation { session.hint() } }.accessibilityIdentifier("hint")
-                tool("speaker.wave.2.fill", "音声", .sound) { Speech.shared.say(word.w) }.accessibilityIdentifier("sound")
+            ZStack {
+                if answered {
+                    Button("次へ") { session.next() }.buttonStyle(BigButton()).accessibilityIdentifier("next").transition(.opacity)
+                } else {
+                    HStack {
+                        tool("checkmark", "習得済み", .learned) { session.skip() }.accessibilityIdentifier("skip")
+                        tool("lightbulb", "ヒント", .hint) { withAnimation { session.hint() } }.accessibilityIdentifier("hint")
+                        tool("speaker.wave.2.fill", "音声", .sound) { Speech.shared.say(word.w) }.accessibilityIdentifier("sound")
+                    }
+                    .transition(.opacity)
+                }
             }
-            .padding(.bottom, 10)
+            .frame(height: 58).padding(.bottom, 12)
         }
-        .padding(.horizontal, 20).allowsHitTesting(!ring)
+        .padding(.horizontal, 20).contentShape(Rectangle())
+        .onTapGesture { if answered, ready { Haptic.main.play(); session.next() } }
+        .allowsHitTesting(!answered || ready)
         .onAppear { if study.s.sound { Speech.shared.say(word.w) } }
     }
 
+    /// The tiles are as large as they can be with the words under them; before the answer the two rows stand close together.
     private var pictures: some View {
         GeometryReader { g in
-            let z = min((g.size.width - 12) / 2, (g.size.height - 12) / 2)
-            Grid(horizontalSpacing: 12, verticalSpacing: 12) {
-                ForEach(0..<2) { r in GridRow { ForEach(0..<2) { c in tile(r * 2 + c, z) } } }
+            let z = min((g.size.width - 14) / 2, (g.size.height - 14 - 2 * Self.words) / 2, 175)
+            VStack(spacing: 14) {
+                ForEach(0..<2) { r in HStack(spacing: 14) { ForEach(0..<2) { c in tile(r * 2 + c, z) } } }
             }
-            .frame(width: g.size.width, height: g.size.height)
+            .frame(width: g.size.width)
         }
-        .frame(minHeight: 260, maxHeight: 362)
+        .frame(minHeight: 280, maxHeight: 2 * 175 + 14 + 2 * Self.words)
+    }
+    private static let words: CGFloat = 46
+    private func row(_ c: Word) -> Text {
+        let ja = Text(verbatim: c.ja)
+        guard answered else { return ja }
+        return Text(verbatim: c.w + "\u{2002}").font(.system(size: 22, weight: .heavy)) + ja
     }
     private func text(_ c: Word) -> some View {
-        let off = session.faded.contains(c.id)
+        let off = session.faded.contains(c.id) && !answered, right = answered && c.id == word.id, mark = right || c.id == session.picked
         return Button { pick(c) } label: {
-            Text(c.ja).font(.system(size: 20, weight: .bold)).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
-                .padding(.horizontal, 14).frame(maxWidth: .infinity).frame(minHeight: 50, maxHeight: 72)
-                .foregroundStyle(ring && c.id == word.id ? Color.onSun : Color.ink)
-                .background(ring && c.id == word.id ? Color.sun : .white, in: RoundedRectangle(cornerRadius: 16))
+            row(c).font(.system(size: 20, weight: .bold)).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
+                .padding(.horizontal, mark ? 66 : 14).frame(maxWidth: .infinity).frame(minHeight: 50, maxHeight: 72)
+                .foregroundStyle(right ? Color.onSun : Color.ink)
+                .background(right ? Color.sun : .white, in: RoundedRectangle(cornerRadius: 16))
                 .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) }
+                .overlay(alignment: .leading) {
+                    if right { Circle().strokeBorder(Color.right, lineWidth: 7).frame(width: 46, height: 46).padding(.leading, 13) } else if mark {
+                        Cross().stroke(Color.wrong, style: StrokeStyle(lineWidth: 6.5, lineCap: .round)).frame(width: 34, height: 34).padding(.leading, 19)
+                    }
+                }
                 .contentShape(Rectangle())
         }
-        .buttonStyle(Touch(feel: nil)).disabled(off).opacity(off ? 0.15 : 1).accessibilityIdentifier("pic-\(c.id)")
+        .buttonStyle(Touch(feel: nil)).disabled(off).allowsHitTesting(!answered).opacity(off ? 0.15 : 1)
+        .accessibilityLabel(answered ? said(c) : c.ja).accessibilityIdentifier("pic-\(c.id)")
     }
     @ViewBuilder private func tile(_ i: Int, _ z: CGFloat) -> some View {
         if i < session.choices.count {
-            let c = session.choices[i], off = session.faded.contains(c.id)
+            let c = session.choices[i], off = session.faded.contains(c.id) && !answered, right = c.id == word.id
             Button { pick(c) } label: {
-                PictureView(word: c, side: z - 12).padding(6).card()
-                    .overlay { if ring, c.id == word.id { Circle().stroke(Color(red: 0.9, green: 0.1, blue: 0.15).opacity(0.6), lineWidth: z * 0.1).padding(z * 0.13) } }
+                VStack(spacing: 0) {
+                    PictureView(word: c, side: z - 12).padding(6).card()
+                        .overlay {
+                            if answered, right { Circle().stroke(Color.right.opacity(0.62), lineWidth: z * 0.1).padding(z * 0.165) } else if c.id == session.picked {
+                                Cross().stroke(Color.wrong.opacity(0.66), style: StrokeStyle(lineWidth: z * 0.1, lineCap: .round)).padding(z * 0.207)
+                            }
+                        }
+                    if answered {
+                        VStack(spacing: 0) {
+                            Text(verbatim: c.w).font(.system(size: right ? 20 : 18, weight: .heavy))
+                            Text(c.ja).font(.system(size: right ? 17 : 15, weight: right ? .heavy : .medium))
+                        }
+                        .lineLimit(1).minimumScaleFactor(0.5).foregroundStyle(right ? Color.ink : Color.sub).padding(.top, 2).frame(width: z, height: Self.words, alignment: .top)
+                    }
+                }
             }
-            .buttonStyle(Touch(feel: nil)).disabled(off).opacity(off ? 0.15 : 1)
-            .accessibilityLabel("絵 \(i + 1)").accessibilityIdentifier("pic-\(c.id)")
+            .buttonStyle(Touch(feel: nil)).disabled(off).allowsHitTesting(!answered).opacity(off ? 0.15 : 1)
+            .accessibilityLabel(answered ? said(c) : "絵 \(i + 1)").accessibilityIdentifier("pic-\(c.id)")
         } else { Color.clear.frame(width: z, height: z) }
     }
+    private func said(_ c: Word) -> String { (c.id == word.id ? "正解、" : c.id == session.picked ? "不正解、" : "") + "\(c.w)、\(c.ja)" }
     private func pick(_ c: Word) {
-        guard c.id == word.id else { Haptic.wrong.play(); return session.pick(c) }
-        ring = true; Haptic.right.play()
-        var wait = 0.6
-        #if DEBUG  // long enough for the UI test to take a picture
-        if ProcessInfo.processInfo.environment["HOLD"] != nil { wait = 5 }
-        #endif
-        Task { try? await Task.sleep(for: .seconds(wait)); session.pick(c) }
+        guard !answered else { return }
+        let right = c.id == word.id
+        (right ? Haptic.right : .wrong).play()
+        withAnimation(.snappy(duration: 0.25)) { session.pick(c) }
+        let said: String = right ? "正解" : "不正解"
+        AccessibilityNotification.Announcement(said).post()
+        Task { try? await Task.sleep(for: .seconds(0.4)); ready = true }
     }
     private func tool(_ icon: String, _ t: String, _ feel: Haptic, _ go: @escaping () -> Void) -> some View {
         Button(action: go) {
