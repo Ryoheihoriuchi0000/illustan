@@ -31,6 +31,7 @@ jobs:
           [ $ok = 1 ]
       - name: 名前・サブタイトル・キーワード・説明文を入れる
         env:
+          PAGES: https://ryoheihoriuchi0000.github.io/roze-
           NAME: ロゼ：ピクトグラムで覚える英単語帳・前置詞・英語の勉強アプリ
           SUBTITLE: 図・絵・画像・イメージ・イラストで暗記・英熟語・英会話・発音
           KEYWORDS: TOEIC,英検,TOEFL,IELTS,大学受験,高校受験,共通テスト,準2級,3級,4級,5級,中学生,高校生,小学生,中学英語,高校英語,高校入試,発音記号,学習,クイズ,単語カード,語源,例文
@@ -96,16 +97,17 @@ jobs:
             const info = (await api(`/v1/apps/${app.id}/appInfos`)).find(x => x.attributes.state === 'PREPARE_FOR_SUBMISSION' || x.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
             const ja = (await api(`/v1/appInfos/${info.id}/appInfoLocalizations`)).find(x => x.attributes.locale === 'ja');
             console.log('今：', ja.attributes.name, '／', ja.attributes.subtitle);
-            await api('/v1/appInfoLocalizations/' + ja.id, { data: { type: 'appInfoLocalizations', id: ja.id, attributes: want } }, 'PATCH');
+            await api('/v1/appInfoLocalizations/' + ja.id, { data: { type: 'appInfoLocalizations', id: ja.id, attributes: { ...want, privacyPolicyUrl: process.env.PAGES + 'privacy.html' } } }, 'PATCH');
             const now = (await api('/v1/appInfoLocalizations/' + ja.id)).attributes;
             console.log('後：', now.name, [...now.name].length, '／', now.subtitle, [...now.subtitle].length);
             const ver = (await api(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).find(x => x.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
             const vl = (await api(`/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).find(x => x.attributes.locale === 'ja');
             console.log('版', ver.attributes.versionString, '今のキーワード：', vl.attributes.keywords);
-            await api('/v1/appStoreVersionLocalizations/' + vl.id, { data: { type: 'appStoreVersionLocalizations', id: vl.id, attributes: { keywords: process.env.KEYWORDS, description: process.env.DESCRIPTION } } }, 'PATCH');
+            await api('/v1/appStoreVersionLocalizations/' + vl.id, { data: { type: 'appStoreVersionLocalizations', id: vl.id, attributes: { keywords: process.env.KEYWORDS, description: process.env.DESCRIPTION, supportUrl: process.env.PAGES + 'support.html' } } }, 'PATCH');
             const kw = (await api('/v1/appStoreVersionLocalizations/' + vl.id)).attributes.keywords;
             const de = (await api('/v1/appStoreVersionLocalizations/' + vl.id)).attributes.description;
             console.log('後の説明文：', [...de].length, '字、控えと同じ：', de === process.env.DESCRIPTION);
+            console.log('アドレス：', now.privacyPolicyUrl, (await api('/v1/appStoreVersionLocalizations/' + vl.id)).attributes.supportUrl);
             console.log('後のキーワード：', kw, [...kw].length);
           })().catch(e => { console.log(e.message); process.exit(1); });
           JS
