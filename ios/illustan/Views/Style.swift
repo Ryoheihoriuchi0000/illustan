@@ -173,7 +173,7 @@ struct IconButton: View {
     }
 }
 
-/// Japanese under a small picture: a second line starts at the next phrase, never inside a word (U+2060 holds the letters together).
+/// Japanese in a narrow place: a second line starts at the next phrase, never inside a word (U+2060 holds the letters together).
 func phrased(_ s: String) -> String {
     let c = Array(s)
     var o = "", inside = false

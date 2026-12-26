@@ -78,11 +78,11 @@ final class Ads: NSObject {
     /// Runs in a task that ends when the app leaves the front, so the question is never asked behind another screen.
     func inFront() async {
         early = Self.isEarly
-        if !Self.answered {
+        // A slow start can swallow the question, so it is asked until there is an answer. Leaving the front ends the task.
+        while !Self.answered {
             try? await Task.sleep(for: .milliseconds(600))
-            guard !Task.isCancelled, UIApplication.shared.applicationState == .active else { return }
-            _ = await ATTrackingManager.requestTrackingAuthorization()
-            guard Self.answered else { return }  // not shown: asked again the next time
+            guard !Task.isCancelled else { return }
+            if UIApplication.shared.applicationState == .active { _ = await ATTrackingManager.requestTrackingAuthorization() }
         }
         startIfNeeded()
         if wasAway {

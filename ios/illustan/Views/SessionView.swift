@@ -180,7 +180,7 @@ struct QuizView: View {
     }
     private static let words: CGFloat = 46
     private func row(_ c: Word) -> Text {
-        let ja = Text(verbatim: c.ja)
+        let ja = Text(verbatim: phrased(c.ja))
         guard answered else { return ja }
         return Text(verbatim: c.w + "\u{2002}").font(.system(size: 22, weight: .heavy)) + ja
     }

@@ -245,13 +245,14 @@ struct PlusView: View {
                     Button("全てのプランを見る") { step = 3 }.buttonStyle(BigButton(fill: .white)).accessibilityIdentifier("plus-all")
                     links
                 } else {
-                    Text("購読は、期間が終わる24時間前までに解約しない限り、同じ期間・同じ価格で自動的に更新されます。解約は App Store からいつでもできます。")
+                    Text(verbatim: phrased(Self.terms[0]) + "\n" + phrased(Self.terms[1])).accessibilityLabel(Self.terms.joined())
                         .font(.system(size: 12)).foregroundStyle(Color.sub).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         .opacity(pick == PlusStore.lifetime ? 0 : 1).accessibilityHidden(pick == PlusStore.lifetime)
                 }
             }
         }
     }
+    private static let terms = ["購読は、期間が終わる24時間前までに解約しない限り、同じ期間・同じ価格で自動的に更新されます。", "解約は App Store からいつでもできます。"]
     private var links: some View {
         HStack {
             Button("購入を復元") { restore() }.accessibilityIdentifier("plus-restore")
