@@ -30,7 +30,7 @@ struct SettingsView: View {
                     Button { erase = true } label: { row("学習の記録を削除") }.buttonStyle(Touch(feel: .warn))
                     #if CHECK || DEBUG
                     if check { Toggle("広告を表示", isOn: Binding(get: { ads.test != false }, set: { ads.setTest($0); Haptic.pick.play() })).tint(Color.ink).frame(height: 56).line().accessibilityIdentifier("ads-on") }
-                    if check { Button { checking = true } label: { row("絵の確認", "\(Checks.shared.rest.count)") }.accessibilityIdentifier("check") }
+                    if check { Button { checking = true } label: { row("絵の確認", "\(Checks.shared.words.count + Checks.shared.cores.count)") }.accessibilityIdentifier("check") }
                     #endif
                     Text("TOEIC、TOEFL、TOEFL iBT は ETS の登録商標です。英検® は、公益財団法人 日本英語検定協会の登録商標です。IELTS は共同所有者（British Council、IDP IELTS、Cambridge University Press & Assessment）の登録商標です。このアプリは、これらの団体の承認や推奨を受けたものではありません。")
                         .font(.system(size: 12)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 20)
