@@ -157,11 +157,11 @@ struct PlusView: View {
     private var compare: some View {
         VStack(spacing: 0) {
             line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.onSun) }
-            line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { Text("上限なし").fontWeight(.heavy) }
-            line { Text("絵") } _: { Text("白黒").foregroundStyle(Color.sub) } _: { Text("カラー").fontWeight(.heavy) }
-            line { Text("アクセントカラー") } _: { Text("黄色").foregroundStyle(Color.sub) } _: { Text("選べる").fontWeight(.heavy) }
-            line { Text("バナー広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
-            line { Text("起動広告") } _: { Text("あり").foregroundStyle(Color.sub) } _: { Text("なし").fontWeight(.heavy) }
+            line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { cell("上限なし") { Image(systemName: "infinity").font(.system(size: 19, weight: .heavy)) } }
+            line { Text("絵") } _: { cell("白黒", false) { drawing(false) } } _: { cell("カラー") { drawing(true) } }
+            line { Text("アクセントカラー") } _: { cell("黄色", false) { dot(Tone.presets[0].hex) } } _: { cell("選べる") { HStack(spacing: -7) { ForEach([4, 1, 2], id: \.self) { dot(Tone.presets[$0].hex) } } } }
+            line { Text("バナー広告") } _: { cell("あり", false) { phone(0.26) } } _: { cell("なし") { phone(0) } }
+            line { Text("起動広告") } _: { cell("あり", false) { phone(1) } } _: { cell("なし") { phone(0) } }
             line { Text("復習と記録") } _: { ring(Color.sub) } _: { ring(Color.ink) }
         }
         .font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
@@ -179,6 +179,24 @@ struct PlusView: View {
     }
     private func tag(_ t: String, _ back: Color, _ front: Color) -> some View {
         Text(t).font(.system(size: 16, weight: .heavy)).foregroundStyle(front).frame(width: 76, height: 32).background(back, in: Capsule())
+    }
+    /// A small picture and its word.
+    private func cell<P: View>(_ t: String, _ plus: Bool = true, @ViewBuilder _ picture: () -> P) -> some View {
+        HStack(spacing: 5) { picture().accessibilityHidden(true); Text(t).fontWeight(plus ? .heavy : .bold).foregroundStyle(plus ? Color.ink : Color.sub).fixedSize() }
+    }
+    @ViewBuilder private func drawing(_ color: Bool) -> some View {
+        let z = min(34, row - 7)
+        if let w = Library.shared.word("exotic") {
+            PictureView(word: w, side: z, color: color).clipShape(RoundedRectangle(cornerRadius: 7)).overlay { RoundedRectangle(cornerRadius: 7).strokeBorder(Color.ink, lineWidth: 1.5) }
+        }
+    }
+    private func dot(_ hex: String) -> some View { Circle().fill(Tone(hex).color).overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.5) }.frame(width: 18, height: 18) }
+    /// A phone; the gray part of its screen is the advertisement.
+    private func phone(_ ad: CGFloat) -> some View {
+        let h = min(30, row - 8)
+        return RoundedRectangle(cornerRadius: 4).fill(Color.paper)
+            .overlay(alignment: .bottom) { Rectangle().fill(Color.hint).frame(height: h * ad) }
+            .clipShape(RoundedRectangle(cornerRadius: 4)).overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Color.ink, lineWidth: 2) }.frame(width: h * 0.56, height: h)
     }
     private func ring(_ c: Color) -> some View { Circle().strokeBorder(c, lineWidth: 3).frame(width: 19, height: 19).accessibilityLabel("あり") }
 
