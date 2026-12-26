@@ -116,24 +116,14 @@ enum Drawing {
     }
 }
 
-/// How a drawing looks in the dark.
+/// By day a drawing stands on white; in the dark its white is gray, and the black and the colors stay.
 enum Art: String {
-    case plain = "", turned = "-t", dimmed = "-d"
-    static let mode: Art = switch ProcessInfo.processInfo.environment["DARKART"] { case "b": .turned; case "c": .dimmed; default: .plain }  // on trial
+    case plain = "", dimmed = "-d"
     var ground: UIColor { UIColor(white: gray(1), alpha: 1) }
-    func gray(_ g: CGFloat) -> CGFloat {
-        switch self {
-        case .plain: g
-        case .turned: 0.95 - (g - 17 / 255) * 0.88 / (1 - 17 / 255)  // black lines become white, the paper that of the app
-        case .dimmed: g > 0.9 ? 0.8 : g
-        }
-    }
+    func gray(_ g: CGFloat) -> CGFloat { self == .dimmed && g > 0.9 ? 0.8 : g }
 }
-/// Text inside the frame of a drawing: black where the paper stays light.
-struct OnArt: ViewModifier {
-    @Environment(\.colorScheme) private var scheme
-    func body(content: Content) -> some View { content.environment(\.colorScheme, Art.mode == .turned ? scheme : .light) }
-}
+/// Text inside the frame of a drawing is black in the dark too.
+struct OnArt: ViewModifier { func body(content: Content) -> some View { content.environment(\.colorScheme, .light) } }
 
 struct CoreArt: View {
     let p: String
@@ -141,7 +131,7 @@ struct CoreArt: View {
     var tone = Theme.shared.tone
     @Environment(\.displayScale) private var scale
     @Environment(\.colorScheme) private var scheme
-    var body: some View { Image(uiImage: Drawing.core(p, side: side, scale: scale, tone: tone, look: scheme == .dark ? Art.mode : .plain)).resizable().interpolation(.high).frame(width: side, height: side) }
+    var body: some View { Image(uiImage: Drawing.core(p, side: side, scale: scale, tone: tone, look: scheme == .dark ? .dimmed : .plain)).resizable().interpolation(.high).frame(width: side, height: side) }
 }
 
 struct PictureView: View {
@@ -155,7 +145,7 @@ struct PictureView: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         let c = color ?? study.plus
-        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale, color: c, ground: c && learned ? tone : nil, look: scheme == .dark && !learned ? Art.mode : .plain))
+        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale, color: c, ground: c && learned ? tone : nil, look: scheme == .dark && !learned ? .dimmed : .plain))
             .resizable().interpolation(.high).frame(width: side, height: side)
         if learned && !c { i.colorMultiply(tone.ground) } else { i }
     }

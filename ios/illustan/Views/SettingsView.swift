@@ -27,7 +27,7 @@ struct SettingsView: View {
                 VStack(spacing: 0) {
                     if Account.on { Button { withAnimation(.snappy) { user = account.uid != nil } } label: { row("アカウント", name, soft: true) }.accessibilityIdentifier("account") }
                     Button { naming = true } label: { row("名前", hello) }.accessibilityIdentifier("name-row")
-                    Toggle("出題時に音声を再生", isOn: Binding(get: { study.s.sound }, set: { study.setSound($0); Haptic.pick.play() })).tint(Color.ink).frame(height: 56).line()
+                    Toggle("出題時に音声を再生", isOn: Binding(get: { study.s.sound }, set: { study.setSound($0); Haptic.pick.play() })).tint(Color.knob).frame(height: 56).line()
                     Button { plan = true } label: { row("1日の単語数", "\(study.perDay)語") }
                     Button { accent = true } label: { row("アクセントカラー", dot: true) }.accessibilityIdentifier("accent")
                     Menu {
@@ -39,8 +39,8 @@ struct SettingsView: View {
                     Link(destination: URL(string: site + "credits.html")!) { row("出典とライセンス") }
                     Button { erase = true } label: { row("学習の記録を削除") }.buttonStyle(Touch(feel: .warn))
                     #if CHECK || DEBUG
-                    if check { Toggle("広告を表示", isOn: Binding(get: { ads.test != false }, set: { ads.setTest($0); Haptic.pick.play() })).tint(Color.ink).frame(height: 56).line().accessibilityIdentifier("ads-on") }
-                    if check { Toggle("Plusを有効", isOn: Binding(get: { study.plus }, set: { store.setTest($0); Haptic.pick.play() })).tint(Color.ink).frame(height: 56).line().accessibilityIdentifier("plus-test") }
+                    if check { Toggle("広告を表示", isOn: Binding(get: { ads.test != false }, set: { ads.setTest($0); Haptic.pick.play() })).tint(Color.knob).frame(height: 56).line().accessibilityIdentifier("ads-on") }
+                    if check { Toggle("Plusを有効", isOn: Binding(get: { study.plus }, set: { store.setTest($0); Haptic.pick.play() })).tint(Color.knob).frame(height: 56).line().accessibilityIdentifier("plus-test") }
                     if check { Button { checking = true } label: { row("絵の確認", "\(Checks.shared.words.count + Checks.shared.cores.count)") }.accessibilityIdentifier("check") }
                     #endif
                     Text("TOEIC、TOEFL、TOEFL iBT は ETS の登録商標です。英検® は、公益財団法人 日本英語検定協会の登録商標です。IELTS は共同所有者（British Council、IDP IELTS、Cambridge University Press & Assessment）の登録商標です。このアプリは、これらの団体の承認や推奨を受けたものではありません。")

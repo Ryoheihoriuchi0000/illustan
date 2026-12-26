@@ -40,7 +40,7 @@ struct BooksView: View {
     private func tab(_ t: String, _ i: Int, _ now: Int) -> some View {
         Button { withAnimation(.snappy(duration: 0.25)) { page = i } } label: {
             Text(t).font(.system(size: 16, weight: .bold)).foregroundStyle(i == now ? Color.ink : Color.sub).frame(maxWidth: .infinity).frame(height: 44)
-                .overlay(alignment: .bottom) { if i == now { Rectangle().fill(Color.sun).frame(height: 4) } }.contentShape(Rectangle())
+                .overlay(alignment: .bottom) { if i == now { Rectangle().fill(Color.glow).frame(height: 4) } }.contentShape(Rectangle())
         }
         .buttonStyle(Touch(feel: .pick)).accessibilityAddTraits(i == now ? .isSelected : []).accessibilityIdentifier("books-\(i)")
     }
@@ -97,9 +97,6 @@ struct BigCover: View {
         let shape = UnevenRoundedRectangle(topLeadingRadius: 5, bottomLeadingRadius: 5, bottomTrailingRadius: 11, topTrailingRadius: 11), open = !count || current || ok > 0
         Color.level(book).opacity(open ? 1 : 0.45).background(Color.white)
             .aspectRatio(104 / 144, contentMode: .fit)
-            .overlay(alignment: .bottomTrailing) {
-                Text(verbatim: book.mark).font(.system(size: 78, weight: .black, design: .rounded)).foregroundStyle(.white.opacity(0.5)).padding(.trailing, 6).padding(.bottom, -12)
-            }
             .overlay(alignment: .leading) { Rectangle().fill(Color.ink).frame(width: 2).padding(.leading, 9) }
             .overlay {
                 VStack(spacing: 2) {
@@ -126,8 +123,6 @@ struct BigCover: View {
 }
 
 extension Book {
-    /// The large number in the corner: the grade of 英検, the level of the others.
-    var mark: String { exam == "英検" ? String(name.first(where: \.isNumber) ?? "1") : "\(Library.shared.level(self) + 1)" }
     /// What stands on the front. TOEFL has had a new scale since 2026, so the points of the old one (0–120, the table of ETS) stand under it.
     var lines: [String] {
         switch exam {
@@ -149,6 +144,8 @@ private struct Wheels: View {
     private static let steps = Array(stride(from: 5, through: 100, by: 5))
     private let row: CGFloat = 60
     private func time(_ n: Int) -> Int { (left + n - 1) / n }
+    /// Only days that one of the numbers of words really takes, so both wheels always tell the truth.
+    private var spans: [Int] { Set(Self.steps.map(time)).sorted() }
 
     var body: some View {
         let w = words ?? n, d = days ?? time(n)
@@ -170,7 +167,7 @@ private struct Wheels: View {
                                 }
                             }
                         }
-                        wheel(2, Array(time(100)...time(5)), $days, d, g.size.height) { x, _ in Text("\(x.formatted())日") }
+                        wheel(2, spans, $days, d, g.size.height) { x, _ in Text("\(x.formatted())日") }
                     }
                 }
             }
@@ -190,11 +187,11 @@ private struct Wheels: View {
         }
     }
     private func wheel<T: View>(_ side: Int, _ all: [Int], _ at: Binding<Int?>, _ now: Int, _ h: CGFloat, @ViewBuilder _ text: @escaping (Int, Int) -> T) -> some View {
-        let step = side == 1 ? 5 : 1
+        let here = all.firstIndex(of: now) ?? 0
         return ScrollView {
             LazyVStack(spacing: 0) {
-                ForEach(all, id: \.self) { x in
-                    let far = abs(x - now) / step
+                ForEach(Array(all.enumerated()), id: \.element) { i, x in
+                    let far = abs(i - here)
                     text(x, far).frame(maxWidth: .infinity)
                         .font(.system(size: far == 0 ? 28 : far == 1 ? 21 : 18, weight: far == 0 ? .heavy : .bold)).lineLimit(1).minimumScaleFactor(0.7)
                         .foregroundStyle(far == 0 ? Color.paper : far == 1 ? .hint : .far)
@@ -211,7 +208,6 @@ private struct Wheels: View {
             if p == .tracking || p == .interacting { hand = side }
             if p == .idle, hand == side {
                 hand = 0
-                if side == 2, days != time(n) { withAnimation(.snappy(duration: 0.2)) { days = time(n) } }  // the days this many words really take
             }
         }
     }

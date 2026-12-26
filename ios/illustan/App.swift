@@ -43,8 +43,8 @@ struct RootView: View {
             Tab("単語一覧", systemImage: "list.bullet", value: 1) { page(WordListView()) }
             Tab("記録", systemImage: "calendar", value: 2) { page(RecordView()) }
         }
-        .tint(Color.sun)
-        .onChange(of: Theme.shared.tone, initial: true) { TabLook.apply(Theme.shared.tone) }
+        .tint(Color.glow)
+        .onChange(of: Theme.shared.tone, initial: true) { TabLook.apply() }
         .onChange(of: tab) { Haptic.pick.play() }
         .onChange(of: look, initial: true) { (Look(rawValue: look) ?? .system).apply() }
         .background(Color.paper)

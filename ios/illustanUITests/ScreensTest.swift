@@ -25,7 +25,7 @@ class Screens: XCTestCase {
         let f = app.textFields["name"]
         XCTAssertTrue(f.waitForExistence(timeout: 20)); XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 20), "no keyboard for the name"); shot("00c-name-empty")
         XCTAssertFalse(app.buttons["name-set"].isEnabled)
-        app.typeText("ユイ"); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, ユイ"); shot("00d-name"); tap("name-set")
+        app.typeText("ユイ"); let typed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "Hii, ユイ"), object: app.staticTexts["hello"].firstMatch); XCTAssertEqual(XCTWaiter().wait(for: [typed], timeout: 20), .completed); shot("00d-name"); tap("name-set")
         XCTAssertTrue(app.buttons["name-set"].waitForNonExistence(timeout: 20)); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, ユイ"); shot("00e-after-name")
     }
 
@@ -39,6 +39,10 @@ class Screens: XCTestCase {
     func tab(_ i: Int) -> XCUIElement { app.buttons[["ホーム", "単語一覧", "記録", "コア"][i]].firstMatch }
     func tap(_ id: String, line: UInt = #line, before: () -> Void = {}) {
         let e = id.hasPrefix("tab-") ? tab(Int(id.suffix(1))!) : app.descendants(matching: .any)[id].firstMatch
+        if id.hasPrefix("book-"), !e.waitForExistence(timeout: 5) {  // the shelf only holds the books near the screen: from the top down
+            for _ in 0..<5 { app.swipeDown() }
+            for _ in 0..<8 where !(e.exists && e.isHittable) { app.swipeUp(velocity: .slow) }
+        }
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", line: line)
         before(); e.tap()
     }
@@ -398,12 +402,12 @@ final class ScreensTest: Screens {
         app.swipeDown(); app.swipeDown(); tap("book-toefl/4"); XCTAssertTrue(app.buttons["set"].waitForExistence(timeout: 10)); shot("q3-plan")
         // More words, fewer days: the right wheel goes the other way.
         tap("n-15"); sleep(1); XCTAssertTrue(n("d-132").isHittable); shot("q4-15")
-        tap("d-131"); sleep(1); tap("d-130"); sleep(2); shot("q5-days")
+        tap("d-198"); sleep(2); XCTAssertTrue(n("n-10").isHittable); shot("q5-days")
         tap("books-0"); shot("q6-back"); tap("book-toeic/500"); tap("n-10"); sleep(1); tap("set"); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 20))
     }
 
     /// Light, dark and what the iPhone is set to.
-    func testM_Look() throws {
+    func test1_Look() throws {  // before anything is bought
         open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         func look(_ t: String) { app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("look"); if t == "ダーク" { shot("r0-menu") }; app.buttons[t].firstMatch.tap(); sleep(1); shot("r1-settings-" + t); tap("close") }
         look("ダーク"); shot("r2-home"); tap("book"); shot("r3-books"); tap("books-1"); shot("r4-plan"); tap("back")

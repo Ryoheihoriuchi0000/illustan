@@ -10,6 +10,8 @@ extension Color {
     /// The accent color: yellow, or the one chosen with Plus. "onSun" is the text on it, "sunPaper" what lies behind a drawing.
     static var sun: Color { Theme.shared.tone.color }
     static var onSun: Color { Theme.shared.tone.text }
+    /// The accent color where nothing black stands on it: a dark one gets lighter in the dark.
+    static var glow: Color { let day = UIColor(sun), night = UIColor(sunPaper); return Color(UIColor { $0.userInterfaceStyle == .dark ? night : day }) }
     static var sunPaper: Color { Theme.shared.tone.ground }
     /// Behind words. In the dark the words are white, so it lets the page through.
     static var marker: Color { let t = Theme.shared.tone, day = UIColor(t.ground), night = UIColor(t.ground).withAlphaComponent(0.38); return Color(UIColor { $0.userInterfaceStyle == .dark ? night : day }) }
@@ -21,9 +23,9 @@ extension Color {
     }
     /// The circle on the right answer and the cross on a wrong one.
     static let right = Color(red: 230 / 255, green: 26 / 255, blue: 38 / 255), wrong = Color(red: 22 / 255, green: 104 / 255, blue: 232 / 255)
-    static let line = gray(0.87, 0.26), track = gray(0.9, 0.24), sub = gray(0.33, 0.72), hint = gray(0.45, 0.6), pale = gray(0.82, 0.36), off = gray(0.7, 0.3), far = gray(0.72, 0.4)
+    static let line = gray(0.87, 0.26), track = gray(0.9, 0.24), sub = gray(0.33, 0.72), hint = gray(0.45, 0.6), pale = gray(0.82, 0.36), off = gray(0.7, 0.3), far = gray(0.72, 0.4), knob = gray(17 / 255, 0.55)
     /// Behind a drawing.
-    static let art = Color(UIColor { $0.userInterfaceStyle == .dark ? Art.mode.ground : .white })
+    static let art = Color(UIColor { $0.userInterfaceStyle == .dark ? Art.dimmed.ground : .white })
 }
 
 struct Cross: Shape {
