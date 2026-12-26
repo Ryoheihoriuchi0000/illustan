@@ -254,7 +254,7 @@ struct PlusView: View {
             Spacer()
             Link("利用規約", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
             Spacer()
-            Link("プライバシーポリシー", destination: URL(string: "https://illustan.artemisapp.fyi/privacy/")!)
+            Link("プライバシーポリシー", destination: URL(string: "https://ryoheihoriuchi0000.github.io/roze-privacy.html")!)
         }
         .buttonStyle(Touch()).font(.system(size: 13)).underline().foregroundStyle(Color.sub).frame(minHeight: 32).padding(.horizontal, 12)
     }

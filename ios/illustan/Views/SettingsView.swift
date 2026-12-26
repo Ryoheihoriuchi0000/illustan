@@ -15,7 +15,7 @@ struct SettingsView: View {
     @Environment(Ads.self) private var ads
     #endif
     @Environment(PlusStore.self) private var store
-    private let site = "https://illustan.artemisapp.fyi/"
+    private let site = "https://ryoheihoriuchi0000.github.io/roze-"
 
     var body: some View {
         VStack(spacing: 0) {
@@ -27,9 +27,9 @@ struct SettingsView: View {
                     Button { plan = true } label: { row("1日の単語数", "\(study.perDay)語") }
                     Button { accent = true } label: { row("アクセントカラー", dot: true) }.accessibilityIdentifier("accent")
                     if study.plus { Button { manage = true } label: { row("Plusプラン", store.planName) }.disabled(!store.renews) }
-                    Link(destination: URL(string: site + "terms/")!) { row("利用規約") }
-                    Link(destination: URL(string: site + "privacy/")!) { row("プライバシーポリシー") }
-                    Link(destination: URL(string: site + "credits/")!) { row("出典とライセンス") }
+                    Link(destination: URL(string: site + "terms.html")!) { row("利用規約") }
+                    Link(destination: URL(string: site + "privacy.html")!) { row("プライバシーポリシー") }
+                    Link(destination: URL(string: site + "credits.html")!) { row("出典とライセンス") }
                     Button { erase = true } label: { row("学習の記録を削除") }.buttonStyle(Touch(feel: .warn))
                     #if CHECK || DEBUG
                     if check { Toggle("広告を表示", isOn: Binding(get: { ads.test != false }, set: { ads.setTest($0); Haptic.pick.play() })).tint(Color.ink).frame(height: 56).line().accessibilityIdentifier("ads-on") }

@@ -11,7 +11,7 @@ final class Pictures {
         #if DEBUG
         if let p = ProcessInfo.processInfo.environment["REMOTE"] { return URL(fileURLWithPath: p, isDirectory: true) }  // the test plays the website with a folder
         #endif
-        return URL(string: "https://illustan.artemisapp.fyi/app/1/")!
+        return URL(string: "https://ryoheihoriuchi0000.github.io/roze/1/")!
     }()
     private struct Index: Codable { var pics: [String: String]; var more: String? }
 
