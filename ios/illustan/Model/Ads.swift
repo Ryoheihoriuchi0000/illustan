@@ -6,7 +6,7 @@ import UIKit
 /// The strip at the bottom and the advertisement when the app is opened, both only without Plus.
 ///
 /// Order at the start: the app is in front -> the question about tracking -> the advertisement kit. Nothing is waited for before
-/// the question: not the purchases, not the network. If the app was not in front, the question comes the next time it is.
+/// the question: not the purchases, not the network, and not the switch on the website, which only decides whether anything is shown. If the app was not in front, the question comes the next time it is.
 @MainActor @Observable
 final class Ads: NSObject {
     enum Unit {
@@ -37,7 +37,13 @@ final class Ads: NSObject {
     private var early: Bool
     /// The switch in the settings of the builds for TestFlight. Always nil in the App Store. On: without the wait of the first day.
     private(set) var test: Bool?
-    private var off: Bool { test == false }
+    /// The website turns the advertisements on without an update of the app. Until then nobody sees one, and the page about Plus does not speak of them.
+    var on: Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["ADS"] != nil { return test ?? true }
+        #endif
+        return test ?? Pictures.shared.ads
+    }
     #if CHECK || DEBUG
     func setTest(_ on: Bool) {
         test = on; keep.set(on, forKey: "ads.test"); early = Self.isEarly
@@ -53,7 +59,7 @@ final class Ads: NSObject {
         test = keep.object(forKey: "ads.test") as? Bool
         #endif
         super.init()
-        if !study.plus, !early, !off, Self.answered { count(); cover = due }
+        if !study.plus, !early, on, Self.answered { count(); cover = due }
     }
 
     private static var answered: Bool { ATTrackingManager.trackingAuthorizationStatus != .notDetermined }
@@ -66,7 +72,7 @@ final class Ads: NSObject {
         #endif
         return Date.now.timeIntervalSince(UserDefaults.standard.object(forKey: "ads.first") as? Date ?? .now) < firstDay
     }
-    var canShow: Bool { started && !study.plus && !early && !off }
+    var canShow: Bool { started && !study.plus && !early && on }
 
     private var opens: Int { get { keep.integer(forKey: "ads.opens") } set { keep.set(newValue, forKey: "ads.opens") } }
     private func count() { opens = min(opens + 1, Self.every) }

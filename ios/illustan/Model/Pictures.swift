@@ -13,12 +13,14 @@ final class Pictures {
         #endif
         return URL(string: "https://ryoheihoriuchi0000.github.io/roze/1/")!
     }()
-    private struct Index: Codable { var pics: [String: String]; var more: String? }
+    private struct Index: Codable { var pics: [String: String]; var more: String?; var ads: Bool? }
 
     /// Word id -> hash of the newer drawing that is already on this device.
     private var newer: [String: String] = [:]
     /// The words under the drawings and the colors, when the website has newer ones.
     private var extra: (hash: String, all: [String: More])?
+    /// The switch for the advertisements ("ads" in the index of the website): off until the website says otherwise. The last answer is kept on this device.
+    private(set) var ads = false
     @ObservationIgnored private var lastCheck = Date.distantPast
     @ObservationIgnored private var busy = false
     private let dir: URL
@@ -63,6 +65,7 @@ final class Pictures {
 
     /// Keeps what the index lists, is not already in the app, and is here in full.
     private func use(_ i: Index) {
+        if ads != (i.ads ?? false) { ads = i.ads ?? false }
         var n: [String: String] = [:]
         for (id, h) in i.pics {
             guard let w = Library.shared.word(id), FileManager.default.fileExists(atPath: file(h).path), Self.hash(bundled(w)) != h else { continue }

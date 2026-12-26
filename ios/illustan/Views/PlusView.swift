@@ -5,6 +5,7 @@ import StoreKit
 struct PlusView: View {
     @Environment(Study.self) private var study
     @Environment(PlusStore.self) private var store
+    @Environment(Ads.self) private var ads
     @Environment(\.dismiss) private var dismiss
     @State private var step = 1
     @State private var pick = PlusStore.yearly
@@ -82,12 +83,11 @@ struct PlusView: View {
         colors
         Rectangle().fill(Color.line).frame(height: 2)
         accents
-        Rectangle().fill(Color.line).frame(height: 2)
-        HStack(alignment: .top, spacing: 16) {
-            Image(systemName: "rectangle.slash").font(.system(size: 24, weight: .bold)).frame(width: 40)
-            VStack(alignment: .leading, spacing: 2) {
+        if ads.on {
+            Rectangle().fill(Color.line).frame(height: 2)
+            HStack(spacing: 16) {
+                Image(systemName: "rectangle.slash").font(.system(size: 24, weight: .bold)).frame(width: 40)
                 Text("広告なし").font(.system(size: 18, weight: .bold))
-                Text("バナー広告と起動広告を非表示").font(.system(size: 15)).foregroundStyle(Color.sub)
             }
         }
         }
@@ -152,16 +152,18 @@ struct PlusView: View {
     }
 
     // MARK: 2
-    /// The seven lines of the table share the height that is left, so all of them are seen at once on the smallest iPhone too.
-    private var row: CGFloat { min(46, max(34, ((room - 14) / 7).rounded(.down))) }
+    /// The lines of the table (two more while there are advertisements) share the height that is left, so all of them are seen at once on the smallest iPhone too.
+    private var row: CGFloat { min(46, max(34, ((room - 14) / (ads.on ? 7 : 5)).rounded(.down))) }
     private var compare: some View {
         VStack(spacing: 0) {
             line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.onSun) }
             line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { cell("上限なし") { Image(systemName: "infinity").font(.system(size: 19, weight: .heavy)) } }
             line { Text("絵") } _: { cell("白黒", false) { drawing(false) } } _: { cell("カラー") { drawing(true) } }
             line { Text("アクセントカラー") } _: { cell("黄色", false) { dot(Tone.presets[0].hex) } } _: { cell("選べる") { HStack(spacing: -7) { ForEach([4, 1, 2], id: \.self) { dot(Tone.presets[$0].hex) } } } }
-            line { Text("バナー広告") } _: { cell("あり", false) { phone(0.26) } } _: { cell("なし") { phone(0) } }
-            line { Text("起動広告") } _: { cell("あり", false) { phone(1) } } _: { cell("なし") { phone(0) } }
+            if ads.on {
+                line { Text("バナー広告") } _: { cell("あり", false) { phone(0.26) } } _: { cell("なし") { phone(0) } }
+                line { Text("起動広告") } _: { cell("あり", false) { phone(1) } } _: { cell("なし") { phone(0) } }
+            }
             line { Text("復習と記録") } _: { ring(Color.sub) } _: { ring(Color.ink) }
         }
         .font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)

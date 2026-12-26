@@ -39,7 +39,7 @@ struct SettingsView: View {
                     Link(destination: URL(string: site + "credits.html")!) { row("出典とライセンス") }
                     Button { erase = true } label: { row("学習の記録を削除") }.buttonStyle(Touch(feel: .warn))
                     #if CHECK || DEBUG
-                    if check { Toggle("広告を表示", isOn: Binding(get: { ads.test != false }, set: { ads.setTest($0); Haptic.pick.play() })).tint(Color.knob).frame(height: 56).line().accessibilityIdentifier("ads-on") }
+                    if check { Toggle("広告を表示", isOn: Binding(get: { ads.on }, set: { ads.setTest($0); Haptic.pick.play() })).tint(Color.knob).frame(height: 56).line().accessibilityIdentifier("ads-on") }
                     if check { Toggle("Plusを有効", isOn: Binding(get: { study.plus }, set: { store.setTest($0); Haptic.pick.play() })).tint(Color.knob).frame(height: 56).line().accessibilityIdentifier("plus-test") }
                     if check { Button { checking = true } label: { row("絵の確認", "\(Checks.shared.words.count + Checks.shared.cores.count)") }.accessibilityIdentifier("check") }
                     #endif

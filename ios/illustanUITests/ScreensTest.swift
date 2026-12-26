@@ -301,7 +301,7 @@ final class ScreensTest: Screens {
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); sleep(5)
         XCTAssertFalse(strip.exists)
         // TestFlight has a switch for the advertisements; turned on, they are there on the first day too.
-        for on in [false, true, false] {  // it stays off for the tests after this one
+        for on in [true, false] {  // off until the website says otherwise, and it stays off for the tests after this one
             app.descendants(matching: .any)["設定"].firstMatch.tap()
             let s = app.switches["ads-on"].firstMatch
             XCTAssertTrue(s.waitForExistence(timeout: 20)); s.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
