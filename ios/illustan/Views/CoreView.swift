@@ -297,7 +297,7 @@ struct CoreQuizView: View {
             VStack(spacing: z * 0.02) {
                 CoreArt(p: c.p, side: z * 0.66)
                 Text(verbatim: c.w).font(.system(size: max(15, z * 0.11), weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
-                if answered { Text(c.ja).font(.system(size: max(13, z * 0.085), weight: right ? .heavy : .medium)).foregroundStyle(right ? Color.ink : Color.sub).lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 8) }
+                if answered { Text(c.ja).font(.system(size: max(13, z * 0.085), weight: right ? .heavy : .medium)).foregroundStyle(right ? Color.ink : Color.sub).lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 17) }
             }
             .frame(width: z, height: z).background(Color.white, in: RoundedRectangle(cornerRadius: 24))
             .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(Color.ink, lineWidth: 3) }
