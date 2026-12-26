@@ -24,7 +24,7 @@ h1{position:absolute;left:0;right:0;top:84px;font-size:166px;line-height:1.3;tex
 .pw{padding:20px 40px 46px;text-align:center}.pw h2{font:900 118px/1.1 Inter,'Noto Sans JP';letter-spacing:-3px}.pw p{font-size:66px;line-height:1.35}.pw p i{font-style:normal;font-weight:500}.pw h3{font-size:84px;line-height:1.3;font-weight:900}
 .pop{position:absolute;background:#fff;border:12px solid #111;border-radius:88px;box-shadow:0 40px 90px #0005;z-index:3;overflow:hidden}.pop img{display:block;width:100%}
 .side{font-family:'RocknRoll One';font-weight:400;position:absolute;writing-mode:vertical-rl;font-size:84px;line-height:1;z-index:4;white-space:nowrap;transform-origin:50% 0}
-.kp{padding:52px 64px 60px;width:1040px}.kp div{font-size:92px;line-height:1.1}.kp p{font-size:112px;line-height:1.2;margin-bottom:34px;white-space:nowrap}.kp p:last-child{margin:0}.kp i{font-style:normal;font-weight:500}
+.kp{padding:52px 64px 60px;width:1040px}.kp div{font-size:92px;line-height:1.1}.kp p{font-size:96px;line-height:1.2;margin-bottom:34px;white-space:nowrap}.kp p:last-child{margin:0}.kp i{font-style:normal;font-weight:500}
 .ex{padding:34px 54px;width:1010px}.ex div{display:flex;align-items:center;justify-content:space-between;padding:30px 0;border-bottom:6px solid #ddd;white-space:nowrap}.ex div:last-child{border:0}.ex b{font-size:88px;line-height:1.2}.ex span{font-size:62px;font-weight:700}`;
 const BG={w:'#ffffff',g:'#e9e9ea',y:'#ffd21f'};
 (async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:1320,height:2868}});
