@@ -11,7 +11,7 @@ struct HomeView: View {
         let t = study.today, left = study.newLeft.count, reviews = study.reviews, done = left == 0 && reviews.isEmpty
         VStack(spacing: 0) {
             HStack {
-                Text("illustan").font(.system(size: 23, weight: .heavy)).accessibilityAddTraits(.isHeader)
+                Text(AppInfo.name).font(.system(size: 23, weight: .heavy)).accessibilityAddTraits(.isHeader)
                 Spacer()
                 IconButton(name: "gearshape", label: "設定") { settings = true }.padding(.trailing, -10)
             }

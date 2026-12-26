@@ -163,7 +163,7 @@ private struct ShareCard: View {
         VStack(spacing: 26) {
             StreakHead()
             TodayPictures(ids: ids, size: CGSize(width: 342, height: ids.count > 10 ? 272 : ids.count > 5 ? 132 : 62))
-            Text("illustan").font(.system(size: 23, weight: .heavy))
+            Text(AppInfo.name).font(.system(size: 23, weight: .heavy))
         }
         .padding(24).frame(width: 390).background(Color.white).foregroundStyle(Color.ink)
     }

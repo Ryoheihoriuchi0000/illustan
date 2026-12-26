@@ -18,6 +18,9 @@ class Screens: XCTestCase {
         print("TRACKING", a.label, a.staticTexts.allElementsBoundByIndex.map(\.label), a.buttons.allElementsBoundByIndex.map(\.label))
         a.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(a.waitForNonExistence(timeout: 20))
+        // The comparison of the two kinds of pictures: once, and never again.
+        tap("intro-go") { self.shot("00b-intro") }
+        XCTAssertTrue(app.buttons["intro-go"].waitForNonExistence(timeout: 20)); shot("00c-after-intro")
     }
 
     func shot(_ n: String) {
@@ -28,10 +31,10 @@ class Screens: XCTestCase {
     }
     /// A button of Apple's tab bar. On the Duo it stands at the side and is no "tab bar" to the test.
     func tab(_ i: Int) -> XCUIElement { app.buttons[["ホーム", "単語一覧", "記録"][i]].firstMatch }
-    func tap(_ id: String, line: UInt = #line) {
+    func tap(_ id: String, line: UInt = #line, before: () -> Void = {}) {
         let e = id.hasPrefix("tab-") ? tab(Int(id.suffix(1))!) : app.descendants(matching: .any)[id].firstMatch
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", line: line)
-        e.tap()
+        before(); e.tap()
     }
 }
 

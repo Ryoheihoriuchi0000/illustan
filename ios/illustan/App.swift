@@ -25,6 +25,7 @@ struct RootView: View {
     @State private var one: Word?
     #endif
     @State private var tab = 0
+    @AppStorage("intro.seen") private var seen = false
     var body: some View {
         TabView(selection: $tab) {
             Tab("ホーム", systemImage: "house", value: 0) { page(HomeView()) }
@@ -35,10 +36,12 @@ struct RootView: View {
         .onChange(of: tab) { Haptic.pick.play() }
         .background(Color.white)
         .foregroundStyle(Color.ink)
+        .accessibilityHidden(!seen)
+        .overlay { if !seen { IntroView { withAnimation { seen = true } }.transition(.opacity) } }
         .dynamicTypeSize(.large)
         .overlay {
             if ads.cover {
-                Text("illustan").font(.system(size: 34, weight: .heavy)).foregroundStyle(Color.ink)
+                Text(AppInfo.name).font(.system(size: 34, weight: .heavy)).foregroundStyle(Color.ink)
                     .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.white.ignoresSafeArea())
             }
         }
