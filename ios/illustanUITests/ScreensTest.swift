@@ -293,16 +293,27 @@ final class ScreensTest: Screens {
     func testH_Core() throws {
         app.launchEnvironment["HOLD"] = "1"; open()
         func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+        // The row of groups moves sideways, so the one to tap may be outside the screen.
+        func group(_ i: Int) {
+            let g = app.buttons["core-group-\(i)"]; XCTAssertTrue(g.waitForExistence(timeout: 20))
+            let w = app.windows.firstMatch.frame, mid = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: w.width / 2, dy: g.frame.midY))
+            for _ in 0..<4 {
+                let d: CGFloat = g.frame.minX < 0 ? 140 : g.frame.maxX > w.width ? -140 : 0
+                if d == 0 { break }
+                mid.press(forDuration: 0.05, thenDragTo: mid.withOffset(CGVector(dx: d, dy: 0))); usleep(600_000)
+            }
+            tap("core-group-\(i)")
+        }
         tap("tab-3"); XCTAssertTrue(el("core-in").waitForExistence(timeout: 30)); shot("k1-prepositions")
         app.swipeUp(); shot("k1-prepositions-2")
-        for i in 1..<5 { tap("core-group-\(i)"); shot("k2-group-\(i)") }
-        tap("core-group-0"); tap("core-off"); XCTAssertTrue(el("item-get off").waitForExistence(timeout: 20)); shot("k3-off")
+        for i in 1..<5 { group(i); shot("k2-group-\(i)") }
+        group(0); tap("core-off"); XCTAssertTrue(el("item-get off").waitForExistence(timeout: 20)); shot("k3-off")
         tap("item-get off") ; XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("k3-get-off"); tap("close")
         app.swipeUp(); shot("k3-off-2")
         tap("core-back"); tap("core-through"); shot("k3-through"); tap("core-back")
-        tap("core-group-2"); tap("core-trans-"); shot("k4-trans"); tap("item-transport"); shot("k4-transport"); tap("close"); tap("core-back")
-        tap("core-group-1"); tap("core-however"); shot("k5-however"); tap("core-back")
-        tap("core-group-0"); tap("core-on"); tap("core-quiz")
+        group(2); tap("core-trans-"); shot("k4-trans"); tap("item-transport"); shot("k4-transport"); tap("close"); tap("core-back")
+        group(1); tap("core-however"); shot("k5-however"); tap("core-back")
+        group(0); tap("core-on"); tap("core-quiz")
         // Which drawing is asked for stands in the identifier of the sentence.
         var missed = false, n = 0
         while !app.buttons["core-end"].exists, n < 14 {
