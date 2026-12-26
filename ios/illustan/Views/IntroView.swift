@@ -63,5 +63,5 @@ struct IntroView: View {
 
 enum AppInfo {
     /// The name under the icon on the Home Screen.
-    static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "ロゼッタ"
+    static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "ロゼ"
 }
