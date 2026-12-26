@@ -2767,7 +2767,7 @@ hi 095a1644 2:ffd9b3
 hidden c17c7f38 0:b9c0cc,6:ffd9b3,12:b9c0cc
 high-school d5af3e02 0:fff0d6,2:ff6b5a,5:e5484d,10:4aa8ff,12:ffd9b3,17:ffb3c7
 high-tech de208f76 0:ffe9a8,2:ffe9a8,5:cfd8e6,11:cfd8e6,14:cfe8ff,18:cfe8ff,20:cfd8e6
-high 01f2e1a9 0:8fd6a0,2:eef6ff
+high 78daea16 2:ffd9b3
 highlight f948bdce 1:ffd95a
 highly a7475ae0 5:cfd8e6
 highway 1b4b821b 0:d9a066,3:ff6b5a,7:fff0d6,9:ff6b5a
