@@ -241,6 +241,21 @@ final class ScreensTest: Screens {
         shot("e4-home-again")
     }
 
+    /// "transaction" (a box and money change hands) must not stand beside a picture of two people shaking hands.
+    func testH_Near() {
+        app.launchEnvironment["DAYS"] = "20"; app.launchEnvironment["FIRST"] = "transaction"; open()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/730")
+        for i in 0..<4 {
+            tap("start"); XCTAssertEqual(word, "transaction")
+            let all = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'pic-'")).allElementsBoundByIndex.map { String($0.identifier.dropFirst(4)) }
+            print("CHOICES", all); shot("h\(i)-transaction")
+            XCTAssertEqual(Set(all).count, 4); XCTAssertTrue(all.contains("transaction"))
+            XCTAssertTrue(Set(all).isDisjoint(with: ["settle", "relation", "resolve", "compromise", "reach-an-agreement", "firmly", "negotiate", "negotiation", "reimburse", "purchaser"]), "\(all)")
+            tap("close"); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 20))
+        }
+        tap("book"); tap("book-toeic/500")
+    }
+
     /// The strip and the advertisement at the start, with Google's test units. Run before Plus is bought.
     func test0_Ads() throws {
         app.launchEnvironment["ADS"] = "1"; open()

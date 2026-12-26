@@ -23,6 +23,7 @@ struct Book: Decodable, Identifiable {
 final class Library {
     static let shared = Library()
     let words: [Word], books: [Book], pics: Data
+    private let near: Data
     /// Where a book stands in its exam: 0 is the easiest.
     func level(_ b: Book) -> Int { books.filter { $0.exam == b.exam }.firstIndex { $0.id == b.id } ?? 0 }
     let index: [String: Int], exams: [String], more: [String: More]
@@ -33,11 +34,22 @@ final class Library {
         let f = try! JSONDecoder().decode(File.self, from: Data(contentsOf: url("words", "json")))
         words = f.words; books = f.books
         pics = try! Data(contentsOf: url("pics", "txt"), options: .mappedIfSafe)
+        near = try! Data(contentsOf: url("near", "bin"), options: .mappedIfSafe)
         index = Dictionary(uniqueKeysWithValues: f.words.enumerated().map { ($1.id, $0) })
         more = (try? JSONDecoder().decode([String: More].self, from: Data(contentsOf: url("more", "json")))) ?? [:]
         var e: [String] = []
         for b in f.books where !e.contains(b.exam) { e.append(b.exam) }
         exams = e
+    }
+    /// The words that must not stand beside this one in a question: the meaning is close, or the drawing is taken for the same thing.
+    func confusing(_ i: Int) -> Set<Int> {
+        func start(_ k: Int) -> Int { (0..<4).reduce(0) { $0 | Int(near[near.startIndex + 4 * k + $1]) << (8 * $1) } + 4 * (words.count + 1) }
+        var all = Set<Int>(), last = -1, step = 0, shift = 0
+        for b in near[(near.startIndex + start(i)) ..< (near.startIndex + start(i + 1))] {
+            step |= Int(b & 127) << shift; shift += 7
+            if b < 128 { last += step; all.insert(last); step = 0; shift = 0 }
+        }
+        return all
     }
     func word(_ id: String) -> Word? { index[id].map { words[$0] } }
     func book(_ id: String) -> Book { books.first { $0.id == id } ?? books[0] }

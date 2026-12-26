@@ -33,6 +33,9 @@ final class Session: Identifiable {
             }
         }
         queue = q + reviewed; total = queue.count
+        #if DEBUG  // the test asks for this word first
+        if let f = ProcessInfo.processInfo.environment["FIRST"], Library.shared.word(f) != nil, !queue.isEmpty { queue[0] = f }
+        #endif
         prepare()
         #if DEBUG  // the picture on the App Store shows only drawings the owner has approved: "word,choice,choice,choice,choice"
         if let f = ProcessInfo.processInfo.environment["QUIZ"]?.split(separator: ",").map({ Library.shared.word(String($0)) }), f.count == 5, !f.contains(where: { $0 == nil }) {
@@ -46,15 +49,18 @@ final class Session: Identifiable {
         picked = nil; faded = []
         guard let w = word else { choices = []; return }
         form = switch study.stage(w.id) { case 1: .picture; case 2: .japanese; default: .example }
-        var o = [w], tries = 0
-        let pool = study.book.words
-        // Never offer a second picture that looks the same or means the same.
-        while o.count < 4, tries < 800 {
-            tries += 1
-            let c = Library.shared.words[pool.randomElement()!]
-            if form == .japanese, tries < 400, c.pos != w.pos { continue }  // the kind of word must not give it away
-            if !o.contains(where: { Pictures.shared.key($0) == Pictures.shared.key(c) || $0.w == c.w || !Self.meanings($0).isDisjoint(with: Self.meanings(c)) }) { o.append(c) }
+        var o = [w]
+        let l = Library.shared, near = l.index[w.id].map(l.confusing) ?? [], pool = study.book.words.shuffled()
+        // Never offer a word that can be taken for the right one, nor a second picture that looks the same or means the same.
+        func add(_ fits: (Int) -> Bool) {
+            for i in pool where o.count < 4 && fits(i) {
+                let c = l.words[i]
+                if !o.contains(where: { Pictures.shared.key($0) == Pictures.shared.key(c) || $0.w == c.w || !Self.meanings($0).isDisjoint(with: Self.meanings(c)) }) { o.append(c) }
+            }
         }
+        if form == .japanese { add { !near.contains($0) && l.words[$0].pos == w.pos } }  // the kind of word must not give it away
+        add { !near.contains($0) }
+        add { _ in true }
         choices = o.shuffled()
     }
     private static func meanings(_ w: Word) -> Set<Substring> { Set(w.ja.split(separator: "、")) }

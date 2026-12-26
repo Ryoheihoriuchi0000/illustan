@@ -24,4 +24,12 @@ const okn=new Set(rd('approved-notes.txt'));for(const i of rd('approved.txt').fi
 const all=Buffer.concat(parts),hash=o=>require('crypto').createHash('sha256').update(all.subarray(o.o,o.o+o.l)).digest('hex').slice(0,8);
 for(const f of['colors.txt','colors-hand.txt'])for(const l of rd(f)){const[i,h,c]=l.split(' ');const m=known(i);if(hash(words[at[i]])!=h)continue;m.c=m.c&&m.h==h?m.c+','+c:c;m.h=h}
 fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(OUT+'/more.json',JSON.stringify(more));fs.writeFileSync(OUT+'/pics.txt',Buffer.concat(parts));fs.writeFileSync(OUT+'/words.json',JSON.stringify({words,books}));
+// near.bin: for every word, the words that must not stand beside it in a question: the meaning is close, or the drawing is taken for the same thing.
+// data/near.json.gz { ids, near: [steps to the next higher word] } holds every pair once. Here each word gets its whole row: 7 bits a byte, steps from -1; rows start at the UInt32s at the front.
+{const f=JSON.parse(require('zlib').gunzipSync(fs.readFileSync(D+'near.json.gz'))),row=words.map(()=>[]);
+ f.near.forEach((st,i)=>{let j=i;for(const s of st){j+=s;const a=at[f.ids[i]],b=at[f.ids[j]];if(a!==undefined&&b!==undefined){row[a].push(b);row[b].push(a)}}});
+ const head=Buffer.alloc(4*(words.length+1)),body=[];row.forEach((r,i)=>{head.writeUInt32LE(body.length,4*i);let p=-1;for(const j of r.sort((a,b)=>a-b)){let s=j-p;p=j;while(s>127){body.push(s&127|128);s>>=7}body.push(s)}});head.writeUInt32LE(body.length,4*words.length);
+ const ask=(a,b)=>row[at[a]].includes(at[b]);if(!ask('transaction','settle')||!ask('settle','transaction')||ask('transaction','sign-a-contract'))throw Error('near');
+ const none=words.filter((w,i)=>!row[i].length);if(none.length)console.log('no near words yet: '+none.length+' '+none.slice(0,20).map(w=>w.id).join(' '));
+ fs.writeFileSync(OUT+'/near.bin',Buffer.concat([head,Buffer.from(body)]))}
 console.log(words.length+' words, '+parts.length+' pictures, '+books.map(b=>b.id+':'+b.words.length).join(' '));
