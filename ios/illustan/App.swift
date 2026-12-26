@@ -5,13 +5,21 @@ struct IllustanApp: App {
     @State private var study: Study
     @State private var store: PlusStore
     @State private var ads: Ads
+    @State private var account: Account
     init() {
         _ = Speech.shared
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["FRESH"] != nil {  // the test plays a new phone
+            try? FileManager.default.removeItem(at: Study.folder.appending(path: "progress.json"))
+            UserDefaults.standard.removeObject(forKey: "sync.owner")
+        }
+        #endif
         let s = Study()
+        _account = State(initialValue: Account(study: s))
         _study = State(initialValue: s); _store = State(initialValue: PlusStore(study: s)); _ads = State(initialValue: Ads(study: s))
     }
     var body: some Scene {
-        WindowGroup { RootView().environment(study).environment(store).environment(ads).preferredColorScheme(.light).tint(Color.ink) }
+        WindowGroup { RootView().environment(study).environment(store).environment(ads).environment(account).preferredColorScheme(.light).tint(Color.ink) }
     }
 }
 
@@ -64,7 +72,8 @@ struct RootView: View {
                 study.refreshDay()
                 Task { await store.refresh() }
                 Task { await Pictures.shared.refresh() }
-            } else { study.save() }
+                if Account.on { Sync.shared.back() }
+            } else { study.save(); if p == .background, Account.on { Sync.shared.leave() } }
         }
     }
     /// The accent color is for the chosen tab only, not for what is inside. The advertisement stands right above the tab bar, which stays where every iPhone has it.

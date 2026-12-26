@@ -7,6 +7,8 @@ struct SettingsView: View {
     @State private var accent = false
     @State private var erase = false
     @State private var manage = false
+    @State private var user: Bool?  // the page of the account: signed in or not
+    @Environment(Account.self) private var account
     #if CHECK || DEBUG
     @State private var check = false
     @State private var checking = false
@@ -20,6 +22,7 @@ struct SettingsView: View {
             PageHead(title: "設定") { EmptyView() } right: { IconButton(name: "xmark", label: "閉じる") { dismiss() }.padding(.trailing, -10).accessibilityIdentifier("close") }
             ScrollView {
                 VStack(spacing: 0) {
+                    if Account.on { Button { withAnimation(.snappy) { user = account.uid != nil } } label: { row("アカウント", name, soft: true) }.accessibilityIdentifier("account") }
                     Toggle("出題時に音声を再生", isOn: Binding(get: { study.s.sound }, set: { study.setSound($0); Haptic.pick.play() })).tint(Color.ink).frame(height: 56).line()
                     Button { plan = true } label: { row("1日の単語数", "\(study.perDay)語") }
                     Button { accent = true } label: { row("アクセントカラー", dot: true) }.accessibilityIdentifier("accent")
@@ -38,6 +41,8 @@ struct SettingsView: View {
                 .buttonStyle(Touch()).font(.system(size: 16, weight: .bold)).padding(.horizontal, 20).padding(.bottom, 24)
             }
         }
+        .accessibilityHidden(user != nil)
+        .overlay { if let user { AccountView(signedIn: user) { withAnimation(.snappy) { self.user = nil } }.transition(.move(edge: .trailing)).zIndex(1) } }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .fullScreenCover(isPresented: $plan) { PlanView() }
         .fullScreenCover(isPresented: $accent) { AccentView() }
@@ -49,14 +54,15 @@ struct SettingsView: View {
         .confirmationDialog("学習の記録を削除しますか？", isPresented: $erase, titleVisibility: .visible) {
             Button("削除", role: .destructive) { study.eraseAll(); Haptic.erase.play() }
             Button("キャンセル", role: .cancel) { Haptic.back.play() }
-        } message: { Text("覚えた単語、星、カレンダーの記録がすべて削除されます。元に戻せません。") }
+        } message: { Text("覚えた単語、星、カレンダーの記録がすべて削除されます。" + (account.uid == nil ? "" : "同じアカウントのほかの端末の記録も削除されます。") + "元に戻せません。") }
     }
-    private func row(_ t: String, _ v: String = "", dot: Bool = false) -> some View {
-        HStack { Text(t); Spacer(); Text(v); if dot { Circle().fill(Color.sun).overlay { Circle().strokeBorder(Color.ink, lineWidth: 2.5) }.frame(width: 26, height: 26).accessibilityLabel(Theme.shared.tone.name) }; Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)) }
+    private var name: String { account.uid == nil ? "未ログイン" : account.email ?? "Apple アカウント" }
+    private func row(_ t: String, _ v: String = "", dot: Bool = false, soft: Bool = false) -> some View {
+        HStack { Text(t); Spacer(minLength: 16); Text(v).fontWeight(soft ? .medium : .bold).foregroundStyle(soft ? Color.sub : Color.ink).lineLimit(1).truncationMode(.middle); if dot { Circle().fill(Color.sun).overlay { Circle().strokeBorder(Color.ink, lineWidth: 2.5) }.frame(width: 26, height: 26).accessibilityLabel(Theme.shared.tone.name) }; Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)) }
             .foregroundStyle(Color.ink).frame(height: 56).contentShape(Rectangle()).line()
     }
 }
 
-private extension View {
+extension View {
     func line() -> some View { overlay(alignment: .bottom) { Rectangle().fill(Color.line).frame(height: 2) } }
 }

@@ -15,6 +15,9 @@
 		11A000000000000000000004 /* illustan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = illustan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11A000000000000000000005 /* illustanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = illustanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11A00000000000000000001B /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 11A00000000000000000001C /* GoogleMobileAds */; };
+		11A00000000000000000001F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 11A000000000000000000021 /* FirebaseAuth */; };
+		11A000000000000000000020 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 11A000000000000000000022 /* FirebaseFirestore */; };
+		11A000000000000000000024 /* illustan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = illustan.entitlements; sourceTree = "<group>"; };
 		11A00000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		11A000000000000000000006 /* illustan */ = {isa = PBXFileSystemSynchronizedRootGroup; path = illustan; sourceTree = "<group>"; };
 		11A000000000000000000007 /* illustanUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = illustanUITests; sourceTree = "<group>"; };
@@ -24,6 +27,7 @@
 				11A000000000000000000006 /* illustan */,
 				11A000000000000000000007 /* illustanUITests */,
 				11A00000000000000000001E /* Info.plist */,
+				11A000000000000000000024 /* illustan.entitlements */,
 				11A000000000000000000009 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -49,6 +53,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				11A00000000000000000001B /* GoogleMobileAds in Frameworks */,
+				11A00000000000000000001F /* FirebaseAuth in Frameworks */,
+				11A000000000000000000020 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,6 +104,8 @@
 			name = illustan;
 			packageProductDependencies = (
 				11A00000000000000000001C /* GoogleMobileAds */,
+				11A000000000000000000021 /* FirebaseAuth */,
+				11A000000000000000000022 /* FirebaseFirestore */,
 			);
 			productName = illustan;
 			productReference = 11A000000000000000000004;
@@ -151,6 +159,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				11A00000000000000000001D /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 11A000000000000000000009 /* Products */;
@@ -215,6 +224,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
 				ENABLE_PREVIEWS = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = illustan.entitlements;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "ロゼ";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -236,6 +246,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
 				ENABLE_PREVIEWS = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = illustan.entitlements;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "ロゼ";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -303,6 +314,24 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 12.14.0;
 			};
+		};
+		11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.15.0;
+			};
+		};
+		11A000000000000000000021 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		11A000000000000000000022 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
 		};
 		11A00000000000000000001C /* GoogleMobileAds */ = {
 			isa = XCSwiftPackageProductDependency;

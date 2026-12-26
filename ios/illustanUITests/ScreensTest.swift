@@ -340,6 +340,52 @@ final class ScreensTest: Screens {
         sleep(1); XCTAssertEqual(rest.label, "残り 248"); tap("check-list"); shot("k9-fix"); tap("folder-ok"); shot("k9-ok")
     }
 
+    /// An account from its first day to its last, with a Firebase on this machine: made, seen on a new phone, wrong password, another person, deleted.
+    func testI_Account() throws {
+        XCTAssertNotNil(ProcessInfo.processInfo.environment["CLOUD"], "no Firebase on this machine")
+        let a = "a\(Int(Date.now.timeIntervalSince1970))@example.com", b = "b" + a.dropFirst()
+        app.launchEnvironment["CLOUD"] = "emulator"
+        func start(fresh: Bool = false) {
+            app.terminate(); app.launchEnvironment["FRESH"] = fresh ? "1" : nil; open()
+            XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); app.launchEnvironment["FRESH"] = nil
+        }
+        func settings() { app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["account"].waitForExistence(timeout: 20)) }
+        func enter(_ mail: String, _ password: String, new: Bool = false, _ name: String? = nil) {
+            tap("account"); if let name { shot(name) }
+            if new { tap("account-other"); if let name { shot(name + "-new") } }
+            tap("mail"); app.typeText(mail); tap("password"); app.typeText(password)
+            if let name { shot(name + "-typed") }
+            tap("account-go")
+        }
+        func signed(_ mail: String) { wait("not signed in") { app.buttons["account"].isHittable && app.buttons["account"].label.contains(mail) } }
+        func learned(_ n: Int) { wait("not \(n) words") { today.hasSuffix("覚えた \(n)") } }
+
+        start(fresh: true); tap("book"); tap("book-toeic/600"); learned(0)
+        tap("start"); for i in 0..<3 { tap("skip"); wait("no next") { app.staticTexts["count"].exists }; if i == 2 { usleep(800_000) } }; tap("close"); learned(3)
+        settings(); shot("s0-settings"); enter(a, "secret12", new: true, "s1"); signed(a); shot("s2-settings-in")
+        tap("account"); XCTAssertTrue(app.staticTexts["account-mail"].waitForExistence(timeout: 10)); shot("s3-account"); tap("account-back"); tap("close")
+        sleep(8)  // it goes up a few seconds after the change
+
+        // A new phone: empty, then everything is there, the book too.
+        start(fresh: true); tap("book"); tap("book-toeic/500"); learned(0); settings()
+        enter(a, "wrong-one", "s4"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); shot("s5-wrong"); tap("account-back")
+        enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); learned(3); shot("s6-new-phone")
+        tap("start"); tap("skip"); wait("no next") { app.staticTexts["count"].exists }; usleep(800_000); tap("close"); learned(4); sleep(8)
+
+        // Out: the record stays. Another person starts with nothing, and the first one gets everything back.
+        settings(); tap("account"); tap("sign-out"); shot("s7-out"); app.alerts.buttons["ログアウト"].firstMatch.tap()
+        wait("still signed in") { app.buttons["account"].isHittable && app.buttons["account"].label.contains("未ログイン") }; tap("close"); learned(4)
+        settings(); enter(b, "secret34", new: true); signed(b); tap("close"); tap("book"); tap("book-toeic/600"); learned(0)
+        settings(); tap("account"); tap("sign-out"); app.alerts.buttons["ログアウト"].firstMatch.tap(); wait("still signed in") { app.buttons["account"].isHittable }
+        enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); learned(4)
+
+        // Gone from the cloud, still on this phone. The account cannot be used any more.
+        settings(); tap("account"); tap("delete-account"); shot("s8-delete"); app.alerts.buttons["削除"].firstMatch.tap()
+        wait("not deleted") { app.buttons["account"].isHittable && app.buttons["account"].label.contains("未ログイン") }; shot("s9-deleted")
+        enter(a, "secret12"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); tap("account-back"); tap("close"); learned(4)
+        app.terminate(); app.launchEnvironment["CLOUD"] = nil
+    }
+
     /// The owner looks through the drawings: right, left, a tap; closing the note changes nothing; the three folders.
     func testF_Check() throws {
         // The same website as in testD: otherwise the words under "time" change between the two launches, and its card rightly comes back.

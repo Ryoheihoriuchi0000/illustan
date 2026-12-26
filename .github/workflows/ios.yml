@@ -1,5 +1,5 @@
 # iOS アプリ（ios/）のビルドの確認。コミット文に [check] がある push で動く。App Store Connect には送らない。
-# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけに、[core] なら「コア」タブの分だけにする。[store] も入れると、iPhone Pro はストア画像に使う画面だけを撮る（Duo は全部）。
+# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけに、[core] なら「コア」タブの分だけ、[account] ならアカウントの分だけにする。[store] も入れると、iPhone Pro はストア画像に使う画面だけを撮る（Duo は全部）。
 # 単語と絵は、公開中のサイト（gh-pages）から取り出して入れる。
 name: iOS build
 on:
@@ -20,7 +20,7 @@ jobs:
         run: |
           node -e '
           const T="illustanUITests/ScreensTest/",m=process.env.MSG||"",first=["test0_Ads","testA_Walk","testB_Many","testC_Long"].map(t=>T+t);
-          const one=m.includes("[icon]")?"testD_NewPicture":m.includes("[core]")?"testH_Core":"";
+          const one=m.includes("[icon]")?"testD_NewPicture":m.includes("[core]")?"testH_Core":m.includes("[account]")?"testI_Account":"";
           const parts=one?[["1","-only-testing:"+T+one]]:[["1",first.map(t=>"-only-testing:"+t).join(" ")],["2",["illustanUITests/StoreTest",...first].map(t=>"-skip-testing:"+t).join(" ")]];
           const phones=[["xcode-27","Duo"],["macos-26","Pro"],["macos-26","small"]];  // 折りたたみの Duo は Xcode 27 にしかない
           const store=m.includes("[store]")&&!one;
@@ -54,6 +54,16 @@ jobs:
           cp -a live remote; git -C live show HEAD:i/time.svg > remote/i/time.svg
           node -e 'const f=require("fs"),m=JSON.parse(f.readFileSync("ios/illustan/Data/more.json"));m.time.n="REMOTE＝OK";f.writeFileSync("more-new.json",JSON.stringify(m))'
           node ios/tools/serve.js remote more-new.json; echo "TEST_RUNNER_REMOTE=$PWD/remote/app/1" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        if: matrix.part == '2' || contains(matrix.only, 'testI_Account')
+        with: { distribution: temurin, java-version: 21 }
+      - name: アカウントの試験用に、この機械の中だけの Firebase を動かす（本物にはつながない）
+        if: matrix.part == '2' || contains(matrix.only, 'testI_Account')
+        run: |
+          cd ios/cloud; nohup npx -y firebase-tools@15 emulators:start --only auth,firestore --project demo-roze > "$RUNNER_TEMP/firebase.log" 2>&1 &
+          for _ in $(seq 60); do curl -s localhost:8080 > /dev/null && curl -s localhost:9099 > /dev/null && break; sleep 3; done
+          curl -sf localhost:9099 || { cat "$RUNNER_TEMP/firebase.log"; exit 1; }
+          echo "TEST_RUNNER_CLOUD=1" >> "$GITHUB_ENV"
       - name: 画面を順に開いて撮る
         env: { ONLY: "${{ matrix.only }}", PHONES: "${{ matrix.phone }}" }
         run: |

@@ -5,11 +5,15 @@ import Observation
 /// a wrong answer sends it back to the start.
 @Observable
 final class Study {
-    struct Mark: Codable { var step = 0, due = 0, ok = false, star = false, seen = false }
+    struct Mark: Codable {
+        var step = 0, due = 0, ok = false, star = false, seen = false
+        var at: Int?  // when it changed last; the newer one counts when two devices are put together
+    }
     struct Today: Codable {
         var day: Int; var ids: [String]; var done: [String] = []
         var stage: [String: Int]?  // right answers today of a new word that is not done yet
         var plus: Bool?  // chosen while Plus was on: this list stays whole until the day ends
+        var at: Int?  // when the user last did something with it; nil for a list the app has only made
     }
     struct Saved: Codable {
         var marks: [String: Mark] = [:]
@@ -20,6 +24,7 @@ final class Study {
         var sound = true
         var core: [String: Int]?  // right answers for the drawings of "コア"; three make it "覚えた"
         var accent: String?  // the color chosen with Plus; it stays here while Plus is off
+        var coreAt: [String: Int]?, setAt: Int?, erasedAt: Int?  // when a drawing of "コア" was answered, the settings were changed, the record was erased
     }
     static let rounds = 3  // right answers a new word needs on its first day
     static let freeLimit = 10  // new words a day without Plus, all books together
@@ -29,10 +34,13 @@ final class Study {
     private(set) var day: Int
     private(set) var plus = PlusStore.saved
     private let file: URL
+    /// Something the account has to know about has changed.
+    @ObservationIgnored var changed: () -> Void = {}
     private let lib = Library.shared
 
+    static let folder = URL.applicationSupportDirectory
     init() {
-        let dir = URL.applicationSupportDirectory
+        let dir = Self.folder
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         file = dir.appending(path: "progress.json")
         day = Self.now
@@ -46,7 +54,9 @@ final class Study {
         prepareToday(); paint()
     }
 
-    func save() { if let d = try? JSONEncoder().encode(s) { try? d.write(to: file, options: .atomic) } }
+    func save() { if let d = try? JSONEncoder().encode(s) { try? d.write(to: file, options: .atomic) }; changed() }
+    static var stamp: Int { Int(Date.now.timeIntervalSinceReferenceDate * 1000) }
+    private func put(_ id: String, _ m: Mark) { var m = m; m.at = Self.stamp; s.marks[id] = m }
 
     // MARK: days
     private static let first = DateComponents(year: 2001, month: 1, day: 1)
@@ -77,8 +87,8 @@ final class Study {
 
     // MARK: book and today's words
     var book: Book { lib.book(s.book) }
-    func setBook(_ id: String) { s.book = id; prepareToday(); save() }
-    func setPerDay(_ n: Int) { s.perDay = n; prepareToday(resize: true); save() }
+    func setBook(_ id: String) { s.book = id; s.setAt = Self.stamp; prepareToday(); save() }
+    func setPerDay(_ n: Int) { s.perDay = n; s.setAt = Self.stamp; prepareToday(resize: true); let book = s.book; s.today[book]?.at = Self.stamp; save() }
     /// What counts today. The number the user chose stays in the file, and comes back with Plus.
     var perDay: Int { plus ? s.perDay : min(s.perDay, Self.freeLimit) }
     /// Plus was bought, or ended on the day "ended".
@@ -91,9 +101,9 @@ final class Study {
         }
         paint(); save()
     }
-    func setAccent(_ hex: String) { s.accent = hex; paint(); save() }
+    func setAccent(_ hex: String) { s.accent = hex; s.setAt = Self.stamp; paint(); save() }
     private func paint() { let t = Tone(plus ? s.accent ?? Tone.first : Tone.first); if Theme.shared.tone != t { Theme.shared.tone = t } }
-    func setSound(_ on: Bool) { s.sound = on; save() }
+    func setSound(_ on: Bool) { s.sound = on; s.setAt = Self.stamp; save() }
 
     func mark(_ id: String) -> Mark { s.marks[id] ?? Mark() }
     func isOK(_ id: String) -> Bool { s.marks[id]?.ok ?? false }
@@ -153,6 +163,7 @@ final class Study {
         guard var t = s.today[s.book], !needsPlus else { return }
         if plus { t.plus = true }
         t.ids += fresh(plus ? s.perDay : min(perDay, Self.freeLimit - met), except: Set(t.ids))
+        t.at = Self.stamp
         s.today[s.book] = t; save()
     }
     var hasMore: Bool { !fresh(1, except: Set(today.ids)).isEmpty }
@@ -172,6 +183,7 @@ final class Study {
             stages[id] = n + 1
             let book = s.book
             s.today[book]?.stage = stages
+            s.today[book]?.at = Self.stamp
             m.due = day
         } else if right {
             m.ok = true
@@ -179,14 +191,14 @@ final class Study {
             m.due = day + Self.gaps[min(m.step, Self.gaps.count) - 1]
             finishToday(id)
         } else { m.ok = false; m.step = 0; m.due = day }
-        s.marks[id] = m
+        put(id, m)
         touchDay(); save()
     }
     /// "習得済み": the word is learned and does not come back.
     func skip(_ id: String) {
         var m = mark(id)
         m.seen = true; m.ok = true; m.step = Self.over
-        s.marks[id] = m
+        put(id, m)
         finishToday(id); touchDay(); save()
     }
     // MARK: "コア"
@@ -195,18 +207,37 @@ final class Study {
     func answerCore(_ w: String, right: Bool, firstTry: Bool) {
         var c = s.core ?? [:]
         if !right { c[w] = 0 } else if firstTry { c[w] = min((c[w] ?? 0) + 1, Self.rounds) }
-        s.core = c; touchDay(); save()
+        s.core = c
+        var at = s.coreAt ?? [:]
+        at[w] = Self.stamp
+        s.coreAt = at; touchDay(); save()
     }
-    func toggleStar(_ id: String) { var m = mark(id); m.star.toggle(); s.marks[id] = m; save() }
+    func toggleStar(_ id: String) { var m = mark(id); m.star.toggle(); put(id, m); save() }
     func toggleOK(_ id: String) {
         var m = mark(id)
         if m.ok { m.ok = false; m.step = 0; m.due = day } else { m.ok = true; m.step = Self.over; finishToday(id) }
         m.seen = true
-        s.marks[id] = m; save()
+        put(id, m); save()
     }
     private func finishToday(_ id: String) {
-        for (k, var t) in s.today where t.ids.contains(id) && !t.done.contains(id) { t.done.append(id); s.today[k] = t }
+        for (k, var t) in s.today where t.ids.contains(id) && !t.done.contains(id) { t.done.append(id); t.at = Self.stamp; s.today[k] = t }
     }
+    // MARK: the account
+    /// Takes in what another device has done. The words of today are looked at again, as some of them may be learned now.
+    func take(_ v: Saved) {
+        s = v
+        if var t = s.today[s.book], t.day == day {
+            // A word that was learned on the other device is not new here.
+            t.ids = t.ids.filter { id in t.done.contains(id) || t.stage?[id] != nil || !(s.marks[id]?.seen ?? false) || s.marks[id]?.step == 0 }
+            if t.ids.count < perDay, plus || met < Self.freeLimit { t.ids += fresh(min(perDay - t.ids.count, plus ? .max : Self.freeLimit - met), except: Set(t.ids)) }
+            s.today[s.book] = t
+        }
+        prepareToday(); paint()
+        if let d = try? JSONEncoder().encode(s) { try? d.write(to: file, options: .atomic) }
+    }
+    /// Another person's account: what is on the device belongs to the one before.
+    func empty() { let keep = s; s = Saved(); s.sound = keep.sound; prepareToday(); paint(); save() }
+
     private func touchDay() { if !s.days.contains(day) { s.days.append(day) } }
-    func eraseAll() { let keep = s; s = Saved(); s.book = keep.book; s.perDay = keep.perDay; s.sound = keep.sound; s.accent = keep.accent; prepareToday(); save() }
+    func eraseAll() { let keep = s; s = Saved(); s.book = keep.book; s.perDay = keep.perDay; s.sound = keep.sound; s.accent = keep.accent; s.setAt = keep.setAt; s.erasedAt = Self.stamp; prepareToday(); save() }
 }
