@@ -185,9 +185,10 @@ final class ScreensTest: Screens {
         shot("23-after-home")
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icon = board.icons["illustan"].firstMatch
         XCTAssertTrue(icon.waitForExistence(timeout: 20))
-        func there() -> Bool { for _ in 0..<8 { if icon.isHittable { return true }; usleep(500_000) }; return false }  // the page may still be moving
+        // Where the icon is, not whether it can be tapped: the simulator of the Duo says no to that even with the icon in full view.
+        func there() -> Bool { for _ in 0..<8 { if !icon.frame.isEmpty, board.frame.contains(icon.frame) { return true }; usleep(500_000) }; return false }  // the page may still be moving
         for _ in 0..<4 where !there() { board.swipeLeft() }
-        XCTAssertTrue(icon.isHittable); shot("23-icon")
+        XCTAssertTrue(there(), "the icon is at \(icon.frame) of \(board.frame)"); shot("23-icon")
     }
 
     @MainActor func testB_Many() async throws {
