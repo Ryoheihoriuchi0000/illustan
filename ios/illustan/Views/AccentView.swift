@@ -7,7 +7,6 @@ struct AccentView: View {
     @State private var pick = Theme.shared.tone
     @State private var own = Tone("FFFFFF")  // the color from Apple's picker
     @State private var hasOwn = false
-    @State private var picking = false
     @State private var buy = false
 
     var body: some View {
@@ -24,7 +23,7 @@ struct AccentView: View {
                         }
                         cell("自分で選ぶ", on: hasOwn && pick == own, lock: true) {
                             if hasOwn { Circle().fill(own.color) } else { Wheel() }
-                        } mark: { hasOwn ? own.text : .ink } go: { picking = true }
+                        } mark: { hasOwn ? own.text : .ink } go: { Palette.shared.open(pick) { own = $0; hasOwn = true; pick = $0 } }
                             .accessibilityIdentifier("tone-own")
                     }
                 }
@@ -38,9 +37,6 @@ struct AccentView: View {
         }
         .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onAppear { if !Tone.presets.contains(where: { $0.hex == pick.hex }) { own = pick; hasOwn = true } }
-        .sheet(isPresented: $picking) {
-            Palette(start: pick) { own = $0; hasOwn = true; pick = $0 } close: { picking = false }.ignoresSafeArea().presentationDetents([.medium, .large])
-        }
         .fullScreenCover(isPresented: $buy, onDismiss: { if study.plus { study.setAccent(pick.hex); dismiss() } }) { PlusView() }
     }
 
@@ -89,19 +85,19 @@ struct ToneSample: View {
 }
 
 /// Apple's own color picker.
-private struct Palette: UIViewControllerRepresentable {
-    let start: Tone, picked: (Tone) -> Void, close: () -> Void
-    func makeCoordinator() -> Coordinator { Coordinator(picked, close) }
-    func makeUIViewController(context: Context) -> UIColorPickerViewController {
+@MainActor private final class Palette: NSObject, UIColorPickerViewControllerDelegate {
+    static let shared = Palette()
+    private var picked: ((Tone) -> Void)?
+    /// Opened by UIKit itself: inside a SwiftUI sheet the palette has no size and nothing is seen.
+    func open(_ start: Tone, _ picked: @escaping (Tone) -> Void) {
+        guard var top = Ads.root else { return }
+        while let next = top.presentedViewController, !next.isBeingDismissed { top = next }
+        guard !(top is UIColorPickerViewController) else { return }
+        self.picked = picked
         let v = UIColorPickerViewController()
-        v.supportsAlpha = false; v.selectedColor = UIColor(start.color); v.title = "アクセントカラー"; v.delegate = context.coordinator
-        return v
+        v.supportsAlpha = false; v.selectedColor = UIColor(start.color); v.title = "アクセントカラー"; v.delegate = self
+        v.sheetPresentationController?.detents = [.medium(), .large()]
+        top.present(v, animated: true)
     }
-    func updateUIViewController(_ v: UIColorPickerViewController, context: Context) {}
-    final class Coordinator: NSObject, UIColorPickerViewControllerDelegate {
-        let picked: (Tone) -> Void, close: () -> Void
-        init(_ p: @escaping (Tone) -> Void, _ c: @escaping () -> Void) { picked = p; close = c }
-        func colorPickerViewController(_ v: UIColorPickerViewController, didSelect c: UIColor, continuously: Bool) { picked(Tone(c)) }
-        func colorPickerViewControllerDidFinish(_ v: UIColorPickerViewController) { close() }
-    }
+    func colorPickerViewController(_ v: UIColorPickerViewController, didSelect c: UIColor, continuously: Bool) { picked?(Tone(c)) }
 }
