@@ -345,11 +345,14 @@ final class ScreensTest: Screens {
         XCTAssertNotNil(ProcessInfo.processInfo.environment["CLOUD"], "no Firebase on this machine")
         let a = "a\(Int(Date.now.timeIntervalSince1970))@example.com", b = "b" + a.dropFirst()
         app.launchEnvironment["CLOUD"] = "emulator"
-        // Once the keyboard was there, XCTest calls everything "not hittable" (an empty window of the keyboard stays). A finger on the place shows whether it can really be pressed.
+        // iOS asks "Save Password?" over the app, a moment after the page with the password has closed. It is not in the recordings, and nothing below it can be pressed.
+        let notNow = app.buttons.matching(NSPredicate(format: "label IN %@", ["Not Now", "今はしない"])).firstMatch
+        func answer(within s: TimeInterval) { if notNow.waitForExistence(timeout: s) { notNow.tap(); XCTAssertTrue(notNow.waitForNonExistence(timeout: 10), "the question about the password stays") } }
         func tap(_ id: String) {
             let e = app.descendants(matching: .any)[id].firstMatch
             XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)")
-            if e.isHittable { e.tap() } else { e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+            if !e.isHittable { answer(within: 5) }
+            e.tap()
         }
         func start(fresh: Bool = false) {
             app.terminate(); app.launchEnvironment["FRESH"] = fresh ? "1" : nil; open()
@@ -366,7 +369,7 @@ final class ScreensTest: Screens {
         /// The row in the settings, once the page of the account is gone. What it says is printed if it is something else.
         func signed(_ mail: String) {
             let row = app.buttons["account"], back = app.buttons["account-back"]
-            for _ in 0..<60 { if !back.exists, row.exists, row.label.contains(mail) { return }; usleep(500_000) }
+            for _ in 0..<60 { if !back.exists, row.exists, row.label.contains(mail) { if mail != "未ログイン" { answer(within: 6) }; return }; usleep(500_000) }
             print("ROW", row.exists ? row.label : "-", "| hittable", row.isHittable, "| page", back.exists, "\n", app.debugDescription)
             XCTFail("the row of the account does not say \(mail)")
         }
@@ -380,7 +383,7 @@ final class ScreensTest: Screens {
 
         // A new phone: empty, then everything is there, the book too.
         start(fresh: true); tap("book"); tap("book-toeic/500"); learned(0); settings()
-        enter(a, "wrong-one", "s4"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); shot("s5-wrong"); tap("account-back")
+        enter(a, "wrong-one", "s4"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); shot("s5-wrong"); tap("account-back"); answer(within: 6)
         enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); learned(3); shot("s6-new-phone")
         tap("start"); tap("skip"); wait("no next") { app.staticTexts["count"].exists }; usleep(800_000); tap("close"); learned(4); sleep(8)
 
@@ -394,7 +397,7 @@ final class ScreensTest: Screens {
         // Gone from the cloud, still on this phone. The account cannot be used any more.
         settings(); tap("account"); tap("delete-account"); shot("s8-delete"); app.alerts.buttons["削除"].firstMatch.tap()
         signed("未ログイン"); shot("s9-deleted")
-        enter(a, "secret12"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); tap("account-back"); tap("close"); learned(4)
+        enter(a, "secret12"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); tap("account-back"); answer(within: 6); tap("close"); learned(4)
         app.terminate(); app.launchEnvironment["CLOUD"] = nil
     }
 
