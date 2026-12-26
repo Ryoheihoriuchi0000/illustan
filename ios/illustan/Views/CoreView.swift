@@ -25,7 +25,7 @@ struct CoreListView: View {
                     }
                     .padding(.horizontal, 20)
                 }
-                .scrollIndicators(.hidden).frame(height: 38)
+                .scrollIndicators(.hidden).frame(height: 38).clipped()  // without this the row runs on under the clock at the side of the folding phone
             }
             ScrollView {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -66,7 +66,7 @@ struct CoreTile<P: View>: View {
                 }
                 .padding(.bottom, 2)
             title.font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
-            Text(under).font(.system(size: 12, weight: .bold)).foregroundStyle(Color.sub).lineLimit(2).minimumScaleFactor(0.85)
+            Text(verbatim: phrased(under)).accessibilityLabel(under).font(.system(size: 12, weight: .bold)).foregroundStyle(Color.sub).lineLimit(2).minimumScaleFactor(0.85)
         }
         .multilineTextAlignment(.center).contentShape(Rectangle())
         .accessibilityElement(children: .combine).accessibilityValue(done ? "覚えた" : "")
@@ -294,7 +294,7 @@ struct CoreQuizView: View {
             }
             .frame(width: z, height: z).background(Color.white, in: RoundedRectangle(cornerRadius: 24))
             .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(ring && !on ? Color(white: 0.8) : Color.ink, lineWidth: 3) }
-            .overlay(alignment: .top) { if on { Circle().stroke(Color(red: 0.9, green: 0.1, blue: 0.15).opacity(0.6), lineWidth: z * 0.06).frame(width: z * 0.7, height: z * 0.7).padding(.top, z * 0.06) } }
+            .overlay(alignment: .top) { if on { Circle().stroke(Color(red: 0.9, green: 0.1, blue: 0.15).opacity(0.6), lineWidth: z * 0.06).frame(width: z * 0.62, height: z * 0.62).padding(.top, z * 0.11) } }
             .contentShape(Rectangle())
         }
         .buttonStyle(Touch(feel: nil)).accessibilityLabel("\(c.w)、\(c.ja)").accessibilityIdentifier("pick-\(c.w)")

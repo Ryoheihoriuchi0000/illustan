@@ -154,3 +154,18 @@ struct IconButton: View {
         .buttonStyle(Touch(feel: feel ?? (label == "閉じる" || label == "戻る" ? .back : .tap))).accessibilityLabel(label)
     }
 }
+
+/// Japanese under a small picture: a second line starts at the next phrase, never inside a word (U+2060 holds the letters together).
+func phrased(_ s: String) -> String {
+    let c = Array(s)
+    var o = "", inside = false
+    for i in c.indices {
+        o.append(c[i])
+        if c[i] == "（" { inside = true } else if c[i] == "）" { inside = false }
+        guard i + 1 < c.count else { break }
+        let head = String(c[...i]), rest = c.count - i - 1
+        let end = "）、をに".contains(c[i]) || head.hasSuffix("から") || head.hasSuffix("ければ")
+        if inside || i < 2 || rest < 2 || !end || "）、も".contains(c[i + 1]) { o.append("\u{2060}") }
+    }
+    return o
+}
