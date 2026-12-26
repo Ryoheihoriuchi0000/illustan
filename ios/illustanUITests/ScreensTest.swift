@@ -25,8 +25,8 @@ class Screens: XCTestCase {
         a.name = n; a.lifetime = .keepAlways
         add(a)
     }
-    /// A button of Apple's tab bar.
-    func tab(_ i: Int) -> XCUIElement { app.tabBars.buttons[["ホーム", "単語一覧", "記録"][i]].firstMatch }
+    /// A button of Apple's tab bar. On the Duo it stands at the side and is no "tab bar" to the test.
+    func tab(_ i: Int) -> XCUIElement { app.buttons[["ホーム", "単語一覧", "記録"][i]].firstMatch }
     func tap(_ id: String, line: UInt = #line) {
         let e = id.hasPrefix("tab-") ? tab(Int(id.suffix(1))!) : app.descendants(matching: .any)[id].firstMatch
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", line: line)

@@ -166,7 +166,11 @@ final class Study {
         var m = mark(id)
         m.seen = true
         if right, let n = stage(id), n + 1 < Self.rounds {
-            s.today[s.book]?.stage = (s.today[s.book]?.stage ?? [:]).merging([id: n + 1]) { $1 }
+            // Read first, then write: reading "s" while a part of it is being changed stops the app.
+            var stages = s.today[s.book]?.stage ?? [:]
+            stages[id] = n + 1
+            let book = s.book
+            s.today[book]?.stage = stages
             m.due = day
         } else if right {
             m.ok = true
