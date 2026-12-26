@@ -382,7 +382,7 @@ final class ScreensTest: Screens {
     }
 
     /// The name is there after a restart, can be changed in the settings, and a long one stays in its line.
-    func testK_Name() throws {
+    func test2_Name() throws {  // before anything is bought
         open(); app.terminate(); open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0")
         XCTAssertTrue(app.staticTexts["hello"].firstMatch.label.hasPrefix("Hii, ")); XCTAssertFalse(app.textFields["name"].exists)
