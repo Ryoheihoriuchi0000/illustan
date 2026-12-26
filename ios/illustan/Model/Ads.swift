@@ -37,7 +37,7 @@ final class Ads: NSObject {
     private var early: Bool
     /// The switch in the settings of the builds for TestFlight. Always nil in the App Store. On: without the wait of the first day.
     private(set) var test: Bool?
-    /// The website turns the advertisements on without an update of the app. Until then nobody sees one, and the page about Plus does not speak of them.
+    /// The website can turn the advertisements off without an update of the app. Then the page about Plus does not speak of them either.
     var on: Bool {
         #if DEBUG
         if ProcessInfo.processInfo.environment["ADS"] != nil { return test ?? true }

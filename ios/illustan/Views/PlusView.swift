@@ -85,9 +85,12 @@ struct PlusView: View {
         accents
         if ads.on {
             Rectangle().fill(Color.line).frame(height: 2)
-            HStack(spacing: 16) {
+            HStack(alignment: .top, spacing: 16) {
                 Image(systemName: "rectangle.slash").font(.system(size: 24, weight: .bold)).frame(width: 40)
-                Text("広告なし").font(.system(size: 18, weight: .bold))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("広告なし").font(.system(size: 18, weight: .bold))
+                    Text("バナー広告と起動広告を非表示").font(.system(size: 15)).foregroundStyle(Color.sub)
+                }
             }
         }
         }

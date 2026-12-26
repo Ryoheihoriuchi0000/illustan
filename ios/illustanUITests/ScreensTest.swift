@@ -289,7 +289,11 @@ final class ScreensTest: Screens {
         // The strip stands above the tab bar (on the Duo the tabs are at the side). Its white ground goes on behind the bar, so its upper edge is measured.
         let bar = app.tabBars.firstMatch
         if bar.exists { print("STRIP", strip.frame, "BAR", bar.frame); XCTAssertLessThanOrEqual(strip.frame.minY + 50, bar.frame.minY + 1) }
-        tap("tab-1"); shot("ad2-list"); tap("tab-2"); shot("ad3-record"); tap("tab-0")
+        tap("tab-1"); shot("ad2-list"); tap("tab-2"); shot("ad3-record")
+        // The button of the questions in コア ends above the strip, and the questions themselves have no strip.
+        tap("tab-3"); XCTAssertTrue(app.buttons["core-quiz-all"].waitForExistence(timeout: 20)); sleep(2); shot("ad3-core")
+        print("QUIZ", app.buttons["core-quiz-all"].frame, "STRIP", strip.frame); XCTAssertLessThanOrEqual(app.buttons["core-quiz-all"].frame.maxY, strip.frame.minY)
+        tap("core-on"); sleep(1); shot("ad3-core-on"); tap("core-back"); tap("core-quiz-all"); XCTAssertTrue(app.buttons["core-close"].waitForExistence(timeout: 20)); sleep(1); shot("ad3-core-quiz"); app.buttons["core-close"].firstMatch.tap(); tap("tab-0")
         // The third time the app is opened: it is started again twice.
         for i in 0..<3 { app.terminate(); app.launch(); sleep(i == 2 ? 25 : 8); shot("ad4-open-\(i)") }
         print("OPENAD home hidden:", !app.buttons["start"].isHittable)
@@ -301,7 +305,7 @@ final class ScreensTest: Screens {
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); sleep(5)
         XCTAssertFalse(strip.exists)
         // TestFlight has a switch for the advertisements; turned on, they are there on the first day too.
-        for on in [true, false] {  // off until the website says otherwise, and it stays off for the tests after this one
+        for on in [false, true, false] {  // it stays off for the tests after this one
             app.descendants(matching: .any)["設定"].firstMatch.tap()
             let s = app.switches["ads-on"].firstMatch
             XCTAssertTrue(s.waitForExistence(timeout: 20)); s.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
