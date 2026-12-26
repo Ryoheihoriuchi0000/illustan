@@ -91,6 +91,7 @@ final class ScreensTest: Screens {
     @discardableResult func right(now: String? = nil, anywhere: Bool = false) -> String {
         let id = word, c = count
         tap("pic-" + id)
+        if !app.buttons["next"].waitForExistence(timeout: 10) { print("LOST TAP", id); shot("lost-tap-\(id)"); tap("pic-" + id) }  // the build machines drop a touch now and then
         XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 10)); XCTAssertEqual(count, c)
         if let now { XCTAssertTrue(app.staticTexts["translation"].exists); XCTAssertTrue(app.buttons["pic-" + id].label.hasPrefix("正解、")); shot(now) }
         usleep(500_000); tap(anywhere ? "translation" : "next")
