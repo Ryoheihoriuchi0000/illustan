@@ -280,7 +280,7 @@ struct CoreQuizView: View {
             GeometryReader { g in
                 let h = g.size.height, wide = g.size.width > h * 1.3
                 let z = wide ? min(210, (g.size.width - 28) / 3, h) : min(200, (h - 28) / 3)
-                let all = wide ? z : 3 * z + 28, room = h - 58, k = answered ? min(1, room / all) : 1, mid = answered ? min(h / 2, room - all * k / 2) : h / 2
+                let all = wide ? z : 3 * z + 28, room = h - 64, k = answered ? min(1, room / all) : 1, mid = answered ? min(h / 2, room - all * k / 2) : h / 2
                 let l = wide ? AnyLayout(HStackLayout(spacing: 14)) : AnyLayout(VStackLayout(spacing: 14))
                 l { ForEach(q.choices) { tile($0, q, z) } }.scaleEffect(k).position(x: g.size.width / 2, y: mid)
             }
