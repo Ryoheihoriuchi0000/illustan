@@ -109,7 +109,7 @@ struct SessionView: View {
                 }
             } else { FinishedView(session: session) }
         }
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onDisappear { Speech.shared.stop() }
     }
 }
@@ -190,7 +190,7 @@ struct QuizView: View {
             row(c).font(.system(size: 20, weight: .bold)).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
                 .padding(.horizontal, mark ? 66 : 14).frame(maxWidth: .infinity).frame(minHeight: 50, maxHeight: 72)
                 .foregroundStyle(right ? Color.onSun : Color.ink)
-                .background(right ? Color.sun : .white, in: RoundedRectangle(cornerRadius: 16))
+                .background(right ? Color.sun : .paper, in: RoundedRectangle(cornerRadius: 16))
                 .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) }
                 .overlay(alignment: .leading) {
                     if right { Circle().strokeBorder(Color.right, lineWidth: 7).frame(width: 46, height: 46).padding(.leading, 13) } else if mark {
@@ -207,7 +207,7 @@ struct QuizView: View {
             let c = session.choices[i], off = session.faded.contains(c.id) && !answered, right = c.id == word.id
             Button { pick(c) } label: {
                 VStack(spacing: 0) {
-                    PictureView(word: c, side: z - 12).padding(6).card()
+                    PictureView(word: c, side: z - 12).padding(6).card(on: .art)
                         .overlay {
                             if answered, right { Circle().stroke(Color.right.opacity(0.62), lineWidth: z * 0.1).padding(z * 0.165) } else if c.id == session.picked {
                                 Cross().stroke(Color.wrong.opacity(0.66), style: StrokeStyle(lineWidth: z * 0.1, lineCap: .round)).padding(z * 0.207)
@@ -230,7 +230,7 @@ struct QuizView: View {
     private func pick(_ c: Word) {
         guard !answered else { return }
         let right = c.id == word.id
-        (right ? Haptic.right : .wrong).play()
+        Ding.play(right)
         withAnimation(.snappy(duration: 0.25)) { session.pick(c) }
         let said: String = right ? "正解" : "不正解"
         AccessibilityNotification.Announcement(said).post()
@@ -257,7 +257,7 @@ struct WordCard: View {
         VStack(alignment: .leading, spacing: 0) {
             GeometryReader { g in
                 let z = min(290, g.size.width, g.size.height)
-                PictureView(word: word, side: z - 6).padding(3).clipShape(RoundedRectangle(cornerRadius: 18)).card(18)
+                PictureView(word: word, side: z - 6).padding(3).clipShape(RoundedRectangle(cornerRadius: 18)).card(18, on: .art)
                     .frame(width: g.size.width, height: g.size.height)
             }
             .frame(minHeight: 150, maxHeight: 300).padding(.vertical, 12).accessibilityHidden(true)

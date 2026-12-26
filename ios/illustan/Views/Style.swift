@@ -1,11 +1,18 @@
 import SwiftUI
 
 extension Color {
-    static let ink = Color(red: 17 / 255, green: 17 / 255, blue: 17 / 255)
+    /// One gray by day, another one in the dark.
+    private static func gray(_ day: Double, _ night: Double) -> Color { Color(UIColor { UIColor(white: $0.userInterfaceStyle == .dark ? night : day, alpha: 1) }) }
+    /// Text and frames, and what they stand on. "night" is the black that stays black, on the accent color and on the books.
+    static let ink = gray(17 / 255, 0.95), paper = gray(1, 0.07), night = Color(white: 17 / 255)
+    /// The page about Plus: cards on gray.
+    static let desk = gray(0.955, 0.07), sheet = gray(1, 0.14)
     /// The accent color: yellow, or the one chosen with Plus. "onSun" is the text on it, "sunPaper" what lies behind a drawing.
     static var sun: Color { Theme.shared.tone.color }
     static var onSun: Color { Theme.shared.tone.text }
     static var sunPaper: Color { Theme.shared.tone.ground }
+    /// Behind words. In the dark the words are white, so it lets the page through.
+    static var marker: Color { let t = Theme.shared.tone, day = UIColor(t.ground), night = UIColor(t.ground).withAlphaComponent(0.38); return Color(UIColor { $0.userInterfaceStyle == .dark ? night : day }) }
     /// The levels of an exam from easy to hard: green, blue, purple, pink, red. They do not follow the accent color.
     static func level(_ b: Book) -> Color {
         let c: [(Double, Double, Double)] = [(111, 220, 140), (134, 182, 255), (198, 166, 255), (255, 156, 203), (255, 130, 114)]
@@ -14,7 +21,9 @@ extension Color {
     }
     /// The circle on the right answer and the cross on a wrong one.
     static let right = Color(red: 230 / 255, green: 26 / 255, blue: 38 / 255), wrong = Color(red: 22 / 255, green: 104 / 255, blue: 232 / 255)
-    static let line = Color(white: 0.87), track = Color(white: 0.9), sub = Color(white: 0.33)
+    static let line = gray(0.87, 0.26), track = gray(0.9, 0.24), sub = gray(0.33, 0.72), hint = gray(0.45, 0.6), pale = gray(0.82, 0.36), off = gray(0.7, 0.3), far = gray(0.72, 0.4)
+    /// Behind a drawing.
+    static let art = Color(UIColor { $0.userInterfaceStyle == .dark ? Art.mode.ground : .white })
 }
 
 struct Cross: Shape {
@@ -35,8 +44,8 @@ extension View {
         }
     }
     /// The black frame used for every card.
-    func card(_ r: CGFloat = 16, width: CGFloat = 3) -> some View {
-        background(Color.white, in: RoundedRectangle(cornerRadius: r))
+    func card(_ r: CGFloat = 16, width: CGFloat = 3, on ground: Color = .paper) -> some View {
+        background(ground, in: RoundedRectangle(cornerRadius: r))
             .overlay { RoundedRectangle(cornerRadius: r).strokeBorder(Color.ink, lineWidth: width) }
     }
 }
@@ -54,7 +63,7 @@ private struct BigLook: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.system(size: 20, weight: .heavy)).foregroundStyle(on ? text : .white)
             .frame(maxWidth: .infinity).frame(height: 58)
-            .background(on ? fill : Color(white: 0.7), in: RoundedRectangle(cornerRadius: 16))
+            .background(on ? fill : Color.off, in: RoundedRectangle(cornerRadius: 16))
             .overlay { if on { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) } }
             .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.7 : 1)
@@ -70,9 +79,9 @@ struct Pill: PrimitiveButtonStyle {
 private struct PillLook: ButtonStyle {
     let filled: Bool
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.system(size: 14, weight: .bold)).foregroundStyle(filled ? .white : Color.ink)
+        configuration.label.font(.system(size: 14, weight: .bold)).foregroundStyle(filled ? Color.paper : .ink)
             .padding(.horizontal, 13).padding(.vertical, 6)
-            .background(filled ? Color.ink : .white, in: Capsule())
+            .background(filled ? Color.ink : .paper, in: Capsule())
             .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 2) }
             .contentShape(Capsule())
     }
@@ -100,7 +109,7 @@ struct BookCover: View {
             .multilineTextAlignment(.center).padding(.leading, 12).padding(.trailing, 5)
             .frame(width: 50, height: 60).background(Color.level(book))
             .overlay(alignment: .leading) { Rectangle().fill(Color.ink).frame(width: 2).padding(.leading, 8) }
-            .clipShape(shape).overlay { shape.strokeBorder(Color.ink, lineWidth: 3) }
+            .clipShape(shape).environment(\.colorScheme, .light).overlay { shape.strokeBorder(Color.ink, lineWidth: 3) }
             .accessibilityHidden(true)
     }
 }
@@ -164,7 +173,7 @@ struct IconButton: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                if name == "star.fill" { Image(systemName: name).foregroundStyle(Color.sun); Image(systemName: "star") } else { Image(systemName: name) }
+                if name.hasSuffix(".fill") { Image(systemName: name).foregroundStyle(Color.sun); Image(systemName: String(name.dropLast(5))) } else { Image(systemName: name) }
             }
             .font(.system(size: size, weight: .bold)).foregroundStyle(Color.ink)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
@@ -173,6 +182,8 @@ struct IconButton: View {
     }
 }
 
+/// Letters that stay in one line.
+func held(_ s: String) -> String { s.map(String.init).joined(separator: "\u{2060}") }
 /// Japanese in a narrow place: a second line starts at the next phrase, never inside a word (U+2060 holds the letters together).
 func phrased(_ s: String) -> String {
     let c = Array(s)

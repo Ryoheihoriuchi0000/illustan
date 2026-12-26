@@ -24,7 +24,7 @@ struct IntroView: View {
                 Image(systemName: "arrowtriangle.down.fill").font(.system(size: 22)).frame(height: 54).accessibilityHidden(true)
                 if let word = Library.shared.word("wait") {
                     HStack(spacing: 0) {
-                        PictureView(word: word, side: side - 16, color: false).padding(8).background(Color.white)
+                        PictureView(word: word, side: side - 16, color: false).padding(8).background(Color.art)
                         VStack(spacing: 2) {
                             Text(word.w).font(.system(size: 36, weight: .heavy))
                             Text("待つ").font(.system(size: 20, weight: .bold))
@@ -43,7 +43,7 @@ struct IntroView: View {
             }
             .frame(width: w).frame(maxWidth: .infinity)
         }
-        .background(Color.white.ignoresSafeArea())
+        .background(Color.paper.ignoresSafeArea())
         .foregroundStyle(Color.ink)
     }
 

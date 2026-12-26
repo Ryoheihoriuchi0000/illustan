@@ -2,24 +2,30 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(Study.self) private var study
+    @Environment(PlusStore.self) private var store
+    @State private var manage = false
     @State private var session: Session?
     @State private var books = false
     @State private var settings = false
     @State private var buy = false
+    @AppStorage(Hello.key) private var name = ""
 
     var body: some View {
         let t = study.today, left = study.newLeft.count, reviews = study.reviews, done = left == 0 && reviews.isEmpty
         VStack(spacing: 0) {
             HStack {
-                Text(AppInfo.name).font(.system(size: 23, weight: .heavy)).accessibilityAddTraits(.isHeader)
-                Spacer()
+                Hello(name: name)
+                Spacer(minLength: 8)
+                // Black lines without Plus, filled with the accent color with it.
+                IconButton(name: study.plus ? "crown.fill" : "crown", label: study.plus ? "Plusプラン、有効" : "Plusプラン", size: 20) { if !study.plus { buy = true } else if store.renews { manage = true } else { settings = true } }
+                    .padding(.trailing, -6).accessibilityIdentifier("crown")
                 IconButton(name: "gearshape", label: "設定") { settings = true }.padding(.trailing, -10)
             }
             .frame(height: 50)
             Button { books = true } label: { bookCard }.buttonStyle(Touch()).accessibilityIdentifier("book")
             Text("今日の\(t.ids.count)語　覚えた \(t.done.count)").font(.system(size: 14, weight: .bold)).padding(.top, 12).padding(.bottom, 9)
                 .accessibilityIdentifier("today")
-            TodayRing(today: t, learned: study.learned(in: study.book), total: study.book.words.count, tint: .level(study.book))
+            TodayRing(side: study.side, learned: study.learned(in: study.book), total: study.book.words.count, tint: .level(study.book))
                 .frame(maxHeight: 330).layoutPriority(-1)
             Spacer(minLength: 10)
             HStack(spacing: 0) {
@@ -40,8 +46,9 @@ struct HomeView: View {
         .padding(.horizontal, 20)
         .fullScreenCover(item: $session) { SessionView(session: $0) }
         .fullScreenCover(isPresented: $buy) { PlusView() }
-        .sheet(isPresented: $books) { BookListView() }
+        .fullScreenCover(isPresented: $books) { BooksView() }
         .sheet(isPresented: $settings) { SettingsView() }
+        .manageSubscriptionsSheet(isPresented: $manage)
         .onAppear { study.refreshDay() }
     }
 
@@ -68,20 +75,20 @@ struct HomeView: View {
     }
 }
 
-/// The ring in the middle, with today's pictures on both sides. The more words, the smaller the pictures.
+/// The ring in the middle, with today's pictures on both sides; those of the next day are pale. The more words, the smaller the pictures.
 struct TodayRing: View {
-    let today: Study.Today, learned: Int, total: Int, tint: Color
+    let side: Study.Side, learned: Int, total: Int, tint: Color
 
     var body: some View {
         GeometryReader { g in
-            let ring = min(172, g.size.width * 0.5, g.size.height), side = (g.size.width - ring) / 2 - 9
-            let ids = today.ids, k = (ids.count + 1) / 2, done = Set(today.done)
+            let ring = min(172, g.size.width * 0.5, g.size.height), wide = (g.size.width - ring) / 2 - 9
+            let ids = side.ids, k = (ids.count + 1) / 2
             HStack(spacing: 0) {
-                pictures(Array(ids.prefix(k)), of: k, done, CGSize(width: side, height: g.size.height)).frame(width: side, alignment: .leading)
+                pictures(Array(ids.prefix(k)), of: k, CGSize(width: wide, height: g.size.height)).frame(width: wide, alignment: .leading)
                 Spacer(minLength: 0)
                 circle(ring)
                 Spacer(minLength: 0)
-                pictures(Array(ids.dropFirst(k)), of: k, done, CGSize(width: side, height: g.size.height)).frame(width: side, alignment: .trailing)
+                pictures(Array(ids.dropFirst(k)), of: k, CGSize(width: wide, height: g.size.height)).frame(width: wide, alignment: .trailing)
             }
             .frame(width: g.size.width, height: g.size.height)
         }
@@ -115,14 +122,14 @@ struct TodayRing: View {
         return best
     }
 
-    private func pictures(_ ids: [String], of n: Int, _ done: Set<String>, _ s: CGSize) -> some View {
+    private func pictures(_ ids: [String], of n: Int, _ s: CGSize) -> some View {
         let f = Self.fit(n, s), z = min(f.size, 64), line: CGFloat = z > 45 ? 2 : z > 24 ? 1.5 : 1
         return LazyVGrid(columns: Array(repeating: GridItem(.fixed(z), spacing: f.gap), count: f.cols), alignment: .leading, spacing: f.gap) {
             ForEach(ids, id: \.self) { id in
                 if let w = Library.shared.word(id) {
-                    PictureView(word: w, side: z, learned: done.contains(id))
+                    PictureView(word: w, side: z, learned: side.done.contains(id))
                         .clipShape(RoundedRectangle(cornerRadius: z / 6))
-                        .overlay { RoundedRectangle(cornerRadius: z / 6).strokeBorder(Color.ink, lineWidth: line) }
+                        .overlay { RoundedRectangle(cornerRadius: z / 6).strokeBorder(Color.ink, lineWidth: line) }.opacity(side.next.contains(id) ? 0.35 : 1)
                 }
             }
         }

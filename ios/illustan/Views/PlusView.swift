@@ -9,6 +9,8 @@ struct PlusView: View {
     @State private var step = 1
     @State private var pick = PlusStore.yearly
     @State private var note: String?
+    @State private var room: CGFloat = 0  // between the title and the price
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,24 +18,25 @@ struct PlusView: View {
             PageHead(title: "Plusプラン") {
                 IconButton(name: "chevron.left", label: "戻る") { if step > 1 { step -= 1 } else { dismiss() } }.padding(.leading, -14).accessibilityIdentifier("plus-back")
             } right: { EmptyView() }
-            .frame(maxWidth: 560).frame(maxWidth: .infinity).background(Color.sun.ignoresSafeArea(edges: .top))
+            .frame(maxWidth: 560).frame(maxWidth: .infinity).environment(\.colorScheme, .light).background(Color.sun.ignoresSafeArea(edges: scheme == .dark ? [] : .top))  // in the dark the clock is white
             ScrollView {
                 VStack(spacing: 0) {
-                    headline.multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7).frame(minHeight: 34).padding(.horizontal, 20).padding(.bottom, 12)
+                    if step == 2 { Color.clear.frame(height: 4) } else { headline.foregroundStyle(Color.onSun).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7).frame(minHeight: 34).padding(.horizontal, 20).padding(.bottom, 12) }
                     Group { switch step { case 1: what; case 2: compare; default: plans } }.padding(.horizontal, 20)
                 }
                 .frame(maxWidth: 560).frame(maxWidth: .infinity)
                 .background(alignment: .top) {
                     UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40).fill(Color.sun).frame(height: 1000 + 88).offset(y: -1000)
                 }
-                .padding(.bottom, 16)
+                .padding(.bottom, step == 2 ? 10 : 16)
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
             .id(step).scrollBounceBehavior(.basedOnSize)
             bottom.padding(.horizontal, 20).padding(.top, 10).padding(.bottom, 12).frame(maxWidth: 560)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(white: 0.955)).foregroundStyle(Color.ink).dynamicTypeSize(.large)
-        .overlay { if store.busy { ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity).background(.white.opacity(0.6)) } }
+        .background(Color.desk).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .overlay { if store.busy { ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.paper.opacity(0.6)) } }
         .task { await store.load() }
         .alert(note ?? "", isPresented: Binding(get: { note != nil }, set: { if !$0 { note = nil } })) { Button("OK") { Haptic.tap.play() } }
         .onChange(of: note) { _, n in if n != nil { Haptic.warn.play() } }
@@ -44,8 +47,11 @@ struct PlusView: View {
     private func days(_ n: Int) -> Int { (left + n - 1) / n }
     private var headline: Text {
         if step == 3 { return Text("App Store でいつでも解約できます").font(.system(size: 17, weight: .bold)) }
-        if step == 2 || left < 30 { return Text("Plusで、1日の単語数の上限なし").font(.system(size: 17, weight: .bold)) }
-        return Text("1日20語なら").font(.system(size: 17, weight: .bold)) + Text("\(days(20))日").font(.system(size: 24, weight: .heavy)) + Text("で完了（\(study.book.title)）").font(.system(size: 17, weight: .bold))
+        if left < 30 { return Text("Plusで、1日の単語数の上限なし").font(.system(size: 17, weight: .bold)) }
+        // When it does not fit in one line, the second one starts at the name of the book, never inside it.
+        let n = "\(days(20))日", book = "（\(study.book.title)）"
+        let line = Text(held("1日20語なら") + "\u{2060}").font(.system(size: 17, weight: .bold)) + Text(held(n) + "\u{2060}").font(.system(size: 24, weight: .heavy)) + Text(held("で完了") + held(book)).font(.system(size: 17, weight: .bold))
+        return line.accessibilityLabel(Text("1日20語なら\(n)で完了\(book)"))
     }
     private var what: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -60,7 +66,7 @@ struct PlusView: View {
                         Text("\(n)語").font(.system(size: 15, weight: .bold)).frame(width: 44, alignment: .leading)
                         GeometryReader { g in
                             HStack(spacing: 8) {
-                                RoundedRectangle(cornerRadius: 6).fill(n > 10 ? Color.sun : Color(white: 0.82)).overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: n > 10 ? 3 : 0) }.frame(width: max(8, (g.size.width - 76) * CGFloat(days(n)) / CGFloat(days(10))))
+                                RoundedRectangle(cornerRadius: 6).fill(n > 10 ? Color.sun : Color.pale).overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: n > 10 ? 3 : 0) }.frame(width: max(8, (g.size.width - 76) * CGFloat(days(n)) / CGFloat(days(10))))
                                 Text("\(days(n))日").font(.system(size: n > 10 ? 22 : 16, weight: n > 10 ? .heavy : .bold)).fixedSize()
                             }
                             .frame(height: g.size.height)
@@ -86,7 +92,7 @@ struct PlusView: View {
         }
         }
         .padding(18).frame(maxWidth: .infinity, alignment: .leading)
-        .background(.white, in: RoundedRectangle(cornerRadius: 18))
+        .background(Color.sheet, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private var colors: some View {
@@ -111,7 +117,7 @@ struct PlusView: View {
                     Text(r.name).font(.system(size: 15, weight: .bold)).frame(width: 52, alignment: .leading)
                     GeometryReader { g in
                         HStack(spacing: 8) {
-                            RoundedRectangle(cornerRadius: 6).fill(r.n > 7 ? Color.sun : Color(white: 0.82)).overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: r.n > 7 ? 3 : 0) }.frame(width: max(8, (g.size.width - 88) * r.n / 8.71))
+                            RoundedRectangle(cornerRadius: 6).fill(r.n > 7 ? Color.sun : Color.pale).overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: r.n > 7 ? 3 : 0) }.frame(width: max(8, (g.size.width - 88) * r.n / 8.71))
                             Text("\(r.n, format: .number.precision(.fractionLength(2)))枚").font(.system(size: r.n > 7 ? 19 : 15, weight: r.n > 7 ? .heavy : .bold)).fixedSize()
                         }
                         .frame(height: g.size.height)
@@ -146,9 +152,11 @@ struct PlusView: View {
     }
 
     // MARK: 2
+    /// The seven lines of the table share the height that is left, so all of them are seen at once on the smallest iPhone too.
+    private var row: CGFloat { min(46, max(34, ((room - 14) / 7).rounded(.down))) }
     private var compare: some View {
         VStack(spacing: 0) {
-            line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.ink) }
+            line(top: true) { Text("") } _: { tag("無料", Color(white: 0.4), .white) } _: { tag("Plus", Color.sun, Color.onSun) }
             line { Text("1日の単語数") } _: { Text("10語まで").foregroundStyle(Color.sub) } _: { Text("上限なし").fontWeight(.heavy) }
             line { Text("絵") } _: { Text("白黒").foregroundStyle(Color.sub) } _: { Text("カラー").fontWeight(.heavy) }
             line { Text("アクセントカラー") } _: { Text("黄色").foregroundStyle(Color.sub) } _: { Text("選べる").fontWeight(.heavy) }
@@ -158,7 +166,7 @@ struct PlusView: View {
         }
         .font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
         .background(alignment: .trailing) { Color.sun.opacity(0.2).frame(width: 114) }
-        .background(.white).clipShape(RoundedRectangle(cornerRadius: 18))
+        .background(Color.sheet).clipShape(RoundedRectangle(cornerRadius: 18))
     }
     private func line<A: View, B: View, C: View>(top: Bool = false, @ViewBuilder _ a: () -> A, @ViewBuilder _ b: () -> B, @ViewBuilder _ c: () -> C) -> some View {
         HStack(spacing: 0) {
@@ -166,7 +174,7 @@ struct PlusView: View {
             b().frame(width: 100)
             c().frame(width: 114)
         }
-        .frame(height: 54).accessibilityElement(children: .combine)
+        .frame(height: row).accessibilityElement(children: .combine)
         .overlay(alignment: .top) { if !top { Rectangle().fill(Color.line).frame(height: 2) } }
     }
     private func tag(_ t: String, _ back: Color, _ front: Color) -> some View {
@@ -195,15 +203,15 @@ struct PlusView: View {
         return Button { pick = id } label: {
             HStack(spacing: 10) { v() }.lineLimit(1).minimumScaleFactor(0.7)
                 .padding(.horizontal, 22).padding(.top, best ? 34 : 24).padding(.bottom, best ? 18 : 24)
-                .background(.white)
+                .background(Color.sheet)
                 .overlay(alignment: .topLeading) {
                     if best {
-                        Text("お買い得").font(.system(size: 14, weight: .heavy)).padding(.horizontal, 14).frame(height: 30)
+                        Text("お買い得").font(.system(size: 14, weight: .heavy)).foregroundStyle(Color.onSun).padding(.horizontal, 14).frame(height: 30)
                             .background(Color.sun, in: UnevenRoundedRectangle(bottomTrailingRadius: 12))
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 18))
-                .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(on ? Color.ink : Color(white: 0.82), lineWidth: on ? 3 : 2) }
+                .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(on ? Color.ink : Color.pale, lineWidth: on ? 3 : 2) }
                 .contentShape(Rectangle())
         }
         .buttonStyle(Touch(feel: .pick)).accessibilityIdentifier(id).accessibilityAddTraits(on ? .isSelected : [])
@@ -242,7 +250,7 @@ struct PlusView: View {
                 Button(step == 3 && pick == PlusStore.lifetime ? "購入する" : "購読する") { buy(step == 3 ? pick : PlusStore.yearly) }
                     .buttonStyle(BigButton()).disabled(!ready || store.busy).accessibilityIdentifier("plus-buy")
                 if step == 2 {
-                    Button("全てのプランを見る") { step = 3 }.buttonStyle(BigButton(fill: .white)).accessibilityIdentifier("plus-all")
+                    Button("全てのプランを見る") { step = 3 }.buttonStyle(BigButton(fill: .paper)).accessibilityIdentifier("plus-all")
                     links
                 } else {
                     Text(verbatim: phrased(Self.terms[0]) + "\n" + phrased(Self.terms[1])).accessibilityLabel(Self.terms.joined())

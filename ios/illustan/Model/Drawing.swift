@@ -5,37 +5,38 @@ import UIKit
 enum Drawing {
     private static let cache: NSCache<NSString, UIImage> = { let c = NSCache<NSString, UIImage>(); c.countLimit = 600; return c }()
 
-    @MainActor static func image(_ w: Word, side: CGFloat, scale: CGFloat, color: Bool = false, ground: Tone? = nil) -> UIImage {
+    @MainActor static func image(_ w: Word, side: CGFloat, scale: CGFloat, color: Bool = false, ground: Tone? = nil, look: Art = .plain) -> UIImage {
         let px = max(1, Int((side * scale).rounded()))
-        let key = "\(Pictures.shared.key(w))-\(px)" + (color ? "-\(w.id)-\(ground?.hex ?? "")-\(Pictures.shared.version)" : "") as NSString
+        let key = "\(Pictures.shared.key(w))-\(px)" + (color ? "-\(w.id)-\(ground?.hex ?? "")-\(Pictures.shared.version)" : "") + look.rawValue as NSString
         if let i = cache.object(forKey: key) { return i }
         let f = UIGraphicsImageRendererFormat()
         f.scale = 1; f.opaque = true
         let i = UIGraphicsImageRenderer(size: CGSize(width: px, height: px), format: f).image { c in
-            (ground.map { UIColor($0.ground) } ?? .white).setFill(); c.fill(CGRect(x: 0, y: 0, width: px, height: px))
+            (ground.map { UIColor($0.ground) } ?? look.ground).setFill(); c.fill(CGRect(x: 0, y: 0, width: px, height: px))
             c.cgContext.scaleBy(x: CGFloat(px) / 600, y: CGFloat(px) / 600)
             let d = Pictures.shared.text(w)
-            draw(String(decoding: d, as: UTF8.self), c.cgContext, color ? Pictures.shared.colors(w, d) : [:])
+            draw(String(decoding: d, as: UTF8.self), c.cgContext, color ? Pictures.shared.colors(w, d) : [:], look)
         }
         cache.setObject(i, forKey: key)
         return i
     }
 
     /// A drawing of "コア". Its yellow is the accent color.
-    @MainActor static func core(_ p: String, side: CGFloat, scale: CGFloat, tone: Tone) -> UIImage {
-        let px = max(1, Int((side * scale).rounded())), key = "core-\(px)-\(tone.hex)-\(p)" as NSString
+    @MainActor static func core(_ p: String, side: CGFloat, scale: CGFloat, tone: Tone, look: Art = .plain) -> UIImage {
+        let px = max(1, Int((side * scale).rounded())), key = "core-\(px)-\(tone.hex)-\(look.rawValue)-\(p)" as NSString
         if let i = cache.object(forKey: key) { return i }
         let f = UIGraphicsImageRendererFormat()
         f.scale = 1; f.opaque = false
         let i = UIGraphicsImageRenderer(size: CGSize(width: px, height: px), format: f).image { c in
             c.cgContext.scaleBy(x: CGFloat(px) / 600, y: CGFloat(px) / 600)
-            draw(p.replacingOccurrences(of: "ffd21fff", with: Tone(UIColor(tone.ground)).hex + "ff"), c.cgContext)
+            draw(p.replacingOccurrences(of: "ffd21fff", with: Tone(UIColor(tone.ground)).hex + "ff"), c.cgContext, [:], look)
         }
         cache.setObject(i, forKey: key)
         return i
     }
 
-    static func draw(_ s: String, _ c: CGContext, _ colors: [Int: Substring] = [:]) {
+    static func draw(_ s: String, _ c: CGContext, _ colors: [Int: Substring] = [:], _ look: Art = .plain) {
+        func color<S: StringProtocol>(_ h: S) -> CGColor { Self.color(h, look) }
         for (n, line) in s.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
             guard let k = line.first else { continue }
             let p = line.dropFirst().split(separator: "|", omittingEmptySubsequences: false)
@@ -61,9 +62,10 @@ enum Drawing {
     }
 
     private static func num<S: StringProtocol>(_ s: S) -> CGFloat { CGFloat(Double(String(s)) ?? 0) }
-    private static func color<S: StringProtocol>(_ h: S) -> CGColor {
+    private static func color<S: StringProtocol>(_ h: S, _ look: Art) -> CGColor {
         let v = UInt32(h, radix: 16) ?? 0x111111FF
         func q(_ n: UInt32) -> CGFloat { CGFloat((v >> n) & 255) / 255 }
+        if q(24) == q(16), q(16) == q(8), look != .plain { return UIColor(white: look.gray(q(24)), alpha: q(0)).cgColor }
         return UIColor(red: q(24), green: q(16), blue: q(8), alpha: q(0)).cgColor
     }
     private static func text(_ s: String, size: CGFloat, m: [CGFloat], color: CGColor, _ c: CGContext) {
@@ -114,12 +116,32 @@ enum Drawing {
     }
 }
 
+/// How a drawing looks in the dark.
+enum Art: String {
+    case plain = "", turned = "-t", dimmed = "-d"
+    static let mode: Art = switch ProcessInfo.processInfo.environment["DARKART"] { case "b": .turned; case "c": .dimmed; default: .plain }  // on trial
+    var ground: UIColor { UIColor(white: gray(1), alpha: 1) }
+    func gray(_ g: CGFloat) -> CGFloat {
+        switch self {
+        case .plain: g
+        case .turned: 0.95 - (g - 17 / 255) * 0.88 / (1 - 17 / 255)  // black lines become white, the paper that of the app
+        case .dimmed: g > 0.9 ? 0.8 : g
+        }
+    }
+}
+/// Text inside the frame of a drawing: black where the paper stays light.
+struct OnArt: ViewModifier {
+    @Environment(\.colorScheme) private var scheme
+    func body(content: Content) -> some View { content.environment(\.colorScheme, Art.mode == .turned ? scheme : .light) }
+}
+
 struct CoreArt: View {
     let p: String
     var side: CGFloat
     var tone = Theme.shared.tone
     @Environment(\.displayScale) private var scale
-    var body: some View { Image(uiImage: Drawing.core(p, side: side, scale: scale, tone: tone)).resizable().interpolation(.high).frame(width: side, height: side) }
+    @Environment(\.colorScheme) private var scheme
+    var body: some View { Image(uiImage: Drawing.core(p, side: side, scale: scale, tone: tone, look: scheme == .dark ? Art.mode : .plain)).resizable().interpolation(.high).frame(width: side, height: side) }
 }
 
 struct PictureView: View {
@@ -130,9 +152,10 @@ struct PictureView: View {
     var color: Bool?  // nil: in color with Plus
     @Environment(Study.self) private var study
     @Environment(\.displayScale) private var scale
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         let c = color ?? study.plus
-        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale, color: c, ground: c && learned ? tone : nil))
+        let i = Image(uiImage: Drawing.image(word, side: side, scale: scale, color: c, ground: c && learned ? tone : nil, look: scheme == .dark && !learned ? Art.mode : .plain))
             .resizable().interpolation(.high).frame(width: side, height: side)
         if learned && !c { i.colorMultiply(tone.ground) } else { i }
     }

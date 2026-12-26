@@ -35,7 +35,7 @@ struct RecordView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         }
-        .fullScreenCover(isPresented: $plan) { PlanView() }
+        .fullScreenCover(isPresented: $plan) { BooksView(plan: true) }
         .fullScreenCover(isPresented: $buy) { PlusView() }
         .onAppear { study.refreshDay() }
     }
@@ -50,7 +50,7 @@ struct RecordView: View {
         }
         .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 4)
         .foregroundStyle(main ? Color.onSun : Color.ink).frame(maxWidth: .infinity).frame(height: 80)
-        .background(main ? Color.sun : .white, in: RoundedRectangle(cornerRadius: 16))
+        .background(main ? Color.sun : .paper, in: RoundedRectangle(cornerRadius: 16))
         .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 3) }
         .accessibilityElement(children: .combine)
     }

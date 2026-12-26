@@ -113,7 +113,7 @@ struct CheckView: View {
                 ForEach([false, true], id: \.self) { k in
                     Button { core = k; draft = ""; color = false } label: {
                         Text(k ? "コア" : "単語・熟語").font(.system(size: 14, weight: .bold)).frame(maxWidth: .infinity).frame(height: 36)
-                            .foregroundStyle(core == k ? .white : Color.ink).background(core == k ? Color.ink : .white).contentShape(Rectangle())
+                            .foregroundStyle(core == k ? Color.paper : .ink).background(core == k ? Color.ink : .paper).contentShape(Rectangle())
                     }
                     .accessibilityIdentifier(k ? "check-core" : "check-words").accessibilityAddTraits(core == k ? .isSelected : [])
                 }
@@ -143,7 +143,7 @@ struct CheckView: View {
             .font(.system(size: 13, weight: .bold)).foregroundStyle(Color.sub).padding(.horizontal, 20).padding(.bottom, 14)
         }
         .frame(maxWidth: 560).frame(maxWidth: .infinity)
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onAppear { checks.refresh() }.onChange(of: Pictures.shared.version) { checks.refresh() }
         .sheet(item: $writing) { w in
             CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft); draft = "" }
@@ -156,7 +156,7 @@ struct CheckView: View {
     private var side: Int { move.width > 30 ? 1 : move.width < -30 ? -1 : 0 }  // which stamp shows
     @ViewBuilder private var stamp: some View {
         if abs(move.width) > 30 {
-            Text(move.width > 0 ? "承認" : "却下・後回し").font(.system(size: 24, weight: .heavy)).foregroundStyle(move.width > 0 ? Color.onSun : .white)
+            Text(move.width > 0 ? "承認" : "却下・後回し").font(.system(size: 24, weight: .heavy)).foregroundStyle(move.width > 0 ? Color.onSun : .paper)
                 .padding(.horizontal, 18).padding(.vertical, 8).background(move.width > 0 ? Color.sun : Color.ink, in: Capsule()).padding(.top, 16)
         }
     }
@@ -173,7 +173,7 @@ struct CheckView: View {
         VStack(spacing: 6) {
             GeometryReader { g in
                 let z = min(g.size.width, g.size.height)
-                CheckPicture(item: w, side: z - 6, color: color).padding(3).clipShape(RoundedRectangle(cornerRadius: 14)).card(14, width: 2)
+                CheckPicture(item: w, side: z - 6, color: color).padding(3).clipShape(RoundedRectangle(cornerRadius: 14)).card(14, width: 2, on: .art)
                     .contentShape(Rectangle()).onTapGesture(perform: tap).frame(width: g.size.width, height: g.size.height)
             }
             if let n = w.note { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.sub) }
@@ -199,7 +199,7 @@ struct CheckNote: View {
         VStack(spacing: 14) {
             PageHead(title: "変更の指示") { EmptyView() } right: { IconButton(name: "xmark", label: "閉じる") { dismiss() }.padding(.trailing, -10).accessibilityIdentifier("note-close") }.padding(.horizontal, -20)
             HStack(alignment: .top, spacing: 12) {
-                CheckPicture(item: word, side: 96).padding(3).card(12, width: 2)
+                CheckPicture(item: word, side: 96).padding(3).card(12, width: 2, on: .art)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: word.w).font(.system(size: 21, weight: .heavy))
                     Text(word.ja).font(.system(size: 15, weight: .bold))
@@ -213,7 +213,7 @@ struct CheckNote: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 20).frame(maxWidth: 560).frame(maxWidth: .infinity)
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .presentationDetents([.medium, .large]).task { typing = true }
     }
 }
@@ -237,7 +237,7 @@ struct CheckList: View {
                 ForEach(Verdict.Kind.allCases) { k in
                     Button { kind = k } label: {
                         VStack(spacing: 1) { Text(k.name).font(.system(size: 13, weight: .bold)); Text("\(checks.all.values.filter { $0.kind == k }.count + (k == .ok ? checks.before.count : 0))").font(.system(size: 16, weight: .heavy)) }
-                            .frame(maxWidth: .infinity).frame(height: 48).foregroundStyle(kind == k ? .white : Color.ink).background(kind == k ? Color.ink : .white).contentShape(Rectangle())
+                            .frame(maxWidth: .infinity).frame(height: 48).foregroundStyle(kind == k ? Color.paper : .ink).background(kind == k ? Color.ink : .paper).contentShape(Rectangle())
                     }
                     .accessibilityIdentifier("folder-\(k.rawValue)").accessibilityAddTraits(kind == k ? .isSelected : [])
                 }
@@ -251,7 +251,7 @@ struct CheckList: View {
             }
         }
         .frame(maxWidth: 700).frame(maxWidth: .infinity)
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .confirmationDialog(change?.w ?? "", isPresented: Binding(get: { change != nil }, set: { if !$0 { change = nil } }), titleVisibility: .visible, presenting: change) { w in
             Button("指示を書く") { draft = checks.all[w.id]?.text ?? ""; writing = w; Haptic.tap.play() }
             if kind != .ok { Button("承認") { checks.set(w, .ok); Haptic.learned.play() } }
@@ -264,7 +264,7 @@ struct CheckList: View {
     private func row(_ w: CheckItem, _ v: Verdict?) -> some View {
         Button { change = w } label: {
             HStack(alignment: .top, spacing: 12) {
-                CheckPicture(item: w, side: 110).padding(3).card(12, width: 2)
+                CheckPicture(item: w, side: 110).padding(3).card(12, width: 2, on: .art)
                 VStack(alignment: .leading, spacing: 3) {
                     if let v, !v.text.isEmpty { Text(v.text).font(.system(size: 16, weight: .heavy)).foregroundStyle(Color.onSun).padding(.horizontal, 6).padding(.vertical, 3).background(Color.sun, in: RoundedRectangle(cornerRadius: 6)) }
                     Text(verbatim: w.w).font(.system(size: 19, weight: .heavy))

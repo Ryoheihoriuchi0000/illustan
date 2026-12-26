@@ -36,7 +36,7 @@ struct AccentView: View {
             }
             .buttonStyle(BigButton(tone: pick)).padding(.horizontal, 20).padding(.vertical, 12).accessibilityIdentifier("set")
         }
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onAppear { if !Tone.presets.contains(where: { $0.hex == pick.hex }) { own = pick; hasOwn = true } }
         .sheet(isPresented: $picking) {
             Palette(start: pick) { own = $0; hasOwn = true; pick = $0 } close: { picking = false }.ignoresSafeArea().presentationDetents([.medium, .large])

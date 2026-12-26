@@ -8,7 +8,7 @@ struct AccountView: View {
     let close: () -> Void
     var body: some View {
         ZStack { if !signedIn { SignInView(close: close) } else { SignedInView(close: close) } }
-            .background(Color.white.ignoresSafeArea()).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+            .background(Color.paper.ignoresSafeArea()).foregroundStyle(Color.ink).dynamicTypeSize(.large)
             .onAppear { account.clear() }
             .onChange(of: account.uid) { _, now in if now != nil { Haptic.right.play() }; close() }  // in or out: back to the settings
     }
@@ -62,7 +62,7 @@ private struct SignInView: View {
     }
     private var ready: Bool { !busy && !mail.trimmed.isEmpty && password.count >= 6 }
     private var bar: some View { Rectangle().fill(Color.line).frame(height: 2) }
-    private func hint(_ s: String) -> Text { Text(s).foregroundStyle(Color(white: 0.45)) }
+    private func hint(_ s: String) -> Text { Text(s).foregroundStyle(Color.hint) }
     private func tell() { if account.error != nil { Haptic.wrong.play() } }
     private func go() {
         field = nil; busy = true
@@ -136,7 +136,7 @@ private struct ProofView: View {
                 if account.with("apple.com") {
                     AppleButton { r in check { await account.proveApple(r) } }
                 } else if account.with("password") {
-                    SecureField("", text: $password, prompt: Text("パスワード").foregroundStyle(Color(white: 0.45))).textContentType(.password).modifier(Field {})
+                    SecureField("", text: $password, prompt: Text("パスワード").foregroundStyle(Color.hint)).textContentType(.password).modifier(Field {})
                         .accessibilityLabel("パスワード").accessibilityIdentifier("proof-password")
                     Button { check { await account.prove(password: password) } } label: { if busy { ProgressView().tint(.white) } else { Text("確認して削除") } }
                         .buttonStyle(BigButton()).disabled(busy || password.isEmpty)
@@ -148,7 +148,7 @@ private struct ProofView: View {
             }
             .padding(.horizontal, 20).padding(.top, 8)
         }
-        .background(Color.white.ignoresSafeArea()).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper.ignoresSafeArea()).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .presentationDetents([.medium, .large]).onAppear { account.clear() }
     }
     private func check(_ work: @escaping () async -> Bool) {
@@ -179,23 +179,26 @@ private struct Field: ViewModifier {
 
 private struct AppleButton: View {
     @Environment(Account.self) private var account
+    @Environment(\.colorScheme) private var scheme
     let done: (Result<ASAuthorization, Error>) -> Void
     var body: some View {
         SignInWithAppleButton(.continue) { account.ask($0) } onCompletion: { done($0) }
-            .signInWithAppleButtonStyle(.black).frame(height: 50).clipShape(Capsule()).accessibilityIdentifier("apple")
+            .signInWithAppleButtonStyle(scheme == .dark ? .white : .black).id(scheme).frame(height: 50).clipShape(Capsule()).accessibilityIdentifier("apple")
     }
 }
-/// The colors and the mark are Google's own and must stay as they are.
+/// The colors (by day and in the dark) and the mark are Google's own and must stay as they are.
 private struct GoogleButton: View {
+    @Environment(\.colorScheme) private var scheme
+    private func hex(_ v: Int) -> Color { Color(red: Double(v >> 16) / 255, green: Double(v >> 8 & 255) / 255, blue: Double(v & 255) / 255) }
     let action: () -> Void
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
                 Image("google_g").resizable().frame(width: 20, height: 20)
-                Text("Google で続ける").font(.system(size: 19, weight: .medium)).foregroundStyle(Color(red: 0x1F / 255, green: 0x1F / 255, blue: 0x1F / 255))
+                Text("Google で続ける").font(.system(size: 19, weight: .medium)).foregroundStyle(hex(scheme == .dark ? 0xE3E3E3 : 0x1F1F1F))
             }
             .frame(maxWidth: .infinity).frame(height: 50)
-            .overlay { Capsule().strokeBorder(Color(red: 0x74 / 255, green: 0x77 / 255, blue: 0x75 / 255), lineWidth: 1) }.contentShape(Capsule())
+            .background(hex(scheme == .dark ? 0x131314 : 0xFFFFFF), in: Capsule()).overlay { Capsule().strokeBorder(hex(scheme == .dark ? 0x8E918F : 0x747775), lineWidth: 1) }.contentShape(Capsule())
         }
         .buttonStyle(Touch()).accessibilityIdentifier("google")
     }
@@ -208,7 +211,7 @@ private struct Phone: View {
         VStack(spacing: 5) {
             VStack(spacing: 12) {
                 if let w = Library.shared.word("advertise") { PictureView(word: w, side: 72, color: false) }
-                HStack(spacing: 3) { ForEach(0..<7, id: \.self) { i in Circle().fill(i < 4 ? Color.sun : .white).overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.5) }.frame(width: 8, height: 8) } }
+                HStack(spacing: 3) { ForEach(0..<7, id: \.self) { i in Circle().fill(i < 4 ? Color.sun : .paper).overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.5) }.frame(width: 8, height: 8) } }
             }
             .frame(width: 92, height: 132).overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 2.5) }
             Text(name).font(.system(size: 13, weight: .bold))
@@ -217,5 +220,5 @@ private struct Phone: View {
 }
 
 private func small(_ s: String, _ side: Alignment = .leading) -> some View { Text(s).font(.system(size: 13)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, alignment: side) }
-private extension String { var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) } }
+extension String { var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) } }
 extension Color { static let stop = Color(red: 216 / 255, green: 24 / 255, blue: 44 / 255) }

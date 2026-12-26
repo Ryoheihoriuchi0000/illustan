@@ -10,7 +10,18 @@ final class PlusStore {
     static let monthly = "com.artemis.illustan.plus.monthly", yearly = "com.artemis.illustan.plus.yearly", lifetime = "com.artemis.illustan.plus.lifetime"
     private static let ids = [yearly, monthly, lifetime]
     private static let keep = UserDefaults.standard
-    nonisolated static var saved: Bool { UserDefaults.standard.bool(forKey: "plus.on") }
+    nonisolated static var saved: Bool {
+        #if CHECK || DEBUG
+        if let t = UserDefaults.standard.object(forKey: "plus.test") as? Bool { return t }
+        #endif
+        return UserDefaults.standard.bool(forKey: "plus.on")
+    }
+    /// The switch in the settings of the builds for TestFlight: Plus on or off without buying. A purchase or "restore" takes its place. Always nil in the App Store.
+    private(set) var test: Bool?
+    #if CHECK || DEBUG
+    func setTest(_ on: Bool) { test = on; Self.keep.set(on, forKey: "plus.test"); study.setPlus(on) }
+    private func endTest() { test = nil; Self.keep.removeObject(forKey: "plus.test") }
+    #endif
 
     enum Bought { case done, cancelled, waiting, failed }
 
@@ -25,6 +36,9 @@ final class PlusStore {
 
     init(study: Study) {
         self.study = study
+        #if CHECK || DEBUG
+        test = Self.keep.object(forKey: "plus.test") as? Bool
+        #endif
         // Renewals, refunds, purchases approved by a parent and purchases made on another device.
         updates = Task { [weak self] in
             for await r in Transaction.updates {
@@ -61,6 +75,9 @@ final class PlusStore {
             switch try await p.purchase() {
             case .success(let r):
                 guard case .verified(let t) = r else { return .failed }
+                #if CHECK || DEBUG
+                endTest()
+                #endif
                 use(t)
                 await t.finish()
                 await refresh()
@@ -81,12 +98,16 @@ final class PlusStore {
         busy = true
         defer { busy = false }
         do { try await AppStore.sync() } catch StoreKitError.userCancelled { return nil } catch {}
+        #if CHECK || DEBUG
+        if test != nil { endTest(); study.setPlus(Self.saved) }
+        #endif
         await refresh()
         return study.plus
     }
 
     /// Asks which purchases count now. An older question never overwrites the answer to a newer one.
     func refresh() async {
+        guard test == nil else { return }
         turn += 1
         let mine = turn
         var best: Transaction?

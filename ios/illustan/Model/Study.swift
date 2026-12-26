@@ -130,6 +130,27 @@ final class Study {
             return id
         }
     }
+    /// The drawings on both sides of the ring: today's new words and all of today's reviews. Free places get the words of the next day (pale), and in a finished book the last ones learned.
+    struct Side { var ids: [String], done: Set<String>, next: Set<String> = [] }
+    var side: Side {
+        let t = today, new = Set(t.ids)
+        var o = Side(ids: t.ids, done: Set(t.done))
+        for i in book.words where o.ids.count < 40 {
+            let id = lib.words[i].id
+            guard let m = s.marks[id], m.seen, m.step < Self.over, !new.contains(id) else { continue }
+            // Right today: the next time is exactly one gap away.
+            let right = m.ok && m.step > 0 && m.due == day + Self.gaps[min(m.step, Self.gaps.count) - 1]
+            if right { o.done.insert(id) }
+            if right || m.due <= day { o.ids.append(id) }
+        }
+        let next = fresh(10 - o.ids.count, except: Set(o.ids))
+        o.ids += next; o.next = Set(next)
+        if o.ids.count < 10 {
+            let have = Set(o.ids), last = book.words.map { lib.words[$0].id }.filter { isOK($0) && !have.contains($0) }.suffix(10 - o.ids.count)
+            o.ids += last; o.done.formUnion(last)
+        }
+        return o
+    }
     /// Words of the book that have not been shown yet.
     private func fresh(_ n: Int, except: Set<String>) -> [String] {
         guard n > 0 else { return [] }
@@ -203,7 +224,6 @@ final class Study {
     }
     // MARK: "コア"
     func coreCount(_ w: String) -> Int { s.core?[w] ?? 0 }
-    func isCoreOK(_ w: String) -> Bool { coreCount(w) >= Self.rounds }
     func answerCore(_ w: String, right: Bool, firstTry: Bool) {
         var c = s.core ?? [:]
         if !right { c[w] = 0 } else if firstTry { c[w] = min((c[w] ?? 0) + 1, Self.rounds) }

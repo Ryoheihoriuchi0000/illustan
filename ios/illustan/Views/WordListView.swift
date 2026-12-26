@@ -4,7 +4,8 @@ struct WordListView: View {
     @Environment(Study.self) private var study
     @State private var find = ""
     @State private var kind = 0
-    @State private var hide = false
+    @State private var hide = false  // the meanings
+    @State private var hidePic = false
     @State private var shown: Set<String> = []
     @State private var open: Word?
     @FocusState private var typing: Bool
@@ -30,7 +31,8 @@ struct WordListView: View {
             HStack {
                 Text("単語一覧").font(.system(size: 24, weight: .bold)).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Button(hide ? "意味を表示" : "意味を非表示") { hide.toggle(); shown = [] }.buttonStyle(Pill(filled: hide)).accessibilityIdentifier("hide")
+                eye("絵", $hidePic).accessibilityIdentifier("hide-pic")
+                eye("意味", $hide).accessibilityIdentifier("hide")
             }
             .frame(height: 52)
             HStack(spacing: 8) {
@@ -44,7 +46,7 @@ struct WordListView: View {
                 ForEach(kinds.indices, id: \.self) { i in
                     Button { kind = i } label: {
                         Text(kinds[i]).font(.system(size: 14, weight: .bold)).frame(maxWidth: .infinity).frame(height: 36)
-                            .foregroundStyle(kind == i ? .white : Color.ink).background(kind == i ? Color.ink : .white)
+                            .foregroundStyle(kind == i ? Color.paper : .ink).background(kind == i ? Color.ink : .paper)
                     }
                     .accessibilityAddTraits(kind == i ? .isSelected : []).accessibilityIdentifier("kind-\(i)")
                     if i < kinds.count - 1 { Rectangle().fill(Color.ink).frame(width: 2, height: 36) }
@@ -65,13 +67,20 @@ struct WordListView: View {
         .sheet(item: $open) { WordSheet(word: $0) }
     }
 
+    /// Hides one part of every row or shows it again. A tap on a row shows what is hidden there.
+    private func eye(_ t: String, _ off: Binding<Bool>) -> some View {
+        Button { off.wrappedValue.toggle(); shown = [] } label: {
+            HStack(spacing: 5) { Image(systemName: off.wrappedValue ? "eye.slash" : "eye").font(.system(size: 13, weight: .bold)).frame(width: 20); Text(t) }
+        }
+        .buttonStyle(Pill(filled: off.wrappedValue)).accessibilityLabel(t + (off.wrappedValue ? "を表示" : "を非表示"))
+    }
     private func row(_ w: Word) -> some View {
-        let covered = hide && !shown.contains(w.id), ok = study.isOK(w.id)
+        let shut = !shown.contains(w.id), covered = hide && shut, noPic = hidePic && shut, ok = study.isOK(w.id)
         return HStack(spacing: 0) {
-            Button { if covered { shown.insert(w.id) } else { typing = false; open = w } } label: {
+            Button { if covered || noPic { shown.insert(w.id) } else { typing = false; open = w } } label: {
                 HStack(spacing: 12) {
-                    PictureView(word: w, side: 52, learned: ok).padding(3).background(ok ? Color.sunPaper : .white).clipShape(RoundedRectangle(cornerRadius: 11))
-                        .overlay { if ok { RoundedRectangle(cornerRadius: 11).strokeBorder(Color.ink, lineWidth: 2) } }.opacity(covered ? 0 : 1)
+                    PictureView(word: w, side: 52, learned: ok).padding(3).background(ok ? Color.sunPaper : .art).clipShape(RoundedRectangle(cornerRadius: 11))
+                        .overlay { if ok { RoundedRectangle(cornerRadius: 11).strokeBorder(Color.ink, lineWidth: 2) } }.opacity(noPic ? 0 : 1)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: w.w).font(.system(size: 19, weight: .bold))
                         Text(w.ja).font(.system(size: 13)).foregroundStyle(Color.sub)
@@ -99,7 +108,7 @@ struct WordSheet: View {
             PageHead(title: "") { EmptyView() } right: { IconButton(name: "xmark", label: "閉じる") { dismiss() }.padding(.trailing, -10).accessibilityIdentifier("close") }
             WordCard(word: word).padding(.horizontal, 20)
         }
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onDisappear { Speech.shared.stop() }
     }
 }

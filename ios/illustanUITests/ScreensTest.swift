@@ -20,7 +20,13 @@ class Screens: XCTestCase {
         XCTAssertTrue(a.waitForNonExistence(timeout: 20))
         // The comparison of the two kinds of pictures: once, and never again.
         tap("intro-go") { self.shot("00b-intro") }
-        XCTAssertTrue(app.buttons["intro-go"].waitForNonExistence(timeout: 20)); shot("00c-after-intro")
+        XCTAssertTrue(app.buttons["intro-go"].waitForNonExistence(timeout: 20))
+        // The name: asked once, and nothing goes on without it.
+        let f = app.textFields["name"]
+        XCTAssertTrue(f.waitForExistence(timeout: 20)); XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 20), "no keyboard for the name"); shot("00c-name-empty")
+        XCTAssertFalse(app.buttons["name-set"].isEnabled)
+        app.typeText("ユイ"); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, ユイ"); shot("00d-name"); tap("name-set")
+        XCTAssertTrue(app.buttons["name-set"].waitForNonExistence(timeout: 20)); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, ユイ"); shot("00e-after-name")
     }
 
     func shot(_ n: String) {
@@ -138,7 +144,7 @@ final class ScreensTest: Screens {
         tap("set"); XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); app.swipeUp(); shot("06d-plus-accent"); app.swipeDown(); tap("plus-back"); tap("back"); tap("close")
 
         tap("tab-1"); shot("07-list")
-        tap("hide"); shot("08-list-hidden"); tap("hide")
+        tap("hide"); shot("08-list-hidden"); tap("hide-pic"); shot("08b-list-both-hidden"); tap("hide"); shot("08c-list-pic-hidden"); tap("hide-pic")
         tap("kind-3"); shot("09-list-star")
         tap("kind-0")
         tap("find"); app.typeText("office\n"); shot("10-list-find")
@@ -150,10 +156,10 @@ final class ScreensTest: Screens {
         // Ten new words are free. More of them, in this book or another, lead to Plus.
         tap("n-20"); shot("14-plan-20"); tap("set")
         XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); tap("plus-back"); tap("back"); tap("tab-0")
-        tap("book"); tap("book-toeic/730")
+        tap("book"); tap("book-toeic/730"); tap("set")
         XCTAssertEqual(today, "今日の0語　覚えた 0"); shot("14b-other-book")
         tap("start"); XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); tap("plus-back")
-        tap("book"); tap("book-toeic/500"); tap("tab-2"); tap("upgrade")
+        tap("book"); tap("book-toeic/500"); tap("set"); tap("tab-2"); tap("upgrade")
         XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); shot("p1-plus"); tap("plus-back")
         tap("plan"); tap("n-20"); tap("set"); tap("plus-next")
         wait("no price") { app.buttons["plus-buy"].exists && app.buttons["plus-buy"].isEnabled }
@@ -167,7 +173,7 @@ final class ScreensTest: Screens {
         app.descendants(matching: .any)["設定"].firstMatch.tap()
         XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("16-settings")
         tap("accent"); tap("tone-6F075E"); shot("16b-accent-plus"); tap("set"); tap("close")
-        tap("book"); shot("17-books"); tap("book-toeic/730")
+        tap("book"); shot("17-books"); tap("book-toeic/730"); tap("set")
         XCTAssertEqual(today, "今日の20語　覚えた 0")
         shot("18-home-730")
 
@@ -186,7 +192,7 @@ final class ScreensTest: Screens {
     func testD_NewPicture() throws {
         if let r = ProcessInfo.processInfo.environment["REMOTE"] { app.launchEnvironment["REMOTE"] = r }  // a folder plays the website: a new picture and new words under it
         open()
-        tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-1")
+        tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("set"); tap("tab-1")
         tap("find"); app.typeText("time\n")
         XCTAssertTrue(app.descendants(matching: .any)["row-time"].firstMatch.waitForExistence(timeout: 20))
         tap("row-time"); shot("22-new-picture")
@@ -222,7 +228,7 @@ final class ScreensTest: Screens {
     @MainActor func testE_End() async throws {
         try await shop.buyProduct(identifier: "com.artemis.illustan.plus.yearly")
         open()
-        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-2")
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("set"); tap("tab-2")
         wait("Plus is not on") { app.buttons["plan"].exists && !app.buttons["upgrade"].exists }
         tap("plan"); wheel(to: 15); tap("set"); tap("tab-0")
         app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("e0-settings-plus")
@@ -237,16 +243,16 @@ final class ScreensTest: Screens {
             XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60)); XCTAssertTrue(today.hasPrefix("今日の15語"), "launch \(i): \(today)")
         }
         // Pictures in color and the words under them; without Plus the same pictures are black and white.
-        tap("tab-0"); shot("e0-home-color"); tap("book"); tap("book-toeic/860"); tap("tab-1"); tap("find"); app.typeText("venture\n"); tap("row-venture")
-        XCTAssertTrue(app.staticTexts["note"].waitForExistence(timeout: 10)); shot("e0-word-color"); tap("close"); tap("tab-0"); tap("book"); tap("book-toeic/500")
+        tap("tab-0"); shot("e0-home-color"); tap("book"); tap("book-toeic/860"); tap("set"); tap("tab-1"); tap("find"); app.typeText("venture\n"); tap("row-venture")
+        XCTAssertTrue(app.staticTexts["note"].waitForExistence(timeout: 10)); shot("e0-word-color"); tap("close"); tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("set")
         app.terminate(); try shop.expireSubscription(productIdentifier: "com.artemis.illustan.plus.yearly")
         app.launchEnvironment["DAYS"] = "1"; open()
         XCTAssertTrue(app.staticTexts["today"].waitForExistence(timeout: 60))
         wait("still Plus: \(today)") { today.hasPrefix("今日の10語") }
         shot("e1-home-ended"); tap("tab-1"); shot("e2-list-ended"); tap("tab-2")
         XCTAssertTrue(app.buttons["upgrade"].waitForExistence(timeout: 10)); shot("e3-record-ended"); tap("tab-0")
-        tap("book"); tap("book-toeic/860"); tap("tab-1"); tap("find"); app.typeText("venture\n"); tap("row-venture"); shot("e3-word-ended"); tap("close")
-        tap("tab-0"); tap("book"); tap("book-toeic/500")
+        tap("book"); tap("book-toeic/860"); tap("set"); tap("tab-1"); tap("find"); app.typeText("venture\n"); tap("row-venture"); shot("e3-word-ended"); tap("close")
+        tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("set")
         // Buying again the way the user does it, on the purchase screen.
         tap("tab-2"); tap("upgrade"); tap("plus-next"); tap("plus-all")
         wait("no price") { app.buttons["plus-buy"].exists && app.buttons["plus-buy"].isEnabled }
@@ -259,7 +265,7 @@ final class ScreensTest: Screens {
     /// "transaction" (a box and money change hands) must not stand beside a picture of two people shaking hands.
     func testH_Near() {
         app.launchEnvironment["DAYS"] = "20"; app.launchEnvironment["FIRST"] = "transaction"; open()
-        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/730")
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/730"); tap("set")
         for i in 0..<4 {
             tap("start"); XCTAssertEqual(word, "transaction")
             let all = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'pic-'")).allElementsBoundByIndex.map { String($0.identifier.dropFirst(4)) }
@@ -268,7 +274,7 @@ final class ScreensTest: Screens {
             XCTAssertTrue(Set(all).isDisjoint(with: ["settle", "relation", "resolve", "compromise", "reach-an-agreement", "firmly", "negotiate", "negotiation", "reimburse", "purchaser"]), "\(all)")
             tap("close"); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 20))
         }
-        tap("book"); tap("book-toeic/500")
+        tap("book"); tap("book-toeic/500"); tap("set")
     }
 
     /// The strip and the advertisement at the start, with Google's test units. Run before Plus is bought.
@@ -340,7 +346,19 @@ final class ScreensTest: Screens {
             usleep(500_000); tap("core-next"); usleep(500_000)
         }
         XCTAssertEqual(app.staticTexts["core-score"].label, "8 / 9 正解"); shot("k7-score"); tap("core-end"); tap("core-back")
-        XCTAssertTrue(app.descendants(matching: .any)["core-count"].firstMatch.label.contains("/ 48"))
+        XCTAssertFalse(app.staticTexts["覚えた図"].exists)
+        // The quiz over the whole group: ten different drawings, then ten more that have not been asked yet.
+        var seen = Set<String>()
+        tap("core-quiz-all"); shot("k7-all")
+        for round in 0..<2 {
+            for _ in 0..<10 {
+                let ask = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH 'ask-'")).firstMatch
+                XCTAssertTrue(ask.waitForExistence(timeout: 20)); let w = String(ask.identifier.dropFirst(4)); XCTAssertTrue(seen.insert(w).inserted, "\(w) came twice")
+                tap("pick-" + w); XCTAssertTrue(app.buttons["core-next"].waitForExistence(timeout: 10)); usleep(500_000); tap("core-next"); usleep(500_000)
+            }
+            XCTAssertEqual(app.staticTexts["core-score"].label, "10 / 10 正解"); shot("k7-all-score-\(round)"); tap(round == 0 ? "core-more" : "core-end")
+        }
+        XCTAssertTrue(app.buttons["core-quiz-all"].waitForExistence(timeout: 20)); shot("k7-list-again")
 
         // The owner looks at these drawings too, in a pile of their own.
         tap("tab-0"); app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("check"); tap("check-core")
@@ -350,6 +368,51 @@ final class ScreensTest: Screens {
         card.swipeRight(); sleep(1); XCTAssertEqual(rest.label, "残り 249"); shot("k8-check-2")
         card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93)).tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText("abc"); shot("k8-note"); tap("note-save")
         sleep(1); XCTAssertEqual(rest.label, "残り 248"); tap("check-list"); shot("k9-fix"); tap("folder-ok"); shot("k9-ok")
+    }
+
+    /// The name is there after a restart, can be changed in the settings, and a long one stays in its line.
+    func testK_Name() throws {
+        open(); app.terminate(); open()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0")
+        XCTAssertTrue(app.staticTexts["hello"].firstMatch.label.hasPrefix("Hii, ")); XCTAssertFalse(app.textFields["name"].exists)
+        func change(_ to: String, _ pic: String) {
+            app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("name-row")
+            let f = app.textFields["name"]; XCTAssertTrue(f.waitForExistence(timeout: 20)); XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 20))
+            for _ in 0..<4 where app.buttons["name-set"].isEnabled { app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24)) }  // some of a fast row of keys get lost
+            XCTAssertFalse(app.buttons["name-set"].isEnabled)
+            app.typeText(to); shot(pic); tap("name-set"); XCTAssertTrue(app.buttons["name-set"].waitForNonExistence(timeout: 20)); tap("close")
+            XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 20)); shot(pic + "-home")
+        }
+        change("Alexandria Montgomery-Smith", "n1-long"); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, Alexandria Montgomer")
+        change("ユイ", "n2-short"); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, ユイ")
+        // The first line of the page about Plus, for the book with one of the longest names.
+        tap("book"); tap("book-toefl/4"); tap("set"); tap("tab-2"); tap("upgrade"); XCTAssertTrue(app.buttons["plus-back"].waitForExistence(timeout: 20)); shot("n3-plus-toefl"); tap("plus-back")
+        tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("set")
+    }
+
+    /// The books: one to pick, then the two wheels. Each of them turns the other.
+    func testL_Books() throws {
+        open()
+        func n(_ i: String) -> XCUIElement { app.descendants(matching: .any)[i].firstMatch }
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("book"); shot("q0-books"); app.swipeUp(); shot("q1-books-2"); app.swipeUp(); shot("q2-books-3")
+        app.swipeDown(); app.swipeDown(); tap("book-toefl/4"); XCTAssertTrue(app.buttons["set"].waitForExistence(timeout: 10)); shot("q3-plan")
+        // More words, fewer days: the right wheel goes the other way.
+        tap("n-15"); sleep(1); XCTAssertTrue(n("d-132").isHittable); shot("q4-15")
+        tap("d-131"); sleep(1); tap("d-130"); sleep(2); shot("q5-days")
+        tap("books-0"); shot("q6-back"); tap("book-toeic/500"); tap("n-10"); sleep(1); tap("set"); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 20))
+    }
+
+    /// Light, dark and what the iPhone is set to.
+    func testM_Look() throws {
+        open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        func look(_ t: String) { app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("look"); if t == "ダーク" { shot("r0-menu") }; app.buttons[t].firstMatch.tap(); sleep(1); shot("r1-settings-" + t); tap("close") }
+        look("ダーク"); shot("r2-home"); tap("book"); shot("r3-books"); tap("books-1"); shot("r4-plan"); tap("back")
+        tap("tab-1"); shot("r5-list"); app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'row-'")).firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("r6-word"); tap("close")
+        tap("tab-2"); shot("r7-record"); tap("upgrade"); XCTAssertTrue(app.buttons["plus-back"].waitForExistence(timeout: 20)); shot("r8-plus"); tap("plus-next"); sleep(1); shot("r8b-compare"); tap("plus-back"); tap("plus-back")
+        tap("tab-3"); shot("r9-core"); tap("core-on"); shot("r10-core-on"); tap("core-back"); tap("core-quiz-all"); shot("r11-quiz"); app.buttons["core-close"].firstMatch.tap()
+        tap("tab-0"); tap("crown"); XCTAssertTrue(app.buttons["plus-back"].waitForExistence(timeout: 20)); tap("plus-back")
+        tap("tab-0"); tap("start"); XCTAssertTrue(app.staticTexts["word"].waitForExistence(timeout: 20)); shot("r12-question"); tap("skip"); usleep(600_000); shot("r13-card"); tap("close")
+        look("システム")
     }
 
     /// An account from its first day to its last, with a Firebase on this machine: made, seen on a new phone, wrong password, another person, deleted.
@@ -387,24 +450,24 @@ final class ScreensTest: Screens {
         }
         func learned(_ n: Int) { wait("not \(n) words") { today.hasSuffix("覚えた \(n)") } }
 
-        start(fresh: true); tap("book"); tap("book-toeic/600"); learned(0)
+        start(fresh: true); tap("book"); tap("book-toeic/600"); tap("set"); learned(0)
         tap("start"); for i in 0..<3 { tap("skip"); wait("no next") { app.staticTexts["count"].exists }; if i == 2 { usleep(800_000) } }; tap("close"); learned(3)
         settings(); shot("s0-settings"); enter(a, "secret12", new: true, "s1"); signed(a); shot("s2-settings-in")
         tap("account"); XCTAssertTrue(app.staticTexts["account-mail"].waitForExistence(timeout: 10)); shot("s3-account"); tap("account-back"); tap("close")
         sleep(8)  // it goes up a few seconds after the change
 
         // A new phone: empty, then everything is there, the book too.
-        start(fresh: true); tap("book"); tap("book-toeic/500"); learned(0); settings()
+        start(fresh: true); tap("book"); tap("book-toeic/500"); tap("set"); learned(0); settings()
         enter(a, "wrong-one", "s4"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); shot("s5-wrong"); tap("account-back"); answer(within: 6)
-        enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); learned(3); shot("s6-new-phone")
+        enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); tap("set"); learned(3); shot("s6-new-phone")
         tap("start"); tap("skip"); wait("no next") { app.staticTexts["count"].exists }; usleep(800_000); tap("close"); learned(4); sleep(8)
 
         // Out: the record stays. Another person starts with nothing, and the first one gets everything back.
         settings(); tap("account"); tap("sign-out"); shot("s7-out"); app.alerts.buttons["ログアウト"].firstMatch.tap()
         signed("未ログイン"); tap("close"); learned(4)
-        settings(); enter(b, "secret34", new: true); signed(b); tap("close"); tap("book"); tap("book-toeic/600"); learned(0)
+        settings(); enter(b, "secret34", new: true); signed(b); tap("close"); tap("book"); tap("book-toeic/600"); tap("set"); learned(0)
         settings(); tap("account"); tap("sign-out"); app.alerts.buttons["ログアウト"].firstMatch.tap(); signed("未ログイン")
-        enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); learned(4)
+        enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); tap("set"); learned(4)
 
         // Gone from the cloud, still on this phone. The account cannot be used any more.
         settings(); tap("account"); tap("delete-account"); shot("s8-delete"); app.alerts.buttons["削除"].firstMatch.tap()
@@ -486,7 +549,7 @@ final class ScreensTest: Screens {
     func testG_Streak() throws {
         for d in 0..<3 {
             app.terminate(); app.launchEnvironment["DAYS"] = "\(10 + d)"; open()
-            XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("book"); tap("book-toeic/500"); tap("start")
+            XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("book"); tap("book-toeic/500"); tap("set"); tap("start")
             var n = 0
             while !app.buttons["finish"].exists, !app.buttons["to-streak"].exists, n < 40 { app.buttons["skip"].tap(); usleep(500_000); n += 1 }
             if d == 0 { XCTAssertTrue(app.buttons["finish"].exists); shot("g0-first-day"); continue }
@@ -500,7 +563,7 @@ final class ScreensTest: Screens {
     func testC_Long() throws {
         open()
         for (book, ids) in [("toeic/860", [("first-come", "on-a-first-come-first-served-basis"), ("absence of", "in-the-absence-of")]), ("toeic/600", [("advance", "advance")])] {
-            tap("tab-0"); tap("book"); tap("book-" + book); tap("tab-1")
+            tap("tab-0"); tap("book"); tap("book-" + book); tap("set"); tap("tab-1")
             for (find, id) in ids {
                 tap("find"); app.typeText(find + "\n")
                 tap("row-" + id); shot("21-long-" + id); tap("close")
@@ -519,7 +582,7 @@ final class StoreTest: Screens {
             let w = String(q.prefix { $0 != "," })
             app.terminate(); app.launchEnvironment["QUIZ"] = q; open()
             XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
-            if w == "loud" { tap("book"); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("books"); tap("close"); tap("tab-1"); shot("list"); tap("tab-0") }
+            if w == "loud" { tap("book"); XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 10)); shot("books"); tap("back"); tap("tab-1"); shot("list"); tap("tab-0") }
             tap("start"); XCTAssertTrue(app.staticTexts["word"].waitForExistence(timeout: 20))
             if w == "loud" { shot("question") }
             tap("pic-" + w)

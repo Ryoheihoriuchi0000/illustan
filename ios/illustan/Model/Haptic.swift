@@ -1,3 +1,4 @@
+import AudioToolbox
 import SwiftUI
 import UIKit
 
@@ -60,5 +61,21 @@ struct Touch: PrimitiveButtonStyle {
     var feel: Haptic? = .tap
     func makeBody(configuration: Configuration) -> some View {
         Button(role: configuration.role) { feel?.play(); configuration.trigger() } label: { configuration.label }.buttonStyle(.plain)
+    }
+}
+
+/// The sound and the feel of an answer. The switch on the side of the iPhone silences the sound, as with every short sound of the system.
+@MainActor
+enum Ding {
+    static let length = 0.45  // seconds until something else can be heard
+    private static let right = load("right"), wrong = load("wrong")
+    private static func load(_ n: String) -> SystemSoundID {
+        var id: SystemSoundID = 0
+        if let u = Bundle.main.url(forResource: n, withExtension: "wav") { AudioServicesCreateSystemSoundID(u as CFURL, &id) }
+        return id
+    }
+    static func play(_ ok: Bool) {
+        AudioServicesPlaySystemSound(ok ? right : wrong)
+        (ok ? Haptic.right : .wrong).play()
     }
 }

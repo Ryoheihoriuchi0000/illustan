@@ -5,6 +5,7 @@ struct CoreListView: View {
     @Environment(Study.self) private var study
     @State private var group = 0
     @State private var open: Core?
+    @State private var quiz: CoreQuiz?
     private let groups = CoreGroup.all
 
     var body: some View {
@@ -17,7 +18,7 @@ struct CoreListView: View {
                         ForEach(Array(groups.enumerated()), id: \.offset) { i, x in
                             Button { group = i; withAnimation { bar.scrollTo(i, anchor: .center) } } label: {
                                 Text(x.name).font(.system(size: 14, weight: .heavy)).foregroundStyle(i == group ? Color.onSun : Color.ink)
-                                    .padding(.horizontal, 13).frame(height: 34).background(i == group ? Color.sun : .white, in: Capsule())
+                                    .padding(.horizontal, 13).frame(height: 34).background(i == group ? Color.sun : .paper, in: Capsule())
                                     .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 2.5) }.contentShape(Capsule())
                             }
                             .buttonStyle(Touch(feel: .pick)).accessibilityAddTraits(i == group ? .isSelected : []).accessibilityIdentifier("core-group-\(i)").id(i)
@@ -28,24 +29,22 @@ struct CoreListView: View {
                 .scrollIndicators(.hidden).frame(height: 38).clipped()  // without this the row runs on under the clock at the side of the folding phone
             }
             ScrollView {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text("覚えた図").font(.system(size: 14, weight: .bold))
-                    Text("\(g.cores.count { study.isCoreOK($0.w) })").font(.system(size: 19, weight: .heavy))
-                    Text("/ \(g.cores.count)").font(.system(size: 14, weight: .bold))
-                    Spacer(minLength: 0)
-                }
-                .monospacedDigit().padding(.top, 14).padding(.bottom, 10).accessibilityElement(children: .combine).accessibilityIdentifier("core-count")
                 LazyVGrid(columns: coreColumns, spacing: 14) {
                     ForEach(g.cores) { c in
-                        Button { open = c } label: { CoreTile(title: Text(verbatim: c.w), under: c.ja, done: study.isCoreOK(c.w)) { CoreArt(p: c.p, side: $0) } }
+                        Button { open = c } label: { CoreTile(title: Text(verbatim: c.w), under: c.ja) { CoreArt(p: c.p, side: $0) } }
                             .buttonStyle(Touch()).accessibilityIdentifier("core-\(c.w)")
                     }
                 }
-                .padding(.bottom, 20)
+                .padding(.top, 14).padding(.bottom, 20)
             }
             .padding(.horizontal, 20).id(group)
+            .safeAreaInset(edge: .bottom, spacing: 0) {  // the drawings go on under it and fade out
+                Button("クイズ") { quiz = CoreQuiz(group: g, study: study) }.buttonStyle(BigButton()).padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 12).accessibilityIdentifier("core-quiz-all")
+                    .background { LinearGradient(stops: [.init(color: .paper.opacity(0), location: 0), .init(color: .paper, location: 0.2)], startPoint: .top, endPoint: .bottom).ignoresSafeArea(edges: .bottom) }
+            }
         }
         .fullScreenCover(item: $open) { CorePage(core: $0, group: g) }
+        .fullScreenCover(item: $quiz) { CoreQuizView(quiz: $0) }
     }
 }
 
@@ -59,10 +58,10 @@ struct CoreTile<P: View>: View {
     var body: some View {
         VStack(spacing: 3) {
             GeometryReader { g in picture(g.size.width - 16).padding(8) }
-                .aspectRatio(1, contentMode: .fit).background(Color.white).clipShape(RoundedRectangle(cornerRadius: 16))
+                .aspectRatio(1, contentMode: .fit).background(Color.art).clipShape(RoundedRectangle(cornerRadius: 16))
                 .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ink, lineWidth: 2.5) }
                 .overlay(alignment: .topTrailing) {
-                    if done { Image(systemName: "checkmark").font(.system(size: 11, weight: .black)).foregroundStyle(.white).frame(width: 22, height: 22).background(Color.ink, in: Circle()).padding(6) }
+                    if done { Image(systemName: "checkmark").font(.system(size: 11, weight: .black)).foregroundStyle(Color.paper).frame(width: 22, height: 22).background(Color.ink, in: Circle()).padding(6) }
                 }
                 .padding(.bottom, 2)
             title.font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
@@ -124,7 +123,7 @@ struct CorePage: View {
             .padding(.leading, 6).padding(.trailing, 12).frame(height: 52)
             ScrollView {
                 VStack(spacing: 0) {
-                    CoreArt(p: core.p, side: 172).padding(17).card(26).padding(.top, 8).accessibilityHidden(true)
+                    CoreArt(p: core.p, side: 172).padding(17).card(26, on: .art).padding(.top, 8).accessibilityHidden(true)
                     Text(core.ja).font(.system(size: 20, weight: .heavy)).padding(.top, 11).padding(.bottom, 18)
                     if let ex = core.ex { sentences(ex) }
                     if core.isPart { rows } else { tiles }
@@ -133,7 +132,7 @@ struct CorePage: View {
             }
             Button("クイズ") { quiz = CoreQuiz(core, in: group, study: study) }.buttonStyle(BigButton()).padding(.horizontal, 20).padding(.vertical, 12).accessibilityIdentifier("core-quiz")
         }
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .sheet(item: $word) { WordSheet(word: $0) }
         .sheet(isPresented: Binding { item != nil } set: { if !$0 { item = nil } }) { if let i = item { CoreItemSheet(item: i, core: core) } }
         .fullScreenCover(item: $quiz) { CoreQuizView(quiz: $0) }
@@ -168,7 +167,7 @@ struct CorePage: View {
                 }
             }
         }
-        .textRenderer(Marker(color: Color.sunPaper))
+        .textRenderer(Marker(color: .marker))
     }
     private var rows: some View {
         VStack(spacing: 0) {
@@ -176,9 +175,9 @@ struct CorePage: View {
                 if let p = i.p, let w = i.w {
                     Button { item = i } label: {
                         HStack(spacing: 16) {
-                            CoreArt(p: p, side: 80).padding(6).card(14, width: 2.5)
+                            CoreArt(p: p, side: 80).padding(6).card(14, width: 2.5, on: .art)
                             VStack(alignment: .leading, spacing: 2) {
-                                phrase(w, core).font(.system(size: 23, weight: .heavy)).textRenderer(Marker(color: Color.sunPaper))
+                                phrase(w, core).font(.system(size: 23, weight: .heavy)).textRenderer(Marker(color: .marker))
                                 if let r = i.rest, let m = i.mean { Text(core.w.hasPrefix("-") ? "\(r) \(m) ＋ \(core.w)" : "\(core.w) ＋ \(r) \(m)").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.sub) }
                                 Text(i.ja ?? "").font(.system(size: 16, weight: .heavy))
                             }
@@ -205,11 +204,11 @@ struct CoreItemSheet: View {
             VStack(alignment: .leading, spacing: 0) {
                 GeometryReader { g in
                     let z = min(290, g.size.width, g.size.height)
-                    CoreArt(p: item.p ?? core.p, side: z - 40).padding(20).card(18).frame(width: g.size.width, height: g.size.height)
+                    CoreArt(p: item.p ?? core.p, side: z - 40).padding(20).card(18, on: .art).frame(width: g.size.width, height: g.size.height)
                 }
                 .frame(minHeight: 150, maxHeight: 300).padding(.vertical, 12).accessibilityHidden(true)
                 HStack(spacing: 2) {
-                    phrase(item.w ?? "", core).font(.system(size: 34, weight: .heavy)).lineLimit(2).minimumScaleFactor(0.6).textRenderer(Marker(color: Color.sunPaper))
+                    phrase(item.w ?? "", core).font(.system(size: 34, weight: .heavy)).lineLimit(2).minimumScaleFactor(0.6).textRenderer(Marker(color: .marker))
                     Spacer(minLength: 4)
                     IconButton(name: "speaker.wave.2.fill", label: "音声", size: 24, feel: .sound) { Speech.shared.say(item.w ?? "") }.padding(.trailing, -8)
                 }
@@ -228,14 +227,14 @@ struct CoreItemSheet: View {
             }
             .padding(.horizontal, 20)
         }
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onDisappear { Speech.shared.stop() }
     }
 }
 
 /// A sentence with a gap and three drawings.
 struct CoreQuizView: View {
-    let quiz: CoreQuiz
+    @State var quiz: CoreQuiz
     @State private var ready = false  // a finger that is still on the screen after the answer must not turn the page
     @Environment(\.dismiss) private var dismiss
     @Environment(Study.self) private var study
@@ -252,7 +251,7 @@ struct CoreQuizView: View {
                 if let q = quiz.now { question(q).id(q.id) }
             }
         }
-        .background(Color.white).foregroundStyle(Color.ink).dynamicTypeSize(.large)
+        .background(Color.paper).foregroundStyle(Color.ink).dynamicTypeSize(.large)
         .onDisappear { Speech.shared.stop() }
     }
 
@@ -299,7 +298,7 @@ struct CoreQuizView: View {
                 Text(verbatim: c.w).font(.system(size: max(15, z * 0.11), weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
                 if answered { Text(c.ja).font(.system(size: max(13, z * 0.085), weight: right ? .heavy : .medium)).foregroundStyle(right ? Color.ink : Color.sub).lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 17) }
             }
-            .frame(width: z, height: z).background(Color.white, in: RoundedRectangle(cornerRadius: 24))
+            .modifier(OnArt()).frame(width: z, height: z).background(Color.art, in: RoundedRectangle(cornerRadius: 24))
             .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(Color.ink, lineWidth: 3) }
             .overlay(alignment: .top) {
                 Group {
@@ -315,9 +314,9 @@ struct CoreQuizView: View {
     private func pick(_ c: Core, _ q: CoreQuiz.Question) {
         guard !answered else { return }
         let right = c == q.core
-        (right ? Haptic.right : .wrong).play()
+        Ding.play(right)
         withAnimation(.snappy(duration: 0.25)) { quiz.pick(c) }
-        if right, study.s.sound, !q.core.isPart { Speech.shared.say(q.core.w) }
+        if right, study.s.sound, !q.core.isPart { Task { try? await Task.sleep(for: .seconds(Ding.length)); if quiz.now?.id == q.id { Speech.shared.say(q.core.w) } } }  // after the sound, unless the user is already further
         let said: String = right ? "正解" : "不正解"
         AccessibilityNotification.Announcement(said).post()
         ready = false; Task { try? await Task.sleep(for: .seconds(0.4)); ready = true }
@@ -327,7 +326,13 @@ struct CoreQuizView: View {
             Spacer()
             Text("\(quiz.right) / \(quiz.total) 正解").font(.system(size: 34, weight: .heavy)).monospacedDigit().accessibilityIdentifier("core-score")
             Spacer()
-            Button("閉じる") { dismiss() }.buttonStyle(BigButton()).padding(.horizontal, 20).padding(.bottom, 12).accessibilityIdentifier("core-end")
+            VStack(spacing: 12) {
+                if let g = quiz.group {
+                    Button("もう\(CoreQuiz.length)問") { quiz = CoreQuiz(group: g, study: study) }.buttonStyle(BigButton()).accessibilityIdentifier("core-more")
+                    Button("閉じる") { dismiss() }.buttonStyle(BigButton(fill: .paper)).accessibilityIdentifier("core-end")
+                } else { Button("閉じる") { dismiss() }.buttonStyle(BigButton()).accessibilityIdentifier("core-end") }
+            }
+            .padding(.horizontal, 20).padding(.bottom, 12)
         }
         .frame(maxWidth: .infinity).onAppear { Haptic.done.play() }
     }

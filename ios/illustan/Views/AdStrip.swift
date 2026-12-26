@@ -11,7 +11,7 @@ struct AdStrip: View {
         if ads.canShow {
             let size = currentOrientationAnchoredAdaptiveBanner(width: max(320, width))
             ZStack { if width > 0 { Strip(size: size).frame(width: size.size.width, height: size.size.height).id(Int(width)) } }
-                .frame(maxWidth: .infinity).frame(height: width > 0 ? size.size.height : 50).background(Color.white)
+                .frame(maxWidth: .infinity).frame(height: width > 0 ? size.size.height : 50).background(Color.paper)
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .accessibilityIdentifier("ad-strip")
         }

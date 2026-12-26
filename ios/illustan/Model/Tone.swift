@@ -28,7 +28,7 @@ struct Tone: Equatable {
     private static func color(_ c: [Double]) -> Color { Color(red: c[0], green: c[1], blue: c[2]) }
 
     var color: Color { Self.color(rgb) }
-    var text: Color { let c = rgb; return Self.fromInk(c) >= 1.05 / (Self.light(c) + 0.05) ? .ink : .white }
+    var text: Color { let c = rgb; return Self.fromInk(c) >= 1.05 / (Self.light(c) + 0.05) ? .night : .white }
     /// Behind a drawing the lines have to stay readable, so a dark color gets lighter until they are.
     var ground: Color {
         let c = rgb

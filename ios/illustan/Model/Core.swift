@@ -25,7 +25,7 @@ struct CoreGroup: Decodable, Identifiable {
     static let all: [CoreGroup] = (try! JSONDecoder().decode(File.self, from: Data(contentsOf: Bundle.main.url(forResource: "core", withExtension: "json")!))).groups
 }
 
-/// Nine questions: four about the chosen drawing, five about others of its group. A missed one comes back at the end.
+/// About one drawing: nine questions, four about it and five about others of its group. About a group: ten. A missed one comes back at the end.
 @MainActor @Observable
 final class CoreQuiz: Identifiable {
     struct Question: Identifiable { let id = UUID(); let core: Core, en: String, tr: String, choices: [Core]; var again = false }
@@ -36,14 +36,26 @@ final class CoreQuiz: Identifiable {
     private(set) var picked: Core?  // the answer; the drawings stay until the user goes on
     private let study: Study
 
-    init(_ core: Core, in group: CoreGroup, study: Study) {
-        self.study = study
-        func ask(_ c: Core, _ n: Int) -> [Question] {
-            c.ask.shuffled().prefix(n).map { a in
-                let others = group.cores.filter { $0 != c && !c.near.contains($0.w) }.shuffled().prefix(2)
-                return Question(core: c, en: a[0], tr: a[1], choices: ([c] + others).shuffled())
-            }
+    /// The group of a quiz over the whole group; nil when it is about one drawing.
+    let group: CoreGroup?
+    static let length = 10
+
+    /// Ten drawings of the group, those with the fewest right answers first, so all of them come before one comes again.
+    init(group: CoreGroup, study: Study) {
+        self.study = study; self.group = group
+        let few = group.cores.enumerated().sorted { (study.coreCount($0.element.w), $0.offset) < (study.coreCount($1.element.w), $1.offset) }.prefix(Self.length)
+        let q = few.shuffled().flatMap { Self.ask($0.element, 1, group) }
+        total = q.count; queue = q
+    }
+    private static func ask(_ c: Core, _ n: Int, _ group: CoreGroup) -> [Question] {
+        c.ask.shuffled().prefix(n).map { a in
+            let others = group.cores.filter { $0 != c && !c.near.contains($0.w) }.shuffled().prefix(2)
+            return Question(core: c, en: a[0], tr: a[1], choices: ([c] + others).shuffled())
         }
+    }
+    init(_ core: Core, in group: CoreGroup, study: Study) {
+        self.study = study; self.group = nil
+        func ask(_ c: Core, _ n: Int) -> [Question] { Self.ask(c, n, group) }
         // Drawings that are being learned come before those not seen yet and those already known.
         let rest = group.cores.filter { $0 != core }.shuffled().sorted { (1..<Study.rounds).contains(study.coreCount($0.w)) && !(1..<Study.rounds).contains(study.coreCount($1.w)) }
         let own = ask(core, 4)

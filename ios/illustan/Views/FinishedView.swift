@@ -74,7 +74,7 @@ struct StreakView: View {
             VStack(spacing: 14) {
                 if let picture {
                     ShareLink(item: picture, preview: SharePreview("\(study.streak)日連続", image: picture)) { Label("シェアする", systemImage: "square.and.arrow.up") }
-                        .buttonStyle(BigButton(fill: .white)).accessibilityIdentifier("share")
+                        .buttonStyle(BigButton(fill: .paper)).accessibilityIdentifier("share")
                 }
                 Button("ホームに戻る") { dismiss() }.buttonStyle(BigButton()).accessibilityIdentifier("finish")
             }
@@ -113,7 +113,7 @@ private struct StreakHead: View {
                     if i > 0 { Spacer(minLength: 0) }
                     VStack(spacing: 6) {
                         Text(String(x.0)).font(.system(size: 14, weight: .bold))
-                        Circle().fill(x.1 ? Color.sun : .white).overlay { Circle().strokeBorder(x.1 ? Color.ink : Color(white: 0.8), lineWidth: 3) }
+                        Circle().fill(x.1 ? Color.sun : .paper).overlay { Circle().strokeBorder(x.1 ? Color.ink : Color.pale, lineWidth: 3) }
                             .overlay { if x.1 { Image(systemName: "checkmark").font(.system(size: 17, weight: .heavy)).foregroundStyle(Color.onSun) } }
                             .frame(width: 42, height: 42)
                     }
@@ -165,6 +165,6 @@ private struct ShareCard: View {
             TodayPictures(ids: ids, size: CGSize(width: 342, height: ids.count > 10 ? 272 : ids.count > 5 ? 132 : 62))
             Text(AppInfo.name).font(.system(size: 23, weight: .heavy))
         }
-        .padding(24).frame(width: 390).background(Color.white).foregroundStyle(Color.ink)
+        .padding(24).frame(width: 390).background(Color.paper).foregroundStyle(Color.ink).environment(\.colorScheme, .light)
     }
 }

@@ -19,7 +19,7 @@ struct IllustanApp: App {
         _study = State(initialValue: s); _store = State(initialValue: PlusStore(study: s)); _ads = State(initialValue: Ads(study: s))
     }
     var body: some Scene {
-        WindowGroup { RootView().environment(study).environment(store).environment(ads).environment(account).preferredColorScheme(.light).tint(Color.ink) }
+        WindowGroup { RootView().environment(study).environment(store).environment(ads).environment(account).tint(Color.ink) }
     }
 }
 
@@ -34,6 +34,8 @@ struct RootView: View {
     #endif
     @State private var tab = 0
     @AppStorage("intro.seen") private var seen = false
+    @AppStorage(Hello.key) private var name = ""
+    @AppStorage(Look.key) private var look = 0
     var body: some View {
         TabView(selection: $tab) {
             Tab("ホーム", systemImage: "house", value: 0) { page(HomeView()) }
@@ -42,16 +44,19 @@ struct RootView: View {
             Tab("記録", systemImage: "calendar", value: 2) { page(RecordView()) }
         }
         .tint(Color.sun)
+        .onChange(of: Theme.shared.tone, initial: true) { TabLook.apply(Theme.shared.tone) }
         .onChange(of: tab) { Haptic.pick.play() }
-        .background(Color.white)
+        .onChange(of: look, initial: true) { (Look(rawValue: look) ?? .system).apply() }
+        .background(Color.paper)
         .foregroundStyle(Color.ink)
-        .accessibilityHidden(!seen)
+        .accessibilityHidden(!seen || name.isEmpty)
+        .overlay { if seen, name.isEmpty { NameView {}.transition(.opacity) } }.animation(.default, value: name.isEmpty)
         .overlay { if !seen { IntroView { withAnimation { seen = true } }.transition(.opacity) } }
         .dynamicTypeSize(.large)
         .overlay {
             if ads.cover {
                 Text(AppInfo.name).font(.system(size: 34, weight: .heavy)).foregroundStyle(Color.ink)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.white.ignoresSafeArea())
+                    .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.paper.ignoresSafeArea())
             }
         }
         // First of all the question about tracking; asked again whenever the app comes to the front without an answer.
@@ -61,7 +66,7 @@ struct RootView: View {
         .onChange(of: ads.canShow) { if !ads.canShow { AdStrip.drop() } }
         .onChange(of: study.plus) { if phase == .active { ads.startIfNeeded() } }
         #if DEBUG
-        .overlay { if !probe.isEmpty { Text(probe).background(.white).accessibilityIdentifier("probe") } }
+        .overlay { if !probe.isEmpty { Text(probe).background(Color.paper).accessibilityIdentifier("probe") } }
         // The page of one word, for the pictures on the App Store.
         .sheet(item: $one) { WordSheet(word: $0) }
         .task { one = ProcessInfo.processInfo.environment["CARD"].flatMap { Library.shared.word($0) } }
@@ -78,6 +83,6 @@ struct RootView: View {
     }
     /// The accent color is for the chosen tab only, not for what is inside. The advertisement stands right above the tab bar, which stays where every iPhone has it.
     private func page(_ v: some View) -> some View {
-        VStack(spacing: 0) { v.frame(maxWidth: .infinity, maxHeight: .infinity); AdStrip() }.background(Color.white).tint(Color.ink)
+        VStack(spacing: 0) { v.frame(maxWidth: .infinity, maxHeight: .infinity); AdStrip() }.background(Color.paper).tint(Color.ink)
     }
 }
