@@ -236,8 +236,11 @@ final class ScreensTest: Screens {
     /// The strip and the advertisement at the start, with Google's test units. Run before Plus is bought.
     func test0_Ads() throws {
         app.launchEnvironment["ADS"] = "1"; open()
-        let strip = app.descendants(matching: .any)["ad-strip"].firstMatch
+        let strip = app.descendants(matching: .any).matching(identifier: "ad-strip").firstMatch
         XCTAssertTrue(strip.waitForExistence(timeout: 60)); sleep(12); shot("ad1-home")
+        // The strip stands above the tab bar (on the Duo the tabs are at the side).
+        let bar = app.tabBars.firstMatch
+        if bar.exists { print("STRIP", strip.frame, "BAR", bar.frame); XCTAssertLessThanOrEqual(strip.frame.maxY, bar.frame.minY + 1) }
         tap("tab-1"); shot("ad2-list"); tap("tab-2"); shot("ad3-record"); tap("tab-0")
         // The third time the app is opened: it is started again twice.
         for i in 0..<3 { app.terminate(); app.launch(); sleep(i == 2 ? 25 : 8); shot("ad4-open-\(i)") }

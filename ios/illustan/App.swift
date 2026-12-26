@@ -26,16 +26,13 @@ struct RootView: View {
     #endif
     @State private var tab = 0
     var body: some View {
-        VStack(spacing: 0) {
-            TabView(selection: $tab) {
-                Tab("ホーム", systemImage: "house", value: 0) { page(HomeView()) }
-                Tab("単語一覧", systemImage: "list.bullet", value: 1) { page(WordListView()) }
-                Tab("記録", systemImage: "calendar", value: 2) { page(RecordView()) }
-            }
-            .tint(Color.sun)
-            .onChange(of: tab) { Haptic.pick.play() }
-            AdStrip()
+        TabView(selection: $tab) {
+            Tab("ホーム", systemImage: "house", value: 0) { page(HomeView()) }
+            Tab("単語一覧", systemImage: "list.bullet", value: 1) { page(WordListView()) }
+            Tab("記録", systemImage: "calendar", value: 2) { page(RecordView()) }
         }
+        .tint(Color.sun)
+        .onChange(of: tab) { Haptic.pick.play() }
         .background(Color.white)
         .foregroundStyle(Color.ink)
         .dynamicTypeSize(.large)
@@ -49,6 +46,7 @@ struct RootView: View {
         .task(id: phase) {
             if phase == .active { await ads.inFront() } else if phase == .background { ads.away() }
         }
+        .onChange(of: ads.canShow) { if !ads.canShow { AdStrip.drop() } }
         .onChange(of: study.plus) { if phase == .active { ads.startIfNeeded() } }
         #if DEBUG
         .overlay { if !probe.isEmpty { Text(probe).background(.white).accessibilityIdentifier("probe") } }
@@ -65,8 +63,8 @@ struct RootView: View {
             } else { study.save() }
         }
     }
-    /// The accent color is for the chosen tab only, not for what is inside.
+    /// The accent color is for the chosen tab only, not for what is inside. The advertisement stands right above the tab bar, which stays where every iPhone has it.
     private func page(_ v: some View) -> some View {
-        v.frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.white).tint(Color.ink)
+        VStack(spacing: 0) { v.frame(maxWidth: .infinity, maxHeight: .infinity); AdStrip() }.background(Color.white).tint(Color.ink)
     }
 }
