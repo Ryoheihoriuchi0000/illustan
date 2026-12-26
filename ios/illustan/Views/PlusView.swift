@@ -16,7 +16,7 @@ struct PlusView: View {
             PageHead(title: "Plusプラン") {
                 IconButton(name: "chevron.left", label: "戻る") { if step > 1 { step -= 1 } else { dismiss() } }.padding(.leading, -14).accessibilityIdentifier("plus-back")
             } right: { EmptyView() }
-            .frame(maxWidth: 560).frame(maxWidth: .infinity).background(Color.sun.ignoresSafeArea(edges: [.top, .horizontal]))
+            .frame(maxWidth: 560).frame(maxWidth: .infinity).background(Color.sun.ignoresSafeArea(edges: .top))
             ScrollView {
                 VStack(spacing: 0) {
                     headline.multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7).frame(minHeight: 34).padding(.horizontal, 20).padding(.bottom, 12)

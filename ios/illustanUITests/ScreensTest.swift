@@ -209,7 +209,9 @@ final class ScreensTest: Screens {
         wait("Plus is not on") { app.buttons["plan"].exists && !app.buttons["upgrade"].exists }
         tap("plan"); wheel(to: 15); tap("set"); tap("tab-0")
         app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("e0-settings-plus")
-        tap("accent"); tap("tone-own"); sleep(3); shot("e0-palette"); app.terminate(); open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        tap("accent"); tap("tone-own"); sleep(3); shot("e0-palette"); sleep(7); shot("e0-palette-10s")
+        print("PALETTE", app.debugDescription.split(separator: "\n").filter { $0.contains("Sheet") || $0.contains("Grid") || $0.contains("Color") || $0.contains("Remote") || $0.contains("カラー") }.prefix(20).joined(separator: "\nPALETTE "))
+        app.terminate(); open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("accent"); tap("tone-2137BF"); shot("e0-accent-blue"); tap("set"); XCTAssertTrue(app.buttons["accent"].waitForExistence(timeout: 10)); shot("e0-settings-blue"); tap("close")
         tap("tab-2"); shot("e0-record-blue"); tap("tab-0")
         // Plus is there from the first screen, every time.
