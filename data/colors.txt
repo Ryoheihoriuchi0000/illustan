@@ -473,7 +473,7 @@ awkward 896df706 2:ffd9b3,10:ffd9b3,17:7cc7ff,19:7cc7ff
 baby 8468e5db 0:ffd9b3
 babysit 78f920a8 2:ffd9b3,14:ffd9b3,21:e8f4ff,29:ffd9b3
 babysitter 78f920a8 2:ffd9b3,14:ffd9b3,21:e8f4ff,29:ffd9b3
-back 2fa6705c 4:ffe2b0,6:ff6b5a,8:c98a4b
+back c87de6eb 0:ffe2b0,2:ff6b5a,4:c98a4b
 background abb0ae66 2:ffd21f,5:4aa8ff,7:ffd9b3
 backpack 686e2392 0:ff6b5a,2:ff6b5a
 backpacker 12b07fa9 2:ffd9b3,8:7cc7ff,13:7cc7ff
@@ -3373,7 +3373,6 @@ literally 6b8698d9 3:ffe9a8
 literary fff682c8 0:ffe9a8,3:4fc26b,6:e5484d,8:ffd21f
 literate fc806d78 0:4aa8ff,2:ffd9b3,7:d9a066,10:ffe9a8,13:ffd95a
 literature 45d365bf 0:ffe9a8,3:ffd95a
-little 07a971ae 0:ffd9b3,3:7cc7ff
 live-up-to c4f04a8d 1:ffd21f,8:ffd9b3
 live 74bd9eb7 0:ffe2b0,2:ffd9b3,7:4aa8ff,8:ffd9b3,13:ff7b6b,14:ffd9b3,19:6fd08c,20:ffd9b3,25:a98bff,26:ffd9b3,31:ffc24a
 lively 99d9f7db 2:ffd9b3,10:ffd9b3
@@ -3763,7 +3762,7 @@ newsletter 45304a7e 0:ffe9a8
 newspaper b689710e 0:4aa8ff,2:ffd9b3,14:d9a066
 newsstand caf1c38c 0:fff0d6,2:ff6b5a,4:ff6b5a,8:ff6b5a,12:ff6b5a
 next-to 2e3b8f1f 0:ff9f5a,4:e0b07a,7:e0b07a,12:e0b07a
-next a2b40466 2:ffd9b3,10:ffd9b3
+next 4d1dbf5e 0:ffe9a8
 nice-to-meet-you 0b8aeddc 2:ffd9b3,10:ffd9b3
 nice ad57c9eb 2:ffd9b3,10:ffd9b3,16:cfe8ff
 nicely 4dd0be50 0:cfe8ff
@@ -3857,7 +3856,7 @@ of-course-not 72dfc65f 0:4aa8ff,2:ffd9b3
 of-course feea59c3 0:ffd9b3
 of d240c008 2:4aa8ff
 off-the-shelf 3635d416 0:ffe9a8,3:dba463,6:dba463,11:6db8ff
-off a76b07c4 0:8fd6a0
+off f3c16088 0:ffd95a
 offense 8301ddb5 2:ffd9b3,8:3f7fe0,10:6db8ff,15:ffd9b3,21:3f7fe0
 offensive 0a0d84ac 2:ffd9b3,14:ffd9b3
 offer 452535ad 0:ffd9b3,3:ff5a5a
