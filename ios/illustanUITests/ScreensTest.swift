@@ -261,6 +261,8 @@ final class ScreensTest: Screens {
 
     /// The owner looks through the drawings: right, left, a tap; closing the note changes nothing; the three folders.
     func testF_Check() throws {
+        // The same website as in testD: otherwise the words under "time" change between the two launches, and its card rightly comes back.
+        if let r = ProcessInfo.processInfo.environment["REMOTE"] { app.launchEnvironment["REMOTE"] = r }
         open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("check")
