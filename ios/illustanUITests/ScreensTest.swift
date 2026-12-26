@@ -318,6 +318,15 @@ final class ScreensTest: Screens {
         }
         XCTAssertEqual(app.staticTexts["core-score"].label, "8 / 9 正解"); shot("k7-score"); tap("core-end"); tap("core-back")
         XCTAssertTrue(app.descendants(matching: .any)["core-count"].firstMatch.label.contains("/ 48"))
+
+        // The owner looks at these drawings too, in a pile of their own.
+        tap("tab-0"); app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("check"); tap("check-core")
+        let card = el("check-card"), rest = app.staticTexts["check-rest"]
+        XCTAssertTrue(card.waitForExistence(timeout: 20)); shot("k8-check")
+        XCTAssertEqual(rest.label, "残り 250")
+        card.swipeRight(); sleep(1); XCTAssertEqual(rest.label, "残り 249"); shot("k8-check-2")
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93)).tap(); XCTAssertTrue(app.buttons["note-save"].waitForExistence(timeout: 10)); app.typeText("abc"); shot("k8-note"); tap("note-save")
+        sleep(1); XCTAssertEqual(rest.label, "残り 248"); tap("check-list"); shot("k9-fix"); tap("folder-ok"); shot("k9-ok")
     }
 
     /// The owner looks through the drawings: right, left, a tap; closing the note changes nothing; the three folders.

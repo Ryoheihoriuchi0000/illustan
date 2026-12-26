@@ -15,12 +15,45 @@ struct Verdict: Codable, Equatable {
     var drawing: String  // a drawing that changes afterwards, or the words under it, comes back to be looked at again
 }
 
+/// A drawing to look at: of a word, or one of "コア" ("core:off", "core:off/get off").
+@MainActor struct CheckItem: Identifiable {
+    enum Art { case word(Word), core(String) }
+    let id: String, w: String, pos: String, ja: String, en: String, tr: String, art: Art
+    init(_ x: Word) { id = x.id; w = x.w; pos = x.pos; ja = x.ja; en = x.en; tr = x.tr; art = .word(x) }
+    private init(id: String, w: String, pos: String, ja: String, en: String, tr: String, core: String) { self.id = id; self.w = w; self.pos = pos; self.ja = ja; self.en = en; self.tr = tr; art = .core(core) }
+    static let core: [CheckItem] = CoreGroup.all.flatMap { g in
+        g.cores.flatMap { c in
+            [CheckItem(id: "core:" + c.w, w: c.w, pos: g.name, ja: c.ja, en: c.ask[0][0].replacingOccurrences(of: "＿", with: "*" + c.w.replacingOccurrences(of: "-", with: "") + "*"), tr: c.ask[0][1], core: c.p)]
+                + c.items.compactMap { i in i.p.map { CheckItem(id: "core:\(c.w)/\(i.w ?? "")", w: i.w ?? "", pos: i.rest.map { "\(c.w) ＋ \($0)" } ?? c.w, ja: i.ja ?? "", en: i.en ?? "", tr: i.tr ?? "", core: $0) } }
+        }
+    }
+    var isCore: Bool { if case .core = art { true } else { false } }
+    var note: String? { if case .word(let x) = art { Pictures.shared.note(x) } else { nil } }
+    var approved: Bool { if case .word(let x) = art { Pictures.shared.approved(x) } else { false } }
+    var hash: String {
+        let d = switch art { case .word(let x): Pictures.shared.text(x) + Data((note ?? "").utf8); case .core(let p): Data(p.utf8) }
+        return SHA256.hash(data: d).prefix(4).map { String(format: "%02x", $0) }.joined()
+    }
+}
+private struct CheckPicture: View {
+    let item: CheckItem, side: CGFloat
+    var color = false
+    var body: some View {
+        switch item.art {
+        case .word(let x): PictureView(word: x, side: side, color: color)
+        case .core(let p): CoreArt(p: p, side: side * 0.86).padding(side * 0.07)
+        }
+    }
+}
+
 @MainActor @Observable
 final class Checks {
     static let shared = Checks()
     private(set) var all: [String: Verdict] = [:]
-    private(set) var rest: [Word] = []
-    private(set) var before: [Word] = []  // approved before this screen: they stand in the folder too, and are not part of the report
+    private(set) var words: [CheckItem] = []  // not looked at yet
+    private(set) var cores: [CheckItem] = []
+    private(set) var before: [CheckItem] = []  // approved before this screen: they stand in the folder too, and are not part of the report
+    @ObservationIgnored private let core = Dictionary(uniqueKeysWithValues: CheckItem.core.map { ($0.id, $0) })
     @ObservationIgnored private let file = URL.applicationSupportDirectory.appending(path: "check.json")
 
     private init() {
@@ -35,19 +68,21 @@ final class Checks {
         return t.environment != .production
         #endif
     }
+    private func item(_ id: String) -> CheckItem? { core[id] ?? Library.shared.word(id).map { CheckItem($0) } }
     func refresh() {
-        all = all.filter { id, v in Library.shared.word(id).map { hash($0) == v.drawing } ?? false }
+        all = all.filter { id, v in item(id).map { $0.hash == v.drawing } ?? false }
         let open = Library.shared.words.filter { all[$0.id] == nil }
-        rest = open.filter { !Pictures.shared.approved($0) }; before = open.filter { Pictures.shared.approved($0) }
+        words = open.filter { !Pictures.shared.approved($0) }.map { CheckItem($0) }; before = open.filter { Pictures.shared.approved($0) }.map { CheckItem($0) }
+        cores = CheckItem.core.filter { all[$0.id] == nil }
     }
-    func set(_ w: Word, _ k: Verdict.Kind?, _ text: String = "") {
-        all[w.id] = k.map { Verdict(kind: $0, text: text, date: .now, drawing: hash(w)) }
-        if k == nil { refresh() } else { rest.removeAll { $0.id == w.id }; before.removeAll { $0.id == w.id } }
+    func set(_ w: CheckItem, _ k: Verdict.Kind?, _ text: String = "") {
+        all[w.id] = k.map { Verdict(kind: $0, text: text, date: .now, drawing: w.hash) }
+        if k == nil { refresh() } else { words.removeAll { $0.id == w.id }; cores.removeAll { $0.id == w.id }; before.removeAll { $0.id == w.id } }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         if let d = try? JSONEncoder().encode(all) { try? d.write(to: file, options: .atomic) }
     }
-    func list(_ k: Verdict.Kind) -> [(word: Word, verdict: Verdict)] {
-        all.filter { $0.value.kind == k }.sorted { $0.value.date > $1.value.date }.compactMap { id, v in Library.shared.word(id).map { (word: $0, verdict: v) } }
+    func list(_ k: Verdict.Kind) -> [(word: CheckItem, verdict: Verdict)] {
+        all.filter { $0.value.kind == k }.sorted { $0.value.date > $1.value.date }.compactMap { id, v in item(id).map { (word: $0, verdict: v) } }
     }
     var report: String {
         Verdict.Kind.allCases.map { k in
@@ -55,29 +90,41 @@ final class Checks {
             return "【\(k.name)】\(l.count)\n" + (k == .fix ? l.map { "\($0.word.id)：\($0.verdict.text)" }.joined(separator: "\n") : l.map(\.word.id).joined(separator: ","))
         }.joined(separator: "\n\n")
     }
-    private func hash(_ w: Word) -> String { SHA256.hash(data: Pictures.shared.text(w) + Data((Pictures.shared.note(w) ?? "").utf8)).prefix(4).map { String(format: "%02x", $0) }.joined() }
 }
 
 struct CheckView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var move = CGSize.zero
     @State private var leaving = false
-    @State private var writing: Word?
+    @State private var writing: CheckItem?
     @State private var draft = ""
     @State private var list = false
     @State private var color = false  // a tap on the picture shows it in color; the next card starts in black and white
+    @AppStorage("check.core") private var core = false  // which of the two piles
     private let checks = Checks.shared
+    private var rest: [CheckItem] { core ? checks.cores : checks.words }
 
     var body: some View {
         VStack(spacing: 0) {
             PageHead(title: "絵の確認") {
                 IconButton(name: "xmark", label: "閉じる") { dismiss() }.padding(.leading, -10).accessibilityIdentifier("check-close")
             } right: { Button("一覧") { list = true }.buttonStyle(Pill()).accessibilityIdentifier("check-list") }
-            Text("残り \(checks.rest.count)").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.sub).accessibilityIdentifier("check-rest")
-            if let w = checks.rest.first {
+            HStack(spacing: 0) {
+                ForEach([false, true], id: \.self) { k in
+                    Button { core = k; draft = ""; color = false } label: {
+                        Text(k ? "コア" : "単語・熟語").font(.system(size: 14, weight: .bold)).frame(maxWidth: .infinity).frame(height: 36)
+                            .foregroundStyle(core == k ? .white : Color.ink).background(core == k ? Color.ink : .white).contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier(k ? "check-core" : "check-words").accessibilityAddTraits(core == k ? .isSelected : [])
+                }
+            }
+            .buttonStyle(Touch(feel: .pick)).clipShape(RoundedRectangle(cornerRadius: 12)).overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.ink, lineWidth: 2) }
+            .disabled(leaving).padding(.horizontal, 20).padding(.top, 2).padding(.bottom, 8)
+            Text("残り \(rest.count)").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.sub).accessibilityIdentifier("check-rest")
+            if let w = rest.first {
                 ZStack {
-                    if checks.rest.count > 1 { card(checks.rest[1], color: false) }
-                    card(w, color: color) { if !leaving { color.toggle(); Haptic.pick.play() } }
+                    if rest.count > 1 { card(rest[1], color: false) }
+                    card(w, color: color) { if !leaving, !w.isCore { color.toggle(); Haptic.pick.play() } }
                         .overlay(alignment: .top) { stamp }
                         .rotationEffect(.degrees(move.width / 25)).offset(move)
                         .onTapGesture { if !leaving { writing = w; Haptic.tap.play() } }
@@ -102,7 +149,7 @@ struct CheckView: View {
             CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft); draft = "" }
         }
         .onChange(of: side) { _, n in if !leaving { (n == 0 ? Haptic.back : .edge).play() } }
-        .onChange(of: checks.rest.first?.id) { draft = ""; color = false }
+        .onChange(of: rest.first?.id) { draft = ""; color = false }
         .fullScreenCover(isPresented: $list) { CheckList() }
     }
 
@@ -113,7 +160,7 @@ struct CheckView: View {
                 .padding(.horizontal, 18).padding(.vertical, 8).background(move.width > 0 ? Color.sun : Color.ink, in: Capsule()).padding(.top, 16)
         }
     }
-    private func end(_ g: DragGesture.Value, _ w: Word) {
+    private func end(_ g: DragGesture.Value, _ w: CheckItem) {
         guard !leaving else { return }
         let x = abs(g.predictedEndTranslation.width) > abs(g.translation.width) ? g.predictedEndTranslation.width : g.translation.width
         guard abs(x) > 130, abs(x) > abs(g.translation.height) else { withAnimation(.snappy) { move = .zero }; return }
@@ -122,15 +169,15 @@ struct CheckView: View {
             checks.set(w, x > 0 ? .ok : .later); move = .zero; leaving = false
         }
     }
-    private func card(_ w: Word, color: Bool, tap: @escaping () -> Void = {}) -> some View {
+    private func card(_ w: CheckItem, color: Bool, tap: @escaping () -> Void = {}) -> some View {
         VStack(spacing: 6) {
             GeometryReader { g in
                 let z = min(g.size.width, g.size.height)
-                PictureView(word: w, side: z - 6, color: color).padding(3).clipShape(RoundedRectangle(cornerRadius: 14)).card(14, width: 2)
+                CheckPicture(item: w, side: z - 6, color: color).padding(3).clipShape(RoundedRectangle(cornerRadius: 14)).card(14, width: 2)
                     .contentShape(Rectangle()).onTapGesture(perform: tap).frame(width: g.size.width, height: g.size.height)
             }
-            if let n = Pictures.shared.note(w) { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.sub) }
-            WordTitle(word: w, size: 34)
+            if let n = w.note { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.sub) }
+            Text(verbatim: w.w).font(.system(size: w.w.count > 22 ? 27 : 34, weight: .heavy)).lineLimit(w.w.count > 22 ? 2 : 1).minimumScaleFactor(0.45)
             Text("\(w.pos)　\(w.ja)").font(.system(size: 19, weight: .bold))
             marked(w.en, underline: true).font(.system(size: 15))
             Text(w.tr).font(.system(size: 13)).foregroundStyle(Color.sub)
@@ -142,7 +189,7 @@ struct CheckView: View {
 
 /// What to change. Closing it without saving leaves the drawing where it was.
 struct CheckNote: View {
-    let word: Word
+    let word: CheckItem
     @Binding var text: String
     let save: () -> Void
     @Environment(\.dismiss) private var dismiss
@@ -152,11 +199,11 @@ struct CheckNote: View {
         VStack(spacing: 14) {
             PageHead(title: "変更の指示") { EmptyView() } right: { IconButton(name: "xmark", label: "閉じる") { dismiss() }.padding(.trailing, -10).accessibilityIdentifier("note-close") }.padding(.horizontal, -20)
             HStack(alignment: .top, spacing: 12) {
-                PictureView(word: word, side: 96, color: false).padding(3).card(12, width: 2)
+                CheckPicture(item: word, side: 96).padding(3).card(12, width: 2)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: word.w).font(.system(size: 21, weight: .heavy))
                     Text(word.ja).font(.system(size: 15, weight: .bold))
-                    if let n = Pictures.shared.note(word) { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 13)).foregroundStyle(Color.sub) }
+                    if let n = word.note { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 13)).foregroundStyle(Color.sub) }
                 }
                 Spacer(minLength: 0)
             }
@@ -175,13 +222,13 @@ struct CheckNote: View {
 struct CheckList: View {
     @Environment(\.dismiss) private var dismiss
     @State private var kind = Verdict.Kind.fix
-    @State private var change: Word?
-    @State private var writing: Word?
+    @State private var change: CheckItem?
+    @State private var writing: CheckItem?
     @State private var draft = ""
     private let checks = Checks.shared
 
     var body: some View {
-        let l: [Word] = checks.list(kind).map(\.word) + (kind == .ok ? checks.before : [])
+        let l: [CheckItem] = checks.list(kind).map(\.word) + (kind == .ok ? checks.before : [])
         VStack(spacing: 0) {
             PageHead(title: "一覧") {
                 IconButton(name: "chevron.left", label: "戻る") { dismiss() }.padding(.leading, -14).accessibilityIdentifier("list-back")
@@ -209,20 +256,20 @@ struct CheckList: View {
             Button("指示を書く") { draft = checks.all[w.id]?.text ?? ""; writing = w; Haptic.tap.play() }
             if kind != .ok { Button("承認") { checks.set(w, .ok); Haptic.learned.play() } }
             if kind != .later { Button("却下・後回し") { checks.set(w, .later); Haptic.throwCard.play() } }
-            if !Pictures.shared.approved(w) { Button("未確認に戻す") { checks.set(w, nil); Haptic.back.play() } }
+            if !w.approved { Button("未確認に戻す") { checks.set(w, nil); Haptic.back.play() } }
             Button("キャンセル", role: .cancel) { Haptic.back.play() }
         }
         .sheet(item: $writing) { w in CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft) } }
     }
-    private func row(_ w: Word, _ v: Verdict?) -> some View {
+    private func row(_ w: CheckItem, _ v: Verdict?) -> some View {
         Button { change = w } label: {
             HStack(alignment: .top, spacing: 12) {
-                PictureView(word: w, side: 110, color: false).padding(3).card(12, width: 2)
+                CheckPicture(item: w, side: 110).padding(3).card(12, width: 2)
                 VStack(alignment: .leading, spacing: 3) {
                     if let v, !v.text.isEmpty { Text(v.text).font(.system(size: 16, weight: .heavy)).foregroundStyle(Color.onSun).padding(.horizontal, 6).padding(.vertical, 3).background(Color.sun, in: RoundedRectangle(cornerRadius: 6)) }
                     Text(verbatim: w.w).font(.system(size: 19, weight: .heavy))
                     Text("\(w.pos)　\(w.ja)").font(.system(size: 14, weight: .bold))
-                    if let n = Pictures.shared.note(w) { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 13)) }
+                    if let n = w.note { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 13)) }
                     marked(w.en, underline: true).font(.system(size: 13))
                     Text(w.tr).font(.system(size: 12)).foregroundStyle(Color.sub)
                     if let v { Text(v.date, format: .dateTime.year().month().day().hour().minute()).font(.system(size: 12)).foregroundStyle(Color.sub) }
