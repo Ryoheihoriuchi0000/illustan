@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import os
 import StoreKit
 
 /// Plus: what can be bought, and whether it is on. The App Store decides; the last answer is kept on the device,
@@ -59,7 +60,10 @@ final class PlusStore {
             case .pending: return .waiting
             @unknown default: return .failed
             }
-        } catch StoreKitError.userCancelled { return .cancelled } catch { return .failed }
+        } catch StoreKitError.userCancelled { return .cancelled } catch {
+            Logger(subsystem: "com.artemis.illustan", category: "plus").error("buy \(id, privacy: .public): \(String(reflecting: error), privacy: .public)")
+            return .failed
+        }
     }
 
     /// nil when the user closed the sign-in; otherwise whether Plus is on.

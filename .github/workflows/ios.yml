@@ -82,6 +82,7 @@ jobs:
             for _ in $(seq 18); do [ "$(sysctl -n vm.loadavg | awk '{print ($2 < 6)}')" = 1 ] && break; sleep 10; done; uptime  # 起動直後の重い間に始めると、アプリの起動が時間切れになる
             xcodebuild test-without-building -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd -resultBundlePath "$RUNNER_TEMP/$p.xcresult" $ONLY || bad=1
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$p.xcresult" --output-path "$RUNNER_TEMP/shots/$p" || true
+            [ $bad = 0 ] || xcrun simctl spawn "$id" log show --last 15m --style compact --predicate 'subsystem == "com.artemis.illustan" OR (process == "storekitd" AND messageType >= 16)' | grep -v "Failed to parse receipt" | cut -c1-500 > "$RUNNER_TEMP/shots/$p-store.log" || true  # 購入が失敗した時の理由
             xcrun simctl shutdown "$id" || true
           done
           exit $bad
