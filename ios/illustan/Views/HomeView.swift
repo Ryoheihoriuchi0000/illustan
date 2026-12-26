@@ -9,6 +9,7 @@ struct HomeView: View {
     @State private var settings = false
     @State private var buy = false
     @AppStorage(Hello.key) private var name = ""
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         let t = study.today, left = study.newLeft.count, reviews = study.reviews, done = left == 0 && reviews.isEmpty
@@ -16,6 +17,8 @@ struct HomeView: View {
             HStack {
                 Hello(name: name)
                 Spacer(minLength: 8)
+                IconButton(name: "star.bubble", label: "レビューを書く", size: 20) { openURL(URL(string: "https://apps.apple.com/app/id6852232717?action=write-review")!) }
+                    .padding(.trailing, -6).accessibilityIdentifier("review")
                 // Black lines without Plus, filled with the accent color with it.
                 IconButton(name: study.plus ? "crown.fill" : "crown", label: study.plus ? "Plusプラン、有効" : "Plusプラン", size: 20) { if !study.plus { buy = true } else if store.renews { manage = true } else { settings = true } }
                     .padding(.trailing, -6).accessibilityIdentifier("crown")
