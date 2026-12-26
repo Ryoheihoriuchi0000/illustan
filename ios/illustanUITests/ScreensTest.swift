@@ -345,11 +345,17 @@ final class ScreensTest: Screens {
         XCTAssertNotNil(ProcessInfo.processInfo.environment["CLOUD"], "no Firebase on this machine")
         let a = "a\(Int(Date.now.timeIntervalSince1970))@example.com", b = "b" + a.dropFirst()
         app.launchEnvironment["CLOUD"] = "emulator"
+        // Once the keyboard was there, XCTest calls everything "not hittable" (an empty window of the keyboard stays). A finger on the place shows whether it can really be pressed.
+        func tap(_ id: String) {
+            let e = app.descendants(matching: .any)[id].firstMatch
+            XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)")
+            if e.isHittable { e.tap() } else { e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+        }
         func start(fresh: Bool = false) {
             app.terminate(); app.launchEnvironment["FRESH"] = fresh ? "1" : nil; open()
             XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); app.launchEnvironment["FRESH"] = nil
         }
-        func settings() { app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["account"].waitForExistence(timeout: 20)) }
+        func settings() { tap("設定"); XCTAssertTrue(app.buttons["account"].waitForExistence(timeout: 20)) }
         func enter(_ mail: String, _ password: String, new: Bool = false, _ name: String? = nil) {
             tap("account"); if let name { shot(name) }
             if new { tap("account-other"); if let name { shot(name + "-new") } }
