@@ -240,7 +240,8 @@ final class ScreensTest: Screens {
         XCTAssertTrue(strip.waitForExistence(timeout: 60)); sleep(12); shot("ad1-home")
         tap("tab-1"); shot("ad2-list"); tap("tab-2"); shot("ad3-record"); tap("tab-0")
         // The third time the app is opened: it is started again twice.
-        for i in 0..<3 { app.terminate(); app.launch(); sleep(8); shot("ad4-open-\(i)") }
+        for i in 0..<3 { app.terminate(); app.launch(); sleep(i == 2 ? 25 : 8); shot("ad4-open-\(i)") }
+        print("OPENAD home hidden:", !app.buttons["start"].isHittable)
         app.terminate(); app.launchEnvironment["ADS"] = "probe"; app.launch()
         let p = app.staticTexts["probe"]
         if p.waitForExistence(timeout: 90) { print("PROBE", p.label); shot("ad5-probe") }

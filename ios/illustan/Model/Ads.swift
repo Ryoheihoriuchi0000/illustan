@@ -91,7 +91,11 @@ final class Ads: NSObject {
         }
         load()
         guard cover, !showing else { return }
-        let end = Date.now.addingTimeInterval(3)
+        var patience: TimeInterval = 3
+        #if DEBUG  // the machine of the UI test is slow; what is looked at is the advertisement itself
+        if ProcessInfo.processInfo.environment["ADS"] == "1" { patience = 30 }
+        #endif
+        let end = Date.now.addingTimeInterval(patience)
         while cover, !showing, Date.now < end, !Task.isCancelled { load(); if present() { return }; try? await Task.sleep(for: .milliseconds(100)) }
         if !showing { cover = false }  // it did not come in time: the app opens, and the next time is for it
     }
