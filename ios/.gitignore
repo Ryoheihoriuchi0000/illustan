@@ -1,0 +1,5 @@
+# made by ios/tools/data.js during the build
+illustan/Data/
+build/
+xcuserdata/
+illustan/GoogleService-Info.plist

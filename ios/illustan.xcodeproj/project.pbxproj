@@ -1,0 +1,341 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		11A000000000000000000001 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 11A000000000000000000002 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 11A000000000000000000003;
+			remoteInfo = illustan;
+		};
+		11A000000000000000000004 /* illustan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = illustan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		11A000000000000000000005 /* illustanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = illustanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		11A00000000000000000001B /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 11A00000000000000000001C /* GoogleMobileAds */; };
+		11A00000000000000000001F /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 11A000000000000000000021 /* FirebaseAuth */; };
+		11A000000000000000000020 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 11A000000000000000000022 /* FirebaseFirestore */; };
+		11A000000000000000000024 /* illustan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = illustan.entitlements; sourceTree = "<group>"; };
+		11A00000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		11A000000000000000000006 /* illustan */ = {isa = PBXFileSystemSynchronizedRootGroup; path = illustan; sourceTree = "<group>"; };
+		11A000000000000000000007 /* illustanUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = illustanUITests; sourceTree = "<group>"; };
+		11A000000000000000000008 = {
+			isa = PBXGroup;
+			children = (
+				11A000000000000000000006 /* illustan */,
+				11A000000000000000000007 /* illustanUITests */,
+				11A00000000000000000001E /* Info.plist */,
+				11A000000000000000000024 /* illustan.entitlements */,
+				11A000000000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		11A000000000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				11A000000000000000000004 /* illustan.app */,
+				11A000000000000000000005 /* illustanUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		11A00000000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11A00000000000000000000B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				11A00000000000000000001B /* GoogleMobileAds in Frameworks */,
+				11A00000000000000000001F /* FirebaseAuth in Frameworks */,
+				11A000000000000000000020 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11A00000000000000000000C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11A00000000000000000000D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11A00000000000000000000E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11A00000000000000000000F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		11A000000000000000000003 /* illustan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 11A000000000000000000010;
+			buildPhases = (
+				11A00000000000000000000A /* Sources */,
+				11A00000000000000000000B /* Frameworks */,
+				11A00000000000000000000C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				11A000000000000000000006 /* illustan */,
+			);
+			name = illustan;
+			packageProductDependencies = (
+				11A00000000000000000001C /* GoogleMobileAds */,
+				11A000000000000000000021 /* FirebaseAuth */,
+				11A000000000000000000022 /* FirebaseFirestore */,
+			);
+			productName = illustan;
+			productReference = 11A000000000000000000004;
+			productType = "com.apple.product-type.application";
+		};
+		11A000000000000000000012 /* illustanUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 11A000000000000000000013;
+			buildPhases = (
+				11A00000000000000000000D /* Sources */,
+				11A00000000000000000000E /* Frameworks */,
+				11A00000000000000000000F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				11A000000000000000000011,
+			);
+			fileSystemSynchronizedGroups = (
+				11A000000000000000000007 /* illustanUITests */,
+			);
+			name = illustanUITests;
+			productName = illustanUITests;
+			productReference = 11A000000000000000000005;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		11A000000000000000000011 = {
+			isa = PBXTargetDependency;
+			target = 11A000000000000000000003 /* illustan */;
+			targetProxy = 11A000000000000000000001;
+		};
+		11A000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					11A000000000000000000012 = {
+						TestTargetID = 11A000000000000000000003;
+					};
+				};
+			};
+			buildConfigurationList = 11A000000000000000000014;
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ja,
+				Base,
+			);
+			mainGroup = 11A000000000000000000008;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				11A00000000000000000001D /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 11A000000000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				11A000000000000000000003 /* illustan */,
+				11A000000000000000000012 /* illustanUITests */,
+			);
+		};
+		11A000000000000000000015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PU8BS2QNR5;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		11A000000000000000000016 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PU8BS2QNR5;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		11A000000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				ENABLE_PREVIEWS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = illustan.entitlements;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ロゼ";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.artemis.illustan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		11A000000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				ENABLE_PREVIEWS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = illustan.entitlements;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ロゼ";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.artemis.illustan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		11A000000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.artemis.illustan.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = illustan;
+			};
+			name = Debug;
+		};
+		11A00000000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.artemis.illustan.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = illustan;
+			};
+			name = Release;
+		};
+		11A000000000000000000014 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11A000000000000000000015 /* Debug */,
+				11A000000000000000000016 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		11A000000000000000000010 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11A000000000000000000017 /* Debug */,
+				11A000000000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		11A000000000000000000013 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11A000000000000000000019 /* Debug */,
+				11A00000000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		11A00000000000000000001D /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.14.0;
+			};
+		};
+		11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.15.0;
+			};
+		};
+		11A000000000000000000021 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		11A000000000000000000022 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 11A000000000000000000023 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		11A00000000000000000001C /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 11A00000000000000000001D /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+	};
+	rootObject = 11A000000000000000000002 /* Project object */;
+}

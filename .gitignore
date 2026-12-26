@@ -2,3 +2,4 @@ site/
 node_modules/
 __pycache__/
 data/fit.json
+ios/illustan/GoogleService-Info.plist

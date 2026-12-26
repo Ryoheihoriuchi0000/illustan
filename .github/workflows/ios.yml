@@ -1,0 +1,110 @@
+# iOS アプリ（ios/）のビルドの確認。コミット文に [check] がある push で動く。App Store Connect には送らない。
+# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけに、[core] なら「コア」タブの分だけ、[account] ならアカウントの分だけ、[first] なら前半だけ、[small] なら小さい iPhone だけにする。[store] も入れると、iPhone Pro はストア画像に使う画面だけを撮る（Duo は全部）。
+# 単語と絵は、公開中のサイト（gh-pages）から取り出して入れる。
+name: iOS build
+on:
+  push:
+    branches: ['**', '!gh-pages', '!bad-reports']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # 端末ごと、試験の前半と後半ごとに機械を分けて、同時に動かす。1つの試験だけの時は、分けない。
+  plan:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[check]')
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    steps:
+      - id: m
+        env: { MSG: "${{ github.event.head_commit.message }}" }
+        run: |
+          node -e '
+          const T="illustanUITests/ScreensTest/",m=process.env.MSG||"",first=["test0_Ads","testA_Walk","testB_Many","testC_Long"].map(t=>T+t);
+          const one=m.includes("[icon]")?"testD_NewPicture":m.includes("[core]")?"testH_Core":m.includes("[account]")?"testI_Account":"";
+          const half=[["1",first.map(t=>"-only-testing:"+t).join(" ")],["2",["illustanUITests/StoreTest",...first].map(t=>"-skip-testing:"+t).join(" ")]];
+          const parts=one?[[one,"-only-testing:"+T+one]]:m.includes("[first]")?half.slice(0,1):half;
+          const phones=[["xcode-27","Duo"],["macos-26","Pro"],["macos-26","small"]].filter(([,p])=>!m.includes("[small]")||p=="small");  // 折りたたみの Duo は Xcode 27 にしかない
+          const store=m.includes("[store]")&&!one;
+          const include=phones.flatMap(([vm,phone])=>store&&vm!="xcode-27"?(phone=="Pro"?[{vm,phone,part:"store",only:"-only-testing:illustanUITests/StoreTest"}]:[]):parts.map(([part,only])=>({vm,phone,part,only})));
+          console.log("matrix="+JSON.stringify({include}))' >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    concurrency: { group: "ios-${{ github.ref }}-${{ matrix.phone }}-${{ matrix.part }}", cancel-in-progress: true }  # 新しい版を送ったら、前の版の確認は止める
+    runs-on: ${{ matrix.vm }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: live }
+      - name: Xcode を選ぶ
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: 単語と絵のデータを作る
+        run: node ios/tools/data.js live ios/illustan/Data
+      - name: 確認用に、time の絵だけ古い絵にしておく（アプリがサイトの絵に替えるかを見る）
+        if: matrix.part != 'store'
+        run: |
+          echo '<svg viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><path d="M100 100L500 500M500 100L100 500" fill="none" stroke="#111" stroke-width="60"/></svg>' > live/i/time.svg
+          node ios/tools/data.js live ios/illustan/Data
+      - name: 確認用のサイトの代わり（time の説明文だけ変えて、アプデなしで替わるかを見る）
+        run: |
+          cp -a live remote; git -C live show HEAD:i/time.svg > remote/i/time.svg
+          node -e 'const f=require("fs"),m=JSON.parse(f.readFileSync("ios/illustan/Data/more.json"));m.time.n="REMOTE＝OK";f.writeFileSync("more-new.json",JSON.stringify(m))'
+          node ios/tools/serve.js remote more-new.json; echo "TEST_RUNNER_REMOTE=$PWD/remote/app/1" >> "$GITHUB_ENV"
+      - name: 部品（Firebase など）を前回の分から取り出す（毎回取り直すと15分かかる）
+        id: parts
+        uses: actions/cache/restore@v4
+        with: { path: build/dd/SourcePackages, key: "parts-${{ hashFiles('ios/illustan.xcodeproj/project.pbxproj') }}", restore-keys: parts- }
+      - uses: actions/setup-java@v4
+        if: matrix.part == '2' || contains(matrix.only, 'testI_Account')
+        with: { distribution: temurin, java-version: 21 }
+      - name: アカウントの試験用に、この機械の中だけの Firebase を動かす（本物にはつながない）
+        if: matrix.part == '2' || contains(matrix.only, 'testI_Account')
+        run: |
+          cd ios/cloud; nohup npx -y firebase-tools@15 emulators:start --debug --only auth,firestore --project demo-roze > "$RUNNER_TEMP/firebase.log" 2>&1 &
+          for _ in $(seq 60); do curl -s localhost:8080 > /dev/null && curl -s localhost:9099 > /dev/null && break; sleep 3; done
+          curl -sf localhost:9099 || { cat "$RUNNER_TEMP/firebase.log"; exit 1; }
+          echo "TEST_RUNNER_CLOUD=1" >> "$GITHUB_ENV"
+      - name: 画面を順に開いて撮る
+        env: { ONLY: "${{ matrix.only }}", PHONES: "${{ matrix.phone }}" }
+        run: |
+          bad=0; mkdir -p "$RUNNER_TEMP/shots"
+          for p in $PHONES; do
+            id=$(xcrun simctl list devices available -j | python3 ios/tools/device.py $p)
+            xcrun simctl boot "$id" &
+            xcodebuild build-for-testing -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= -quiet  # 署名がないと、試験の中の購入が notEntitled になる
+            date +"ビルド済み %T"; wait; xcrun simctl bootstatus "$id"; date +"起動済み %T"
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState discharging --batteryLevel 100 --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 || true
+            for _ in $(seq 18); do [ "$(sysctl -n vm.loadavg | awk '{print ($2 < 6)}')" = 1 ] && break; sleep 10; done; uptime  # 起動直後の重い間に始めると、アプリの起動が時間切れになる
+            xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/illustan.app  # 先に入れておかないと、試験用の店ではなく本物の App Store につながる
+            xcodebuild test-without-building -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd -resultBundlePath "$RUNNER_TEMP/$p.xcresult" $ONLY || bad=1
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$p.xcresult" --output-path "$RUNNER_TEMP/shots/$p" || true
+            [ $bad = 0 ] || xcrun simctl spawn "$id" log show --last 15m --style compact --predicate 'subsystem == "com.artemis.illustan" OR (process == "storekitd" AND messageType >= 16)' | grep -v "Failed to parse receipt" | cut -c1-500 > "$RUNNER_TEMP/shots/$p-store.log" || true  # 購入が失敗した時の理由
+            xcrun simctl shutdown "$id" || true
+          done
+          exit $bad
+      - name: アカウントの試験が落ちた時に、どこで止まったかを出す
+        if: failure() && (matrix.part == '2' || contains(matrix.only, 'testI_Account'))
+        run: |
+          curl -s -m 10 -w 'auth %{http_code} %{time_total}\n' localhost:9099 || true
+          lsof -nP -iTCP:9099 -iTCP:8080 | head; uptime; vm_stat | head -4
+          grep -vE 'Bearer|idToken|password' "$RUNNER_TEMP/firebase.log" | tail -60 || true
+          xcrun simctl spawn booted log show --last 15m --style compact --predicate 'process == "illustan" AND (subsystem CONTAINS "firebase" OR eventMessage CONTAINS "9099" OR eventMessage CONTAINS "Firebase")' | cut -c1-300 | tail -60 || true
+      - name: 部品を次回のために残す
+        if: always() && steps.parts.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with: { path: build/dd/SourcePackages, key: "${{ steps.parts.outputs.cache-primary-key }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ matrix.phone }}-${{ matrix.part }}", path: "${{ runner.temp }}/shots", retention-days: 7, if-no-files-found: ignore }
+      - name: 署名なしのビルドの確認（先にすると、画面を撮る時に機械のメモリが足りなくなる）
+        if: always() && matrix.vm == 'xcode-27' && matrix.part == '1'
+        run: xcodebuild -project ios/illustan.xcodeproj -scheme illustan -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: アイコンが入っているかの確認
+        if: always() && matrix.vm == 'xcode-27' && matrix.part == '1'
+        run: plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw build/dd/Build/Products/Release-iphoneos/illustan.app/Info.plist

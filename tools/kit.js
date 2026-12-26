@@ -43,7 +43,8 @@ const head=(x,y,m='happy',k=1,o={})=>{const H=HAIR[o.hair]||['',''];return at(x,
 const crowd=(x,y=510,n=5,k=.5,gap=62,m='flat')=>Array.from({length:n},(_,i)=>man(x+(i-(n-1)/2)*gap,{y,k,m})).join('');
 
 // ---- props ---- g = stands on ground: name(x, k=1, y=510, rot, flip);  f = floats, centred: name(x, y, k=1, rot, flip)
-const g=s=>(x,k=1,y=510,rot=0,flip=0)=>at(x,y,k,s,rot,flip), f=s=>(x,y,k=1,rot=0,flip=0)=>at(x,y,k,s,rot,flip);
+// a scale over 20 can only be a height given in the wrong place, so the two are swapped back
+const g=s=>(x,k=1,y=510,rot=0,flip=0)=>{if(k>20)[k,y]=[y==510?1:y,k];return at(x,y,k,s,rot,flip)}, f=s=>(x,y,k=1,rot=0,flip=0)=>{if(k>20)[y,k]=[k,y];return at(x,y,k,s,rot,flip)};
 const win=(xs,ys,w=20,h=26)=>xs.flatMap(X=>ys.map(Y=>r(X-w/2,Y,w,h,'b',2))).join('');
 const PG={
 desk:r(-130,-112,260,14,'b')+p('M-112 -100V0M112 -100V0'), table:p('M-90 -100H90M-66 -100V0M66 -100V0'),
