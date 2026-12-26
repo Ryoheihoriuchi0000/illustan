@@ -47,6 +47,12 @@ final class ScreensTest: Screens {
         shop = try SKTestSession(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("illustan.storekit"))
         shop.clearTransactions(); shop.disableDialogs = true
     }
+    /// The star of the word that is open, not the one of the row behind it.
+    func star() {
+        var s: XCUIElement?
+        wait("no star to tap") { s = app.buttons.matching(identifier: "star").allElementsBoundByIndex.first(where: \.isHittable); return s != nil }
+        s?.tap()
+    }
     func wait(_ what: String, _ ok: () -> Bool) {
         for _ in 0..<40 { if ok() { return }; usleep(300_000) }
         XCTAssertTrue(ok(), what)
@@ -122,7 +128,7 @@ final class ScreensTest: Screens {
         XCTAssertEqual(times.values.reduce(0, +), 25); XCTAssertEqual(forms["picture"], 9); XCTAssertEqual(forms["japanese"], 10)
         shot("05-finished")
         app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'done-'")).firstMatch.tap()
-        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); tap("star"); tap("close"); XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); star(); tap("close"); XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
         tap("finish")
         XCTAssertEqual(today, "今日の10語　覚えた 10")
         shot("06-home-done")

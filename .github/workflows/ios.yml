@@ -1,5 +1,5 @@
 # iOS アプリ（ios/）のビルドの確認。コミット文に [check] がある push で動く。App Store Connect には送らない。
-# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけに、[core] なら「コア」タブの分だけ、[account] ならアカウントの分だけにする。[store] も入れると、iPhone Pro はストア画像に使う画面だけを撮る（Duo は全部）。
+# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけに、[core] なら「コア」タブの分だけ、[account] ならアカウントの分だけ、[first] なら前半だけにする。[store] も入れると、iPhone Pro はストア画像に使う画面だけを撮る（Duo は全部）。
 # 単語と絵は、公開中のサイト（gh-pages）から取り出して入れる。
 name: iOS build
 on:
@@ -21,7 +21,8 @@ jobs:
           node -e '
           const T="illustanUITests/ScreensTest/",m=process.env.MSG||"",first=["test0_Ads","testA_Walk","testB_Many","testC_Long"].map(t=>T+t);
           const one=m.includes("[icon]")?"testD_NewPicture":m.includes("[core]")?"testH_Core":m.includes("[account]")?"testI_Account":"";
-          const parts=one?[["1","-only-testing:"+T+one]]:[["1",first.map(t=>"-only-testing:"+t).join(" ")],["2",["illustanUITests/StoreTest",...first].map(t=>"-skip-testing:"+t).join(" ")]];
+          const half=[["1",first.map(t=>"-only-testing:"+t).join(" ")],["2",["illustanUITests/StoreTest",...first].map(t=>"-skip-testing:"+t).join(" ")]];
+          const parts=one?[["1","-only-testing:"+T+one]]:m.includes("[first]")?half.slice(0,1):half;
           const phones=[["xcode-27","Duo"],["macos-26","Pro"],["macos-26","small"]];  // 折りたたみの Duo は Xcode 27 にしかない
           const store=m.includes("[store]")&&!one;
           const include=phones.flatMap(([vm,phone])=>store&&vm!="xcode-27"?(phone=="Pro"?[{vm,phone,part:"store",only:"-only-testing:illustanUITests/StoreTest"}]:[]):parts.map(([part,only])=>({vm,phone,part,only})));
