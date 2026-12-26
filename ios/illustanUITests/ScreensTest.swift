@@ -329,6 +329,7 @@ final class ScreensTest: Screens {
         while !app.buttons["core-end"].exists, n < 14 {
             let ask = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH 'ask-'")).firstMatch
             XCTAssertTrue(ask.waitForExistence(timeout: 20)); let w = String(ask.identifier.dropFirst(4)); n += 1
+            shot("k6-ask-\(n)")  // the gap stands at the start, inside or at the end of a line
             if !missed {
                 shot("k6-question")
                 let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pick-' AND identifier != %@", "pick-" + w)).firstMatch

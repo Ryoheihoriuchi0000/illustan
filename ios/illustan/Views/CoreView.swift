@@ -260,7 +260,8 @@ struct CoreQuizView: View {
     private func sentence(_ q: CoreQuiz.Question, filled: Bool) -> Text {
         let p = q.en.split(separator: "＿", maxSplits: 1, omittingEmptySubsequences: false).map(String.init), key = q.core.w.replacingOccurrences(of: "-", with: "")
         let first = p[0].isEmpty || p[0].hasSuffix(". ")
-        let gap = filled ? Text(verbatim: first ? key.prefix(1).uppercased() + key.dropFirst() : key).underline() : Text(verbatim: String(repeating: "\u{00A0}", count: 11)).underline()
+        // Underscores, not underlined spaces: at the start or the end of a line the spaces were left out, and the line with them.
+        let gap = filled ? Text(verbatim: first ? key.prefix(1).uppercased() + key.dropFirst() : key).underline() : Text(verbatim: "_____")
         return Text(verbatim: p[0]) + gap + Text(verbatim: p.count > 1 ? p[1] : "")
     }
     private func words(_ q: CoreQuiz.Question, filled: Bool) -> some View {
