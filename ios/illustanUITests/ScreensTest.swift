@@ -186,7 +186,7 @@ final class ScreensTest: Screens {
         XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 10))
         app.terminate(); XCTAssertTrue(app.wait(for: .notRunning, timeout: 20))
         shot("23-after-home")
-        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icon = board.icons["illustan"].firstMatch
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icon = board.icons["ロゼッタ"].firstMatch
         XCTAssertTrue(icon.waitForExistence(timeout: 20))
         // Where the icon is, not whether it can be tapped: the simulator of the Duo says no to that even with the icon in full view.
         func there() -> Bool { for _ in 0..<8 { if !icon.frame.isEmpty, board.frame.contains(icon.frame) { return true }; usleep(500_000) }; return false }  // the page may still be moving
