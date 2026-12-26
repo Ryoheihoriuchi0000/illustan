@@ -48,6 +48,17 @@ final class ScreensTest: Screens {
         XCTAssertTrue(ok(), what)
     }
 
+    /// Turns the wheel to a number. It can start anywhere (a test before this one may have left it at 100), and only what is near it is on the screen.
+    func wheel(to n: Int) {
+        let e = app.descendants(matching: .any)["n-\(n)"].firstMatch
+        for _ in 0..<20 where !(e.exists && e.isHittable) {
+            let seen = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'n-'")).allElementsBoundByIndex.filter(\.isHittable).compactMap { Int($0.identifier.dropFirst(2)) }
+            guard let lo = seen.min(), let hi = seen.max() else { break }
+            tap("n-\(n < lo ? lo : hi)"); usleep(500_000)
+        }
+        tap("n-\(n)")
+    }
+
     var count: String { app.staticTexts["count"].label }
     /// The id of the word that is asked.
     var word: String {
@@ -196,7 +207,7 @@ final class ScreensTest: Screens {
         open()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60)); tap("tab-0"); tap("book"); tap("book-toeic/500"); tap("tab-2")
         wait("Plus is not on") { app.buttons["plan"].exists && !app.buttons["upgrade"].exists }
-        tap("plan"); tap("n-15"); tap("set"); tap("tab-0")
+        tap("plan"); wheel(to: 15); tap("set"); tap("tab-0")
         app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("e0-settings-plus")
         tap("accent"); tap("tone-own"); sleep(3); shot("e0-palette"); app.terminate(); open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("accent"); tap("tone-2137BF"); shot("e0-accent-blue"); tap("set"); XCTAssertTrue(app.buttons["accent"].waitForExistence(timeout: 10)); shot("e0-settings-blue"); tap("close")
