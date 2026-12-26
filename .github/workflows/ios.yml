@@ -9,17 +9,31 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  # 端末ごと、試験の前半と後半ごとに機械を分けて、同時に動かす。1つの試験だけの時は、分けない。
+  plan:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[check]')
-    concurrency: { group: "ios-${{ github.ref }}-${{ matrix.vm }}", cancel-in-progress: false }  # 機械を借りる待ちが長いので、始まった確認は最後まで通す
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    steps:
+      - id: m
+        env: { MSG: "${{ github.event.head_commit.message }}" }
+        run: |
+          node -e '
+          const T="illustanUITests/ScreensTest/",m=process.env.MSG||"",first=["test0_Ads","testA_Walk","testB_Many","testC_Long"].map(t=>T+t);
+          const one=m.includes("[icon]")?"testD_NewPicture":m.includes("[core]")?"testH_Core":"";
+          const parts=one?[["1","-only-testing:"+T+one]]:[["1",first.map(t=>"-only-testing:"+t).join(" ")],["2",["illustanUITests/StoreTest",...first].map(t=>"-skip-testing:"+t).join(" ")]];
+          const phones=[["xcode-27","Duo"],["macos-26","Pro"],["macos-26","small"]];  // 折りたたみの Duo は Xcode 27 にしかない
+          const store=m.includes("[store]")&&!one;
+          const include=phones.flatMap(([vm,phone])=>store&&vm!="xcode-27"?(phone=="Pro"?[{vm,phone,part:"store",only:"-only-testing:illustanUITests/StoreTest"}]:[]):parts.map(([part,only])=>({vm,phone,part,only})));
+          console.log("matrix="+JSON.stringify({include}))' >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    concurrency: { group: "ios-${{ github.ref }}-${{ matrix.phone }}-${{ matrix.part }}", cancel-in-progress: true }  # 新しい版を送ったら、前の版の確認は止める
     runs-on: ${{ matrix.vm }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix:
-        include:  # 折りたたみの Duo は Xcode 27 にしかない。待ちを短くするため、借りる機械は2台まで
-          - { vm: xcode-27, phones: Duo }
-          - { vm: macos-26, phones: small Pro }
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -31,7 +45,7 @@ jobs:
       - name: 単語と絵のデータを作る
         run: node ios/tools/data.js live ios/illustan/Data
       - name: 確認用に、time の絵だけ古い絵にしておく（アプリがサイトの絵に替えるかを見る）
-        if: "!contains(github.event.head_commit.message, '[store]') || matrix.vm == 'xcode-27'"
+        if: matrix.part != 'store'
         run: |
           echo '<svg viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><path d="M100 100L500 500M500 100L100 500" fill="none" stroke="#111" stroke-width="60"/></svg>' > live/i/time.svg
           node ios/tools/data.js live ios/illustan/Data
@@ -41,14 +55,14 @@ jobs:
           node -e 'const f=require("fs"),m=JSON.parse(f.readFileSync("ios/illustan/Data/more.json"));m.time.n="REMOTE＝OK";f.writeFileSync("more-new.json",JSON.stringify(m))'
           node ios/tools/serve.js remote more-new.json; echo "TEST_RUNNER_REMOTE=$PWD/remote/app/1" >> "$GITHUB_ENV"
       - name: 画面を順に開いて撮る
-        env: { ONLY: "${{ contains(github.event.head_commit.message, '[icon]') && '-only-testing:illustanUITests/ScreensTest/testD_NewPicture' || contains(github.event.head_commit.message, '[core]') && '-only-testing:illustanUITests/ScreensTest/testH_Core' || contains(github.event.head_commit.message, '[store]') && matrix.vm == 'macos-26' && '-only-testing:illustanUITests/StoreTest' || '-skip-testing:illustanUITests/StoreTest' }}", PHONES: "${{ contains(github.event.head_commit.message, '[store]') && matrix.vm == 'macos-26' && 'Pro' || matrix.phones }}" }
+        env: { ONLY: "${{ matrix.only }}", PHONES: "${{ matrix.phone }}" }
         run: |
           bad=0; mkdir -p "$RUNNER_TEMP/shots"
           for p in $PHONES; do
             id=$(xcrun simctl list devices available -j | python3 ios/tools/device.py $p)
             xcrun simctl boot "$id" &
             xcodebuild build-for-testing -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= -quiet  # 署名がないと、試験の中の購入が notEntitled になる
-            wait; xcrun simctl bootstatus "$id"
+            date +"ビルド済み %T"; wait; xcrun simctl bootstatus "$id"; date +"起動済み %T"
             xcrun simctl status_bar "$id" override --time 9:41 --batteryState discharging --batteryLevel 100 --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 || true
             for _ in $(seq 18); do [ "$(sysctl -n vm.loadavg | awk '{print ($2 < 6)}')" = 1 ] && break; sleep 10; done; uptime  # 起動直後の重い間に始めると、アプリの起動が時間切れになる
             xcodebuild test-without-building -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd -resultBundlePath "$RUNNER_TEMP/$p.xcresult" $ONLY || bad=1
@@ -58,10 +72,10 @@ jobs:
           exit $bad
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "shots-${{ matrix.vm }}", path: "${{ runner.temp }}/shots", retention-days: 7, if-no-files-found: ignore }
+        with: { name: "shots-${{ matrix.phone }}-${{ matrix.part }}", path: "${{ runner.temp }}/shots", retention-days: 7, if-no-files-found: ignore }
       - name: 署名なしのビルドの確認（先にすると、画面を撮る時に機械のメモリが足りなくなる）
-        if: always() && matrix.vm == 'xcode-27'
+        if: always() && matrix.vm == 'xcode-27' && matrix.part == '1'
         run: xcodebuild -project ios/illustan.xcodeproj -scheme illustan -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build -quiet
       - name: アイコンが入っているかの確認
-        if: always() && matrix.vm == 'xcode-27'
+        if: always() && matrix.vm == 'xcode-27' && matrix.part == '1'
         run: plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw build/dd/Build/Products/Release-iphoneos/illustan.app/Info.plist
