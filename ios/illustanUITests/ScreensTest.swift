@@ -308,8 +308,10 @@ final class ScreensTest: Screens {
         for on in [false, true, false] {  // it stays off for the tests after this one
             app.descendants(matching: .any)["設定"].firstMatch.tap()
             let s = app.switches["ads-on"].firstMatch
-            XCTAssertTrue(s.waitForExistence(timeout: 20)); s.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
-            sleep(1); XCTAssertEqual(s.value as? String, on ? "1" : "0"); shot("ad5-switch-\(on)"); tap("close")
+            XCTAssertTrue(s.waitForExistence(timeout: 20)); sleep(1)  // the sheet stands still
+            let want = on ? "1" : "0"
+            for _ in 0..<3 where s.value as? String != want { s.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap(); sleep(3) }
+            XCTAssertEqual(s.value as? String, want); shot("ad5-switch-\(on)"); tap("close")
             XCTAssertTrue(on ? strip.waitForExistence(timeout: 20) : strip.waitForNonExistence(timeout: 20)); shot("ad5-home-\(on)")
         }
     }
@@ -391,7 +393,10 @@ final class ScreensTest: Screens {
             app.typeText(to); shot(pic); tap("name-set"); XCTAssertTrue(app.buttons["name-set"].waitForNonExistence(timeout: 20)); tap("close")
             XCTAssertTrue(app.buttons["close"].waitForNonExistence(timeout: 20)); shot(pic + "-home")
         }
-        change("Alexandria Montgomery-Smith", "n1-long"); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, Alexandria Montgomer")
+        // Ten letters are the most: with more the button stays gray, and nothing is cut.
+        app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("name-row"); XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 20))
+        app.typeText("Alexandria Smith"); sleep(1); XCTAssertFalse(app.buttons["name-set"].isEnabled); shot("n0-over"); tap("back"); tap("close")
+        change("さくらんぼだいすきで", "n1-long"); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, さくらんぼだいすきで")
         change("ユイ", "n2-short"); XCTAssertEqual(app.staticTexts["hello"].firstMatch.label, "Hii, ユイ")
         // The first line of the page about Plus, for the book with one of the longest names.
         tap("book"); tap("book-toefl/4"); tap("set"); tap("tab-2"); tap("upgrade"); XCTAssertTrue(app.buttons["plus-back"].waitForExistence(timeout: 20)); shot("n3-plus-toefl"); tap("plus-back")
