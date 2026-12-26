@@ -39,7 +39,7 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $tab) {
             Tab("ホーム", systemImage: "house", value: 0) { page(HomeView()) }
-            Tab("コア", systemImage: "smallcircle.filled.circle", value: 3) { page(CoreListView()) }
+            Tab("コア", systemImage: "smallcircle.filled.circle", value: 3) { page(CoreListView(), ads: false) }
             Tab("単語一覧", systemImage: "list.bullet", value: 1) { page(WordListView()) }
             Tab("記録", systemImage: "calendar", value: 2) { page(RecordView()) }
         }
@@ -81,8 +81,8 @@ struct RootView: View {
             } else { study.save(); if p == .background, Account.on { Sync.shared.leave() } }
         }
     }
-    /// The accent color is for the chosen tab only, not for what is inside. The advertisement stands right above the tab bar, which stays where every iPhone has it.
-    private func page(_ v: some View) -> some View {
-        VStack(spacing: 0) { v.frame(maxWidth: .infinity, maxHeight: .infinity); AdStrip() }.background(Color.paper).tint(Color.ink)
+    /// The accent color is for the chosen tab only, not for what is inside. The advertisement stands right above the tab bar, which stays where every iPhone has it. コア has none: the button of its questions is there.
+    private func page(_ v: some View, ads: Bool = true) -> some View {
+        VStack(spacing: 0) { v.frame(maxWidth: .infinity, maxHeight: .infinity); if ads { AdStrip() } }.background(Color.paper).tint(Color.ink)
     }
 }
