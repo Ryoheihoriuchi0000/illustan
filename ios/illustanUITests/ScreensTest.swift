@@ -4,7 +4,8 @@ import XCTest
 /// Goes through the app from the real start screen, as a user would, and keeps a picture of every screen.
 class Screens: XCTestCase {
     let app = XCUIApplication()
-    static var asked = false
+    /// Kept on the simulator: after a failure the rest of the tests go on in a new process, and iOS asks only once.
+    static var asked: Bool { get { UserDefaults.standard.bool(forKey: "asked") } set { UserDefaults.standard.set(newValue, forKey: "asked") } }
     override func setUp() { continueAfterFailure = false }
 
     /// Opens the app. The first time, the question about tracking has to be the first thing on the screen.
@@ -231,7 +232,11 @@ final class ScreensTest: Screens {
         XCTAssertTrue(app.buttons["upgrade"].waitForExistence(timeout: 10)); shot("e3-record-ended"); tap("tab-0")
         tap("book"); tap("book-toeic/860"); tap("tab-1"); tap("find"); app.typeText("venture\n"); tap("row-venture"); shot("e3-word-ended"); tap("close")
         tap("tab-0"); tap("book"); tap("book-toeic/500")
-        try await shop.buyProduct(identifier: "com.artemis.illustan.plus.monthly")
+        // Buying again the way the user does it, on the purchase screen.
+        tap("tab-2"); tap("upgrade"); tap("plus-next"); tap("plus-all")
+        wait("no price") { app.buttons["plus-buy"].exists && app.buttons["plus-buy"].isEnabled }
+        tap("com.artemis.illustan.plus.monthly"); tap("plus-buy")
+        XCTAssertTrue(tab(0).waitForExistence(timeout: 60)); wait("still the purchase screen") { !app.buttons["upgrade"].exists && app.buttons["plan"].isHittable }; tap("tab-0")
         wait("Plus did not come back: \(today)") { today.hasPrefix("今日の15語") }
         shot("e4-home-again")
     }
