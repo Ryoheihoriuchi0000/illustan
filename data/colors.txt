@@ -4813,7 +4813,7 @@ roll-out 0a29ee00 0:cfd8e6,3:cfe8ff
 romance a6004713 0:ffe9a8,3:e5484d
 romantic 8f163778 2:ffd9b3,10:ffd9b3,20:d9a066,23:fff0d6,25:ff8a1f,27:e5484d
 roof 28b469d7 0:ff6b5a
-room 313c592d 0:ffe9a8,4:d9a066
+room c5d090e0 2:f0d48a,4:ffe9a8,8:d9a066,11:d9a066,13:c98a4b,15:d9a066
 roommate 91a092bb 2:ff6b5a,4:4aa8ff,6:ffd9b3,11:ff7b6b,13:ffd9b3,19:ffd9b3
 root 0bd88cc9 2:c98a4b,4:4fc26b
 rotation c2e21683 0:7cc7ff
