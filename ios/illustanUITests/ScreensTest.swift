@@ -413,6 +413,41 @@ final class ScreensTest: Screens {
         app.terminate(); app.launchEnvironment["CLOUD"] = nil
     }
 
+    /// One account with a password and with Apple. Deleting it needs Apple's code, so the page before it has to ask Apple: with the password it would only come back.
+    @MainActor func testJ_Both() async throws {
+        XCTAssertNotNil(ProcessInfo.processInfo.environment["CLOUD"], "no Firebase on this machine")
+        let mail = "j\(Int(Date.now.timeIntervalSince1970))@example.com"
+        func ask(_ what: String, _ body: [String: Any]) async throws -> [String: Any] {
+            var r = URLRequest(url: URL(string: "http://localhost:9099/identitytoolkit.googleapis.com/v1/accounts:\(what)?key=demo")!)
+            r.httpMethod = "POST"; r.setValue("application/json", forHTTPHeaderField: "Content-Type"); r.httpBody = try JSONSerialization.data(withJSONObject: body)
+            return try JSONSerialization.jsonObject(with: await URLSession.shared.data(for: r).0) as? [String: Any] ?? [:]
+        }
+        let made = try await ask("signUp", ["email": mail, "password": "secret12", "returnSecureToken": true])
+        let apple = #"{"sub":"apple-\#(mail)","email":"\#(mail)","email_verified":true}"#.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!
+        let both = try await ask("signInWithIdp", ["idToken": made["idToken"] as? String ?? "", "postBody": "providerId=apple.com&id_token=" + apple, "requestUri": "http://localhost", "returnSecureToken": true])
+        XCTAssertEqual(both["localId"] as? String, made["localId"] as? String, "\(both)")
+
+        app.launchEnvironment["CLOUD"] = "emulator"; app.launchEnvironment["FRESH"] = "1"; open()
+        let notNow = app.buttons.matching(NSPredicate(format: "label IN %@", ["Not Now", "今はしない"])).firstMatch
+        func tap(_ id: String) {
+            let e = app.descendants(matching: .any)[id].firstMatch
+            XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)")
+            if !e.isHittable, notNow.waitForExistence(timeout: 5) { notNow.tap() }
+            e.tap()
+        }
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
+        tap("設定"); tap("account"); tap("mail"); app.typeText(mail); tap("password"); app.typeText("secret12"); tap("account-go")
+        XCTAssertTrue(app.buttons["account-back"].waitForNonExistence(timeout: 30), "not signed in")
+        if notNow.waitForExistence(timeout: 20) { notNow.tap(); XCTAssertTrue(notNow.waitForNonExistence(timeout: 10)) }
+        tap("account"); sleep(1); tap("delete-account")
+        let yes = app.alerts.buttons["削除"].firstMatch
+        XCTAssertTrue(yes.waitForExistence(timeout: 20), "no question before deleting"); yes.tap()
+        XCTAssertTrue(app.staticTexts["アカウントを削除する前に本人確認をします。"].waitForExistence(timeout: 20)); shot("j1-proof")
+        XCTAssertFalse(app.secureTextFields["proof-password"].exists, "the password does not give Apple's code")
+        XCTAssertTrue(app.descendants(matching: .any)["apple"].firstMatch.exists, "no button of Apple")
+        app.terminate(); app.launchEnvironment["CLOUD"] = nil; app.launchEnvironment["FRESH"] = nil
+    }
+
     /// The owner looks through the drawings: right, left, a tap; closing the note changes nothing; the three folders.
     func testF_Check() throws {
         // The same website as in testD: otherwise the words under "time" change between the two launches, and its card rightly comes back.

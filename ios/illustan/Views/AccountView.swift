@@ -132,13 +132,14 @@ private struct ProofView: View {
             PageHead(title: "アカウントを削除") { EmptyView() } right: { IconButton(name: "xmark", label: "閉じる") { dismiss() }.padding(.trailing, -10) }
             VStack(spacing: 14) {
                 Text("アカウントを削除する前に本人確認をします。").font(.system(size: 15)).frame(maxWidth: .infinity, alignment: .leading)
-                if account.with("password") {
+                // Apple first: an account that also has a password still needs Apple's code to be deleted.
+                if account.with("apple.com") {
+                    AppleButton { r in check { await account.proveApple(r) } }
+                } else if account.with("password") {
                     SecureField("", text: $password, prompt: Text("パスワード").foregroundStyle(Color(white: 0.45))).textContentType(.password).modifier(Field {})
                         .accessibilityLabel("パスワード").accessibilityIdentifier("proof-password")
                     Button { check { await account.prove(password: password) } } label: { if busy { ProgressView().tint(.white) } else { Text("確認して削除") } }
                         .buttonStyle(BigButton()).disabled(busy || password.isEmpty)
-                } else if account.with("apple.com") {
-                    AppleButton { r in check { await account.proveApple(r) } }
                 } else {
                     GoogleButton { check { await account.proveGoogle() } }
                 }

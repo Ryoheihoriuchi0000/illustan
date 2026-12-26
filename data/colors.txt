@@ -15,7 +15,7 @@ a-number-of dd6e0a5f 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,14:6fd08c,16:ffd9b3,21:
 a-pair-of ba452e77 0:d8efff,2:ff7b6b,5:ff7b6b,8:d8efff,10:ffd9b3,18:ff6b5a,21:ff6b5a
 a-piece-of 42b694cf 0:ffd21f,3:ffd9b3
 a-slice-of 8e5b9c60 2:d8efff,4:ffd95a
-a-variety-of 79253d16 0:ff5a5a,20:4fc26b,24:ff8a1f,27:d99ad0
+a-variety-of ebacbb72 0:ff9f5a,2:ff9f5a,5:ff5a5a,8:ff5a5a,11:ff6b5a,15:ffd21f,17:ffd21f,21:ffb3c7,25:ff8a1f,27:ff6b5a,34:c98a4b,36:4fc26b
 a-wide-range-of 46921bd0 2:ff5a5a,5:ff6b5a,9:ffe9a8,12:8fd6a0
 abandon 2901caf8 2:ffd9b3,8:e0b07a,13:e0b07a,17:a9743f
 abandoned dcf20515 0:ffe2b0,2:ff6b5a,4:c98a4b
@@ -39,7 +39,7 @@ academic efdd4b1b 2:ffd9b3,11:ffe9a8,14:ffe9a8
 academy edeadfe9 0:cfe8ff,3:e5484d
 accent ce0d1b65 2:ffd9b3,20:ff5a5a,24:ff5a5a
 accept fc1e4f9e 2:ffd9b3,10:ffd9b3
-acceptable b49dd037 0:4aa8ff,2:ffd9b3
+acceptable 99be2950 2:ffd9b3,13:ffd9b3
 acceptance 844bd59d 2:ffd9b3,11:e8f4ff
 access 2b752378 9:ffd9b3,22:ffd9b3
 accessible b45325db 5:ffd9b3
@@ -85,7 +85,7 @@ actor daad664a 0:fff3b8,3:ffd9b3,9:ffd95a
 actress 11986ce9 0:fff3b8,3:ffd9b3,13:ffd95a
 actual 2f82195a 0:c98a4b,2:c98a4b,4:e2a35c,6:e2a35c,8:e2a35c
 actually a0612560 0:c98a4b,2:dba463,7:ff9f5a,11:e0b07a
-acumen a1074802 0:4aa8ff,2:ffd9b3,7:e5484d,9:ffd95a
+acumen 2ce67088 7:fff0d6,9:ff6b5a,12:fff0d6
 ad 248290f7 9:4aa8ff,11:ffd9b3,32:ffd9b3
 adapt 03aabddb 6:ffd9b3,16:ffd9b3
 adapt-to 117d48d0 3:ffd9b3,13:ffd9b3,21:3f7fe0
@@ -111,7 +111,7 @@ administrative 1bbdf849 0:4aa8ff,2:ffd9b3,14:d9a066
 administrator 192652ce 0:7cc7ff,22:7cc7ff,46:ffd9b3
 admiration 85988d12 0:4aa8ff,2:ffd9b3,7:e5484d,11:ffd9b3,19:ffd21f
 admire d8b80ad2 8:ffd9b3,22:ffd9b3
-admission f5625907 2:ffd9b3,10:ffd9b3,16:3f7fe0,18:ffd21f
+admission 36e42cc7 0:d9a066,8:ffd9b3,14:ffd21f
 admit df14b7b6 0:4aa8ff,2:ffd9b3
 adopted f3822d73 2:ffd9b3,10:ffd9b3,22:ffd9b3,30:e5484d
 adoption 4a1d5fba 2:7cc7ff,8:ffd9b3,16:e0b07a,21:e0b07a
@@ -223,6 +223,7 @@ ambiguous c22f8f42 2:4aa8ff,4:ffd9b3
 ambition 9fa48a72 0:4aa8ff,2:ffd9b3,7:eef6ff,9:ffd21f,12:d9a066,14:8fd6a0,17:e5484d
 ambitious 8317a83b 0:cfd8e6,4:ffd9b3,10:ffd21f
 ambulance 8dac7bdf 0:fff0d6
+ameliorate ee1c85e1 4:ffd9b3,10:ffd9b3
 amend 80cc6e8e 0:ffe9a8,5:ffd95a
 amendment 0b590bfc 6:ffd95a
 amenity 256f476f 5:b9c0cc,8:b9c0cc
@@ -231,6 +232,7 @@ amount c3d8ffe7 2:ffd21f,5:ffd21f,8:ffd21f,11:ffd21f,14:ffd21f,17:ffd21f,20:ffd2
 ample 9170a440 2:ff5a5a,5:ff5a5a,8:ff5a5a,11:ff5a5a,14:ff5a5a
 amuse a52fa080 0:ffd9b3,9:ffd95a,12:e5484d
 amused 6f9cbe4b 0:4aa8ff,12:d8efff,14:ffd9b3,19:e5484d
+amusement a98745cd 2:ffd9b3,7:b9c0cc
 amusing e96d4943 0:4aa8ff,2:ffd9b3,6:e5484d,8:ffd95a,11:e5484d,17:ffd9b3,23:ff6b5a
 an 66c15fd3 2:4fc26b
 analyst 05fe7fc6 0:bfe3ff,15:ffd9b3,23:d8efff,28:b9c0cc,30:ffb3c7
@@ -250,7 +252,7 @@ animation 62a40d3e 0:cfe8ff,3:ffb3c7,5:ffb3c7,7:ffd9b3,11:e0b07a
 anniversary f2313b38 4:a8e4ff
 announce c3164df9 0:fff3b8,3:ffd9b3,9:ffd21f
 announcement 9b91391e 0:4aa8ff,2:ffd9b3,6:e5484d,10:ff6b5a
-announcer 3f49f9db 0:4aa8ff,2:ffd9b3,6:e5484d,12:b9c0cc
+announcer 71c73dc1 4:4aa8ff,6:ffd9b3,15:d9a066
 annoy 657d9289 0:ffd9b3,6:4aa8ff
 annoyance 131508a8 0:4aa8ff,2:ffd9b3,8:ffd9b3,14:d8efff,16:d8efff,20:ffd9b3,26:d8efff,28:d8efff,32:ffd9b3,38:d8efff,40:d8efff
 annoyed aedfa116 0:4aa8ff,2:ffd9b3
@@ -266,7 +268,7 @@ anticipation cff85110 2:ffd9b3,8:cfe8ff,17:cfe8ff,20:e5484d
 antique c93cb627 0:4aa8ff,2:fff0d6
 anxiety 729edf8b 0:4aa8ff,2:ffd9b3,6:e5484d,8:b9c6d6,10:ffd21f
 anxious 7b146e89 0:4aa8ff,2:ffd9b3,7:b9c6d6,9:ffd21f
-anxiously 65b857c1 0:4aa8ff,2:ffd9b3,7:e8f4ff,11:7cc7ff
+anxiously 6cf753b6 0:4aa8ff,2:ffd9b3,8:7cc7ff,10:7cc7ff,20:ffd9b3,25:ffd21f
 any df21621c 0:ff5a5a,7:4fc26b,24:ffd21f,28:d8efff,30:4fc26b
 anybody 4fa38816 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,16:6fd08c,18:ffd9b3,25:a98bff,27:ffd9b3,32:ffc24a,34:ffd9b3
 anyhow f02074c7 2:ffd9b3
@@ -361,7 +363,7 @@ aside-from 344d2889 0:fff3d6,2:ff5a5a,5:ff5a5a,8:ff5a5a,11:ff5a5a,14:ff5a5a,17:f
 ask d5764609 6:ffd9b3,16:ffd9b3
 ask-a-to-b 5fdefbad 2:ffd9b3,11:dba463,16:ffd9b3
 ask-after 59c409bd 0:4aa8ff,2:ffd9b3,10:ff7b6b,12:ffd9b3
-ask-for 0bc07e81 0:4aa8ff,2:ffd9b3,6:e5484d,10:d8efff,12:4aa8ff
+ask-for 02d497bf 2:ffd9b3,10:ffd9b3
 asleep bb93d459 1:ff6b5a,3:ffd9b3,8:4aa8ff
 aspirin 3ed068a3 0:ffe9a8,7:ff5a5a,9:e5484d,11:ff5a5a,13:e5484d
 assault ade00f0b 2:ffd9b3,11:ffd9b3,17:ffb020
@@ -461,7 +463,7 @@ away 4eb29c1c 0:ffe2b0,2:ff6b5a,4:c98a4b,8:ffd9b3
 awe 72d1484d 2:ffd9b3
 awesome 17d62544 2:ffd9b3,9:ffd21f
 awful 881103b0 0:4aa8ff
-awkward 896df706 2:ffd9b3,10:ffd9b3,17:7cc7ff,19:7cc7ff
+awkward dd3b8150 0:4aa8ff,2:ffd9b3,4:ffd9b3,7:ffd9b3,13:ff7b6b,15:ffd9b3,17:ffd9b3,20:ffd9b3
 baby 8468e5db 0:ffd9b3
 babysit 78f920a8 2:ffd9b3,14:ffd9b3,21:e8f4ff,29:ffd9b3
 babysitter 78f920a8 2:ffd9b3,14:ffd9b3,21:e8f4ff,29:ffd9b3
@@ -507,7 +509,7 @@ bargain 2e92746e 0:ffd21f
 bark f38d2a34 0:e0b07a,5:e0b07a
 barn 601ea250 0:ff6b5a,2:ffe9a8
 barrel 6d909725 0:c98a4b
-barrier a69bd096 2:ffd9b3,13:e5484d
+barrier c84899f4 5:ffd9b3,17:ffd9b3
 base dbd7cf48 0:c98a4b
 baseball 9812791c 2:ffd9b3
 basement 2e54a9eb 0:ffe2b0,2:ff6b5a,4:c98a4b
@@ -565,7 +567,7 @@ be-eligible-for ef56ebe3 2:ffd9b3,8:b9c0cc,22:ffd9b3
 be-entitled-to b39194b2 2:ffd9b3,10:ffd21f,16:fff0d6
 be-equipped-with 6b64a43a 0:ff6b5a,4:cfe8ff
 be-equivalent-to 24e78097 0:ffd21f,2:ffd21f,6:ffd21f,8:ffd21f,11:ffd21f,13:ffd21f
-be-excited-about 2e664c55 0:4aa8ff,2:ffd9b3,6:e5484d,8:eef6ff,10:bfe0ff,15:e5484d
+be-excited-about 83bff759 2:ffd9b3,19:bfe0ff,21:e5484d
 be-exempt-from aae29e2b 2:ffd21f,10:ffd21f,21:ffd9b3
 be-expected-to 37a36275 12:ffd9b3
 be-faced-with c0327bed 2:ffd9b3,9:7cc7ff
@@ -574,7 +576,7 @@ be-famous-for 452cb821 2:ffd9b3,8:cfe8ff,10:b9c0cc,22:ffd21f,24:ffd21f,26:ffd21f
 be-far-from af578eb8 2:ffd9b3,8:ffe2b0,10:ff6b5a,12:c98a4b
 be-fond-of 77d155c8 2:ffd9b3,8:e0b07a,13:e0b07a,16:e5484d,18:e5484d
 be-fraught-with f0b346fc 2:ffd9b3,13:ff8a1f,16:e5484d,18:eef6ff,20:ffd21f,22:eef6ff,24:ffd21f
-be-free-to 5f810ab3 1:7cc7ff
+be-free-to d96b7782 6:ffd9b3,19:ffd9b3,26:ffd9b3
 be-from 3a692a3d 0:7cc7ff,3:ff5a5a,7:4aa8ff,9:ffd9b3
 be-glad-to 9b150ced 2:ffd9b3,8:e5484d,10:e5484d
 be-going-to 8b2563b5 3:ff6b5a
@@ -642,12 +644,12 @@ be-susceptible-to eb3751f2 0:4aa8ff,2:ffd9b3,7:ffd9b3,12:ffd9b3,17:ffd9b3,22:ffd
 be-tired-of d5cb9a01 0:4aa8ff,2:ffd9b3,7:4aa8ff,9:4aa8ff,11:4aa8ff,14:d9a066
 be-true-of 0148e18a 0:f4c542
 be-up-and-running 21498476 0:ffe9a8,3:e8f4ff
-be-used-for 855865ab 0:b9c0cc,5:e2a35c
+be-used-for 314bd231 5:b9c0cc,7:b9c0cc,16:b9c0cc,22:ffd95a,26:fff0d6
 be-used-to 6c74b8f3 3:ffd9b3
 be-vulnerable-to 6e710a60 2:ffd9b3
 be-willing-to d2f58219 2:ffd9b3,14:ffd9b3,22:ffd9b3
 be-worried-about 2d366da5 0:eef6ff,2:ff9f5a,6:e0b07a,13:4aa8ff,15:ffd9b3
-be-worth 1fd8e07b 0:ffd21f,5:ffd21f,7:ffd21f,9:ffd21f,11:ffd21f,13:ffd21f,15:ffd21f,17:ffd21f,19:ffd21f,21:ffd21f,23:ffd21f,25:ffd21f,27:ffd21f,29:ffd21f,31:ffd21f,33:ffd21f,35:ffd21f
+be-worth fe25bb66 9:ffd21f,11:fff0d6,14:fff0d6,17:fff0d6,20:fff0d6,23:fff0d6,26:fff0d6,29:fff0d6
 beach 61b80ec2 0:ffd21f,3:ff5a5a
 beam 8a797d5b 4:fff0d6
 bear 60e79b9e 4:ffd9b3
@@ -698,7 +700,7 @@ best 1ec24075 0:ffd21f,3:d9a066,8:ffd21f,10:ffd21f
 bet 09825fe5 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3
 better bfc4b88b 5:ffd21f
 between f7612e72 0:dba463,3:dba463
-beverage c6b3f8bc 0:cfe8ff,3:7cc7ff
+beverage 85647473 0:8fd6a0
 beyond a582ff76 0:8fd6a0,4:ffd21f
 bias 0d6c96e2 6:ffd9b3,11:4aa8ff,12:ffd9b3,18:ff7b6b
 biased 300dc798 2:ffd9b3,10:7cc7ff,12:7cc7ff,16:ffd9b3,22:ffb3c7,26:ff8a1f,30:ffd9b3,36:e5484d
@@ -769,7 +771,7 @@ bored fb58de9e 0:4aa8ff,2:ffd9b3,7:d9a066,9:e8f4ff,13:ffe9a8
 boredom fb58de9e 0:4aa8ff,2:ffd9b3,7:d9a066,9:e8f4ff,13:ffe9a8
 boring 4be65888 0:d8efff,5:c98a4b
 borrow 600a7508 2:ffd9b3,10:ffd9b3,16:ffe9a8,22:e8f4ff
-boss cc752133 0:4aa8ff,2:ffd9b3,7:ff6b5a,10:fff0d6,12:d9a066
+boss 3a0f2c03 12:ffd9b3,18:d9a066,20:d9a066,22:d9a066,24:d9a066
 both 35c74d9e 0:ff5a5a,5:4fc26b
 both-a-and-b 55d0ac16 0:ff5a5a,5:4fc26b
 bother b788d9f8 0:4aa8ff,2:ffd9b3,9:ffd9b3,15:d8efff,17:d8efff
@@ -852,7 +854,7 @@ bully e071bc54 2:ffd9b3,11:ffd9b3,20:ffd9b3,28:7cc7ff
 bump aa06207b 2:ffd9b3,11:ffb020
 bump-into 04e80022 2:ffd9b3,11:ffd9b3,18:ffb020
 bunch db11e77a 5:ffd9b3,17:ffd9b3,31:ffd21f,33:ffd21f
-burden a95804b4 2:ffd9b3,8:dba463
+burden c04e2d16 6:ffd9b3,13:7cc7ff,15:7cc7ff
 bureau 4b1aaa2a 0:fff0d6,5:4aa8ff,7:ffd9b3,12:ff7b6b,14:ffd9b3,21:6fd08c,23:ffd9b3,28:d9a066
 burgeoning 6d0ead46 2:4fc26b,4:4fc26b,7:4fc26b,9:4fc26b,12:4fc26b,14:4fc26b
 burger 9148f6f6 0:e2a35c,2:e2a35c,4:e2a35c
@@ -872,7 +874,7 @@ businessperson 50106e9c 2:ffd9b3,8:cfe8ff,11:c98a4b,13:bfe3ff,15:bfe3ff,17:bfe3f
 businesswoman 81d5ea97 0:4aa8ff,4:ffd9b3,14:cfd8e6,32:c98a4b
 busy 015e9dd4 2:ffd9b3,9:e8f4ff,12:fff0d6,15:cfd8e6
 but 9b44c567 0:ff5a5a,5:ffd21f
-butcher 8f556781 0:ff6b5a,2:ff6b5a,6:ff6b5a,10:ff6b5a,13:4aa8ff,15:ffd9b3,22:e2a35c,29:4aa8ff
+butcher 870de869 2:ffd9b3,24:4aa8ff
 butterfly fa7c0464 0:ff9f5a,2:ff9f5a
 button 1068a1a3 0:c98a4b,2:ffd9b3
 buy 089010cc 4:ffd9b3,10:fff0d6,20:8fd6a0
@@ -898,6 +900,7 @@ cake 91187306 0:ffb3c7,4:ff8a1f
 calculate 4e2a0539 2:ffd9b3,10:b9c0cc,12:ffb3c7
 calculation 7321805e 0:b9c0cc,2:ffb3c7
 calculator 4c8d9ebe 0:b9c0cc,2:ffb3c7
+calf 93e36a1b 28:ffd9b3
 call 9da51cbe 0:4aa8ff,2:ffd9b3
 call-back c16012c8 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3
 call-for 3f2daa98 10:ffd9b3,16:ff8a1f,18:ff8a1f,22:ffd9b3
@@ -934,7 +937,6 @@ capture 3af8e368 2:ffd9b3,11:ff9f5a,13:ff9f5a
 car 3bd31340 0:ff6b5a
 carbon c964d669 3:ffd21f
 carbon-dioxide 8cd773ec 0:ff6b5a,6:ffd21f
-card 7c599389 0:cfe8ff,3:e5484d
 care 58405c0d 3:ffd9b3,12:ffd9b3,26:e5484d
 care-about 756e6386 2:ffd9b3,8:e5484d
 care-for 261fd429 1:e8f4ff,3:4aa8ff,7:ffd9b3,17:e5484d,19:d8efff,21:4aa8ff
@@ -1131,7 +1133,7 @@ coat 0a3bc543 0:c98a4b,5:fff0d6
 code 1f67e7eb 0:cfd8e6
 coerce 4fee7369 2:ffd9b3,11:ffd9b3
 coffin d84579fc 2:e5484d
-coin 81ea037c 0:ffd21f
+coin 42524c43 0:ffd21f,2:ffd21f,5:ffd21f
 coincide 2d718404 0:bfe3ff,5:ffb3c7,9:ff8a1f,11:6ccf8a,13:6db8ff
 coincidence ed7cb32b 2:ffd9b3,11:ffd9b3,23:e5484d
 cola 54891647 5:ff6b5a
@@ -1143,7 +1145,7 @@ collapse 716157aa 3:bfe3ff,5:bfe3ff,7:bfe3ff,9:bfe3ff,17:bfe3ff,19:bfe3ff,21:bfe
 colleague 3299da2c 0:d9a066,3:4aa8ff,5:ffd9b3,10:e5484d,12:ff7b6b,14:ffd9b3,21:cfe8ff,23:cfd8e6,25:cfe8ff,27:cfd8e6,29:8fd6a0
 collect 7492686c 2:ffd21f,5:ffd21f,10:ffd21f,12:d8efff,14:ffd21f,17:ffd21f,20:ffd9b3,22:4fc26b,25:ffd21f
 collection a81b5f66 3:ff6b5a,7:fff0d6,9:ff6b5a,18:6ccf8a,20:6db8ff,25:bfe0ff,27:ff6b5a,29:fff0d6,31:c98a4b,37:eef6ff,39:ff6b5a,41:ff6b5a,45:ff8a1f
-collective b5e3cc0a 2:ffd9b3,10:ffd9b3,22:ffd9b3,31:ffd9b3,40:4aa8ff
+collective 8947af47 5:ffd9b3,12:ffd9b3,19:ffd9b3,26:ffd9b3
 collector d5bed666 2:ffd9b3,11:ff9f5a,13:ff9f5a,16:ffb3c7,19:4aa8ff,22:a8e4ff,24:ffd21f,26:ffd21f,28:ffd21f,30:ffd21f,32:fff0d6,34:fff0d6,36:fff0d6,38:fff0d6
 college cc48a06a 0:cfe8ff,3:e5484d,5:ffe9a8
 colony 84499c6a 4:ffd9b3,18:ffd9b3
@@ -1209,7 +1211,7 @@ compelling d478694c 22:ffd9b3,30:ffd9b3
 compensate f8a25dea 2:d8efff,8:ffd21f,14:ffd9b3
 compensate-for e6f75a91 2:ffd9b3,12:cfe8ff
 compensation c1509fc3 13:ffd9b3,19:d9a066
-compete d79cdb97 2:ffd9b3,10:ffd21f,12:ffd21f
+compete 036df1a5 2:ffd9b3
 competent 4790fe69 2:ffd9b3,8:b9c0cc
 competition 1259292a 5:ffd21f,8:d9a066
 competitive b109d333 2:ffd9b3,10:ffd9b3,18:ffd9b3,26:ffd9b3,32:ffd21f,35:d9a066,37:ffd21f,39:ffd21f
@@ -1221,7 +1223,6 @@ complaint 8bec145b 0:4aa8ff,2:ffd9b3,10:dba463
 complete 7283a426 4:d9a066,6:d9a066,8:d9a066
 completely a73c7875 0:ffe9a8
 completion 1f95d6f8 0:fff0d6,2:fff0d6
-complex 2a52a342 0:ffe9a8
 compliance bae6e679 9:ffd9b3
 complication 3daf61d4 3:ffd9b3
 compliment 08d02f07 0:4aa8ff,2:ffd9b3,9:7cc7ff,11:ffd9b3
@@ -1287,6 +1288,7 @@ conscious d207a3a1 0:4aa8ff,2:ffd9b3,6:e5484d
 consciousness d207a3a1 0:4aa8ff,2:ffd9b3,6:e5484d
 consensus ab2b4073 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,16:6fd08c,18:ffd9b3
 consent 5fa3cfaa 2:ffd9b3,13:ffd9b3
+consequence 4be6f5f2 2:ffd9b3,11:ffd21f,23:e8f4ff,25:4aa8ff
 conservation 7a5571e7 1:c98a4b,3:4fc26b,7:7cc7ff,11:4fc26b
 conservative 0d02110b 2:ffd9b3,8:c98a4b
 consider adb64936 2:ffd9b3,19:ff5a5a
@@ -1298,7 +1300,7 @@ consignment de3a4a7d 2:ffd9b3,8:3f7fe0,12:ffd9b3,20:cfe8ff
 consist 24b10e5d 6:ffd21f,8:e5484d
 consistency e70b82e2 0:ffe9a8,2:ffd21f,6:ffe9a8,8:ffd21f,12:ffe9a8,14:ffd21f,22:ffe9a8,25:ffe9a8,28:ffe9a8
 console 3e66cc9f 2:ffd9b3,10:ffd9b3,19:e5484d
-consolidate 108351ff 0:ffd21f
+consolidate c0567e85 45:fff0d6
 conspicuous 8fffe5d9 2:ffd9b3,10:ffd9b3,18:ffd9b3,30:ffd9b3,38:ffd9b3
 conspiracy a6f32dbd 0:4aa8ff,2:ffd9b3,7:3f7fe0,9:ff7b6b,11:ffd9b3,16:3f7fe0
 constant cc6e8413 0:ffd21f,12:ffd9b3
@@ -1314,7 +1316,7 @@ consultation 7533cfe7 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,14:e5484d,16:d9a066,23
 consume f577eaa5 0:e2a35c,2:e2a35c,4:e2a35c,10:e8f4ff
 consumer fff00355 2:ffd9b3,11:dba463,14:8fd6a0
 consumption 332049c4 0:7cc7ff,5:7cc7ff,7:e5484d
-contact 48d7ab43 1:cfe8ff,5:ffd9b3,10:4aa8ff
+contact 53f7ce0f 2:ffd9b3,10:ffd9b3,19:fff0d6
 contagious 38086ac5 2:ffd9b3,10:ffd9b3,35:ffd21f
 contain 22689501 0:d8efff,4:ffd9b3
 container 1d8088c2 0:d8efff
@@ -1324,7 +1326,6 @@ content a56e5323 0:fff0d6,3:8fd6a0,5:ffe9a8,8:8fd6a0
 contest 4419dae7 7:ffd9b3,15:ffd9b3,23:ffd9b3
 contestant e6ab5879 0:ffd9b3,2:4aa8ff,6:ffd9b3,8:ff7b6b
 contingency 931030eb 0:fff0d6,8:ff5a5a
-continual 8d24f818 2:ffd21f,6:ffd21f,10:ffd21f,14:ffd21f
 continually ad02869b 2:ffd21f,6:ffd21f,10:ffd21f,14:ffd21f
 continue ef1170ca 5:ffd9b3
 contract e55cfe02 4:ffd9b3
@@ -1341,7 +1342,7 @@ control 148e88d1 2:ffd9b3
 controller 5c5254f4 0:b9c0cc
 controversial f1a2449c 14:4aa8ff,16:ffd9b3,21:ff7b6b,25:ffd9b3,32:6fd08c,34:ffd9b3,40:a98bff,42:ffd9b3
 controversy ae893632 2:ffd9b3,11:ffd9b3,24:ffb020
-conundrum 0ab2765e 0:ffe9a8
+conundrum 228dda3b 0:fff0d6,16:ffd9b3,22:7cc7ff,24:7cc7ff
 convenience 1792bd48 0:fff0d6,2:ff6b5a,5:fff0d6
 convenient c7f648bc 0:ff6b5a,2:bfe3ff,13:c98a4b,15:cfd8e6,20:ffd9b3
 conveniently 6f369019 0:ffe2b0,2:ff6b5a,4:c98a4b,6:fff0d6,8:b9c0cc,11:fff0d6
@@ -1395,7 +1396,7 @@ count ca0ec01b 2:ffd9b3,8:ffe9a8,11:ffe9a8,14:ffe9a8
 count-on 2ca15625 2:ffd9b3,10:ffd9b3,16:e5484d
 counter 8fad7c1e 0:4aa8ff,2:ffd9b3,13:fff0d6,19:ffd9b3,25:fff0d6
 counterfeit 2197c291 0:8fd6a0,7:8fd6a0
-countless 81694c00 0:ffe9a8
+countless a540e028 0:ffd21f,2:ffd21f,4:ffd21f,6:ffd21f,8:ffd21f,10:ffd21f,12:ffd21f,14:ffd21f,16:ffd21f,18:ffd21f,20:ffd21f,22:ffd21f,24:ffd21f,26:ffd21f,28:ffd21f,30:ffd21f,32:ffd21f,34:ffd21f,36:ffd21f,38:ffd21f,40:ffd21f,42:ffd21f,44:ffd21f,46:ffd21f,48:ffd21f,50:ffd21f,52:ffd21f,54:ffd21f,56:ffd21f,58:ffd21f,60:ffd21f,62:ffd21f,64:ffd21f,66:ffd21f,68:ffd21f,70:ffd21f,72:ffd21f,74:ffd21f,76:ffd21f,78:ffd21f,80:ffd21f,82:ffd21f,84:ffd21f,86:ffd21f,88:ffd21f,90:ffd21f,92:ffd21f,94:ffd21f,96:ffd21f,98:ffd21f,100:ffd21f,102:ffd21f,104:ffd21f,106:ffd21f,108:ffd21f,110:ffd21f,112:ffd21f,114:ffd21f,116:ffd21f,118:ffd21f,120:ffd21f,122:ffd21f,124:ffd21f,126:ffd21f,128:ffd21f,130:ffd21f,132:ffd21f,134:ffd21f,136:ffd21f,138:ffd21f,140:ffd21f,142:ffd21f,144:ffd21f,146:ffd21f,148:ffd21f,150:ffd21f,152:ffd21f,154:ffd21f,156:ffd21f,158:ffd21f,160:ffd21f,162:ffd21f,164:ffd21f,166:ffd21f,168:ffd21f,170:ffd21f,172:ffd21f,174:ffd21f,176:ffd21f,178:ffd21f,180:ffd21f,184:ffd9b3
 country b97508d8 0:8fd6a0,4:e5484d
 countryside 372eb423 0:ff6b5a,2:ffe9a8,5:c99a6b,7:ffc9b8,14:c98a4b,16:4fc26b,20:ffd21f
 coup ae964dd8 2:ffd9b3,9:3f7fe0,13:ffd9b3,20:3f7fe0,22:bfe3ff,24:ff6b5a,28:e5484d,30:ffb020
@@ -1446,7 +1447,7 @@ crossroads 05fc36d1 0:e5484d,3:c98a4b,5:4fc26b,7:ffe2b0,9:ff6b5a,11:c98a4b
 crowded 09bdaf46 0:ffe9a8,2:4aa8ff,4:ffd9b3,9:ff7b6b,11:ffd9b3,18:6fd08c,20:ffd9b3,27:a98bff,29:ffd9b3,34:ffc24a,36:ffd9b3,41:4aa8ff,43:ffd9b3,50:ff7b6b,52:ffd9b3,57:6fd08c,59:ffd9b3
 crown a5185cb0 0:ffd21f
 cruel 20c48dfe 0:e0b07a,5:e0b07a
-cruelty 4d90d6b7 2:ffd9b3,9:e0b07a,14:e0b07a,17:a9743f,19:a9743f
+cruelty f48336c6 16:ffd9b3,28:7cc7ff,30:7cc7ff
 cruise 238b37e7 0:ff6b5a,2:fff0d6,4:c98a4b,7:4aa8ff,10:ffd21f
 crush 345c4bdf 2:ffd9b3,10:ffd9b3,20:e5484d,22:e5484d
 cry 1dcab23f 0:ffd9b3,5:7cc7ff,7:7cc7ff
@@ -1572,7 +1573,7 @@ democratic 07a3dd50 1:4aa8ff,3:ffd9b3,8:fff0d6,11:c98a4b,17:ffd9b3,23:fff0d6,27:
 demolish 8dcc4db1 15:ffe8cf
 demonstrate b2841fef 0:ffd9b3,19:d9a066
 demonstration 88307911 0:ffd9b3,5:4aa8ff,8:fff0d6
-dense 45af2a3b 0:c98a4b,2:4fc26b,4:c98a4b,6:4fc26b,8:c98a4b,10:4fc26b,12:c98a4b,14:4fc26b,16:c98a4b,18:4fc26b,20:c98a4b,22:4fc26b,24:c98a4b,26:4fc26b,28:c98a4b,30:4fc26b,32:c98a4b,34:4fc26b
+dense f99fcd6c 0:ffe9a8,2:ffd9b3,7:ffd9b3,12:ffd9b3,17:fff0d6,19:ffd9b3,24:ffd9b3,29:ffd9b3,34:ffd9b3,39:ffd9b3,44:ffd9b3,49:ffd9b3,54:ffd9b3,59:ffd9b3,64:ffd9b3,69:ffd9b3,74:ffd9b3,79:ffd9b3,84:ffd9b3,89:ffd9b3,94:ffd9b3,99:ffd9b3,104:ffd9b3,109:ffd9b3,114:ffd9b3,119:ffd9b3,124:ffd9b3,129:ffd9b3,134:ffd9b3,139:ffd9b3,144:ffd9b3,149:ffd9b3,154:ffd9b3,159:ffd9b3,164:ffd9b3
 density 96ec639b 0:d8efff,4:ffd9b3,9:4aa8ff,10:ffd9b3,15:ff7b6b,16:ffd9b3,21:6fd08c,22:ffd9b3,27:a98bff,28:ffd9b3,33:ffc24a
 dentist 1c9d9fe4 11:ffd9b3
 deny e5a93980 0:4aa8ff,2:ffd9b3
@@ -1608,7 +1609,7 @@ desirable b8197b25 5:ffe9a8,7:ffe9a8,11:ffd9b3,21:ffd9b3,31:ffd9b3,39:6ccf8a,41:
 desire 804ea35e 0:eef6ff,2:ff6b5a,10:4aa8ff,12:ffd9b3
 desk 4a782169 1:fff0d6
 desktop 202105c8 0:fff0d6,3:4aa8ff
-despair 7fb2ee95 2:ffd9b3,11:7cc7ff
+despair 8b58f1e3 3:ffd9b3
 desperate 3c388422 0:4aa8ff,3:4aa8ff,5:ffd9b3,9:e5484d,12:4aa8ff,14:7cc7ff,16:7cc7ff
 desperately eb2ee488 2:ffd9b3,9:ffd95a,14:7cc7ff,16:7cc7ff
 despite 2c527915 3:ffd9b3
@@ -1646,6 +1647,7 @@ dial 75f41bee 2:ffd21f,4:ffd21f,6:ffd21f,8:ffd21f,10:ffd21f,12:ffd21f,14:ffd21f,
 dialog 23843aa1 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3
 diameter d040628e 0:ffd21f
 diamond 678ec6dd 0:a8e4ff
+diaper 955643e8 0:ffd9b3
 diary 7db080f5 0:ffe9a8,7:e5484d
 dictionary caee731a 40:d8efff
 did 8481fba1 0:ffe9a8
@@ -1675,7 +1677,7 @@ director 9d161a8b 2:ffd9b3,16:ffd9b3
 directory dd34617a 1:ffe9a8,3:cfeeb8
 dirt b383119e 0:8fd6a0
 dirty c0568737 0:8fd6a0
-disability dd723025 1:ffd9b3
+disability 5df75e76 7:ffd9b3,16:ffd9b3
 disable 8b998c89 0:ffd21f
 disabled 63b7a826 1:ffd9b3
 disadvantage 8f429f47 7:ffd9b3,15:ffd9b3,21:e5484d
@@ -1890,13 +1892,13 @@ effectively 5932ec0a 0:ff5a5a,2:e5484d,5:4aa8ff,7:ffd9b3
 efficiency 78570d49 0:e8f4ff,3:dba463,7:dba463,10:dba463,13:dba463,16:e8f4ff
 efficient 9efef9cc 2:ffd9b3,11:ff8a1f,13:ff8a1f,19:ffd9b3
 efficiently 013d195f 0:e8f4ff,4:e8f4ff,7:dba463,11:dba463,14:dba463,17:dba463
-effort 0fbd5282 2:ffd9b3,9:b9c0cc
+effort f0d3de93 4:d8efff
 egg 1b2b532e 0:ffe8cf
 eight 78f0db44 1:ff5a5a,4:ff5a5a,7:ff5a5a,10:ff5a5a,13:ff5a5a,16:ff5a5a,19:ff5a5a,22:ff5a5a
 either ec999050 0:ffb3c7,4:ff8a1f,6:ff5a5a
 either-a-or-b 109bcaa5 0:ff5a5a,5:4fc26b
 elaborate-on ec94b58b 2:ffd9b3,12:d8efff,17:c98a4b,19:cfd8e6
-elderly 0491f778 0:4aa8ff,2:ffd9b3
+elderly 6c12342c 5:ffd9b3,19:ffd9b3
 elect 3a677edb 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,16:6fd08c,20:ffd9b3,28:fff3d6,36:ffd9b3
 election 81ed212a 0:cfe8ff,4:b9c0cc
 electoral 54d4f449 0:ffb3c7,4:bfe3ff
@@ -1955,6 +1957,7 @@ end f6f2f3f6 2:e5484d
 endanger c5727ef7 13:ffd9b3
 endangered 31980f8c 0:ffd21f
 ending 24293a1c 4:ffd9b3,11:ffd9b3,16:e5484d
+endless 6eb47a57 4:ffd9b3,10:7cc7ff
 endorse 1ccb7264 0:ffd9b3,8:ffd21f,10:ffd9b3
 endurance 22fd05a9 2:ffd9b3,8:7cc7ff,10:7cc7ff,12:e8f4ff
 endure 9d44e012 2:ffd9b3,8:b9c0cc,10:7cc7ff,12:7cc7ff
@@ -1966,7 +1969,7 @@ engage dac6c14c 2:ffd9b3,10:ffd9b3,18:ffd9b3,26:ffd9b3
 engage-in 82be7d1e 0:4aa8ff,2:ffd9b3,7:d9a066,9:cfe8ff,11:cfd8e6,18:e8f4ff
 engaged 4041da99 0:ffd9b3,3:a8e4ff
 engagement 3a0fe9c4 1:a8e4ff
-engine e95532c2 1:ffd21f
+engine 8389bb56 21:ffd21f
 engineer da81d06c 2:ffd9b3,8:3f7fe0,14:e5484d
 engineering 09b69b7d 2:ffd21f,5:ffd21f,8:b9c0cc
 englishman d058fb07 0:4aa8ff,2:ffd9b3,7:e5484d,9:3f7fe0,12:fff0d6
@@ -1979,10 +1982,10 @@ enough 806f1a38 0:4aa8ff,2:4aa8ff,5:e8f4ff
 enrich ac8f2dff 1:4fc26b,3:4fc26b,7:c98a4b,9:4fc26b,13:7cc7ff
 enroll ffdb39df 0:4aa8ff,2:ffd9b3,7:d9a066,9:cfd8e6,11:fff0d6,13:ff6b5a,16:e5484d
 enroll-in cb9b0af9 0:fff0d6,2:ff6b5a,5:e5484d,10:ffd9b3,15:4aa8ff
-enrollment 597e8cba 2:ffd9b3,9:fff0d6,11:ff6b5a,14:e5484d
+enrollment b05ec159 0:fff0d6,2:ff6b5a,5:e5484d
 ensure 572d9350 6:d8efff
 enter 690da244 0:b9c0cc,6:ffd9b3
-enterprise 139b952b 0:c98a4b,2:bfe3ff,4:bfe3ff,6:bfe3ff,8:bfe3ff,10:c98a4b,12:ffd21f,14:ffd21f,16:ffd21f,18:ffd21f
+enterprise 744c4178 0:bfe3ff,42:cfe8ff,44:cfd8e6,46:cfd8e6
 entertain d051a1fe 2:ffd9b3,14:ffb3c7,16:ffb3c7,18:ffd9b3,22:e0b07a,27:ffd95a
 entertainer 965d44dd 2:ffd9b3,12:3f7fe0,15:ffd95a,18:e5484d,20:ffd95a,23:e5484d,25:ffd21f,28:e5484d
 entertaining 23107c1c 2:ffd9b3,12:ffd95a,15:e5484d,17:ffd95a,20:e5484d,22:ffd21f,25:e5484d
@@ -2056,8 +2059,7 @@ examine 83616ed8 6:ffd21f
 examiner aa1fd899 2:ffd9b3,8:c98a4b,10:4aa8ff,12:ffd9b3,17:d9a066,21:e8f4ff
 example 7314015a 0:4aa8ff,2:ffd9b3,6:e5484d,10:e0b07a,15:e0b07a,18:ff9f5a,22:e0b07a
 excel 211bda99 2:ffd9b3,13:ffd9b3,21:ffd9b3,27:ffd21f
-excellence dbb83e8c 3:ffd21f
-excellent 2ae62c7d 5:ffd21f
+excellent f546e0ed 0:ffd21f,2:ffd21f,4:ffd21f,6:ffd21f,8:ffd21f,10:7cc7ff,12:ffd9b3
 except 03ec8c19 0:ff5a5a,3:ff5a5a,6:ff5a5a,9:ff5a5a,12:ff5a5a,15:ff5a5a,18:ff5a5a,21:ff5a5a
 exceptional 7ee8a2ab 4:ffd21f
 exceptionally 6d8202b4 4:ffd21f
@@ -2070,7 +2072,7 @@ excite 5fd97615 2:ffd9b3
 excited fad3c30d 2:ffd9b3,9:e5484d,11:e5484d,13:ffd21f
 excitedly 69c59900 2:ffd9b3,10:cfe8ff,13:cfe8ff,16:e5484d,18:e5484d
 excitement d612422f 2:ffd9b3
-exciting 5ca07bfb 2:ffd9b3,15:fff0d6
+exciting d43776ad 2:ffd9b3,9:ffd21f,11:ffd21f,25:8fd6a0,38:e5484d
 exclude 967c5b38 1:ffd9b3,6:ffd9b3,11:ffd9b3,16:ffd9b3,21:ffd9b3
 exclusive 6131e010 0:b9c0cc,4:ffd9b3,10:ffd9b3
 exclusively 534bedfa 0:b9c0cc,6:ffd9b3,12:ffd9b3
@@ -2138,7 +2140,7 @@ eyesight 9b0fdd75 4:7cc7ff
 fabric a9550436 14:ffe8cf
 fabulous e1d98239 2:ffd9b3,13:ffd21f
 face ef690788 2:ffd9b3
-face-to-face e98ddaff 2:ffd9b3,10:ffd9b3
+face-to-face 3fe8b22e 4:ffd9b3,12:ffd9b3
 facilitate 1fe0d396 3:ffd9b3,9:fff0d6,11:7cc7ff,13:7cc7ff,28:ffd9b3
 facility 3efe2e20 13:ffe9a8
 fact cac2646d 0:ffe9a8
@@ -2150,7 +2152,7 @@ faculty 628be748 0:fff0d6,2:ff6b5a,5:e5484d,10:4aa8ff,12:ffd9b3,17:e5484d,19:ff7
 fade a43e5922 2:d8efff
 failure d40b5c74 6:ffb3c7,10:ff8a1f
 faint 7d18e11b 0:ffd9b3,3:ffd21f,5:ffd21f,7:ffd21f
-fair 1f512863 0:ffb3c7,4:ff8a1f,8:ffd9b3,13:4aa8ff,14:ffd9b3,20:ff7b6b
+fair 83d14859 0:ffd9b3,5:ffd9b3,10:fff0d6,14:fff0d6,21:ffd9b3,26:ffd9b3,31:fff0d6,35:ffb3c7
 faith 8b63fc84 0:4aa8ff,2:ffd9b3,7:ffe2b0,10:c98a4b
 faithful 52a85c4b 2:e8f4ff
 faithfully 1d5a09d8 0:cfe8ff,10:e8f4ff
@@ -2167,7 +2169,7 @@ fame e49d32b9 2:ffd9b3,10:cfe8ff,12:b9c0cc,17:cfe8ff,19:b9c0cc,24:cfe8ff,26:b9c0
 familiar c546061f 0:ffd9b3,4:d8efff,13:4aa8ff,18:ffd9b3,22:ffd9b3,33:ffd9b3
 familiarity 4358bca9 2:ffd9b3,8:e0b07a,13:e0b07a,16:e5484d
 familiarize 6d05ee08 2:ffb3c7,11:ffd9b3,21:ffb3c7,30:ffd9b3
-family b2463dc0 2:ffd9b3,14:ffd9b3,21:ffe2b0,23:ff6b5a,25:c98a4b
+family 0b2d2fdd 3:ffd9b3,12:ffd9b3,21:ffd9b3,28:ffd9b3
 famous fdeca123 0:ffd9b3,5:4aa8ff,6:cfe8ff,8:b9c0cc,13:cfe8ff,15:b9c0cc,20:cfe8ff,22:b9c0cc,27:cfe8ff,29:b9c0cc,34:cfe8ff,36:b9c0cc,41:cfe8ff,43:b9c0cc
 fan a511235e 2:ffd9b3,19:ffd9b3,24:b9c0cc,27:ffd21f
 fancy c3510c89 2:ffd9b3,15:a8e4ff,17:e8f4ff,19:b3264a
@@ -2198,7 +2200,7 @@ fault c92cf158 2:ffd9b3,10:ffd9b3
 faulty 05e130c3 0:cfe8ff
 favor 67fcadf4 4:ffd9b3,13:ffd9b3,19:fff0d6
 favorable 371dd867 0:7cc7ff,2:ffd9b3,5:ffd21f
-favorite 8f63bfcd 0:4aa8ff,2:ffd9b3,11:ffd9b3
+favorite ea52bd38 2:ffd9b3,11:e5484d,13:e5484d,15:e5484d
 fax ac58f9e7 0:c98a4b
 fear fbe877e4 5:ffd9b3,18:ffe2b0,20:ff6b5a,22:c98a4b,24:c98a4b,26:4fc26b
 feasible 91af5fb5 4:ffd9b3,15:ffd9b3,20:cfd8e6
@@ -2334,7 +2336,7 @@ forget b821072d 9:ffd9b3
 forgive 60ca12fe 14:ffd9b3
 fork bef05f7b 1:b9c0cc
 form 3d3d8b9a 6:4aa8ff,9:4aa8ff,13:4aa8ff,15:ffe9a8,18:ffe9a8,20:ffe9a8
-formal 14757607 2:ffd9b3,8:c98a4b
+formal 34c84ca0 0:ffd9b3,8:4aa8ff,14:ffd9b3,25:ff7b6b
 formally c49a5631 2:ffd9b3,10:ffd9b3
 format db765913 4:ffe9a8
 formation 79e20b29 2:ffd9b3,8:3f7fe0,12:ffd9b3,18:3f7fe0,22:ffd9b3,28:3f7fe0,32:ffd9b3,38:3f7fe0,42:ffd9b3,48:3f7fe0,52:ffd9b3,58:3f7fe0
@@ -2431,6 +2433,7 @@ gardening 8b365aed 2:ffd9b3,19:ffd21f,21:ffd21f,25:b9c0cc
 garment cb26bb4e 0:8fd6a0,2:3f7fe0,5:ff9fc0,8:c98a4b
 gas dac0b7be 0:b9c0cc,7:7cc7ff
 gasoline 2010bb0c 4:e5484d
+gate 16bd6f44 2:ffd9b3,8:bfe0ff
 gather 77fdb47b 2:ffd9b3,10:ffd9b3,18:ffd9b3,26:ffd9b3,36:ff5a5a
 gauge bf0648ea 0:ffd21f
 gaze 209b6612 0:4aa8ff,2:ffd9b3
@@ -2552,18 +2555,18 @@ graduation 84eef925 2:ffd9b3,14:ffd21f,16:ffd21f
 grain ecb57945 1:f2c14e,3:8fd6a0,6:8fd6a0
 gram 6c232fe5 2:ffd21f,5:4fc26b
 grand 28a711b6 0:cbbfae,4:ffe2b0,6:ff6b5a,8:c98a4b
-grandchild 45a04eb6 3:ffd9b3,13:ffd9b3,20:ffd9b3,25:4aa8ff
+grandchild e5c22e9d 0:ffd9b3,18:d8efff,25:ffd9b3
 granddaughter bd4e88c1 3:ffd9b3,13:ffd9b3,23:e5484d
 grandfather e047b8e4 3:ffd9b3,13:ffd9b3,25:e5484d
 grandma 49149936 3:ffd9b3,16:ffd9b3,23:e5484d
 grandmother 49afdd36 0:4aa8ff,2:ffd9b3,11:ffd9b3
 grandpa d141c2ee 3:ffd9b3,13:ffd9b3,25:e5484d
 grandparent fb43d292 2:ffd9b3,10:4aa8ff,20:ffd9b3,25:ff7b6b,27:ffd9b3,32:6fd08c
-grandson 0caea21f 3:ffd9b3,13:ffd9b3,20:e5484d
+grandson 9dc2e64f 0:ffd9b3,8:ff7b6b,9:ffd9b3,14:6fd08c,16:4aa8ff,18:ffd9b3
 grant 77c7931a 2:ffd9b3,8:3f7fe0,12:ffd9b3,21:ffd21f
 grape db317e79 8:e8f4ff,10:e8f4ff
 graph 114b54ca 2:c98a4b,4:cfd8e6
-graphic 3ee8ac48 0:fff0d6,2:fff0d6
+graphic 5b0cb460 0:c98a4b,3:c98a4b,13:b9c0cc
 graphics dc68f480 0:ffe9a8,3:c98a4b,5:cfd8e6
 grapple-with df63317c 2:ffd9b3
 grateful 923a88d1 1:ffd9b3,9:ffd9b3,15:cfe8ff
@@ -2573,7 +2576,7 @@ gravity 16766e27 0:ff5a5a
 great 2948ee2d 2:ffd9b3,8:ffd21f,10:ffd21f
 greatly d9df36e0 0:ffd21f
 greed f135c847 2:ffd9b3,9:d9b26a,13:d9b26a,17:ffd21f,19:ffd21f,21:ffd21f,23:ffd21f,25:ffd21f,27:ffd21f,29:ffd21f,31:ffd21f,33:ffd21f,35:ffd21f,37:ffd21f,39:ffd21f,41:ffd21f,43:ffd21f,45:ffd21f,47:ffd21f
-greedy 6958c8b2 2:ffd9b3,9:ffb3c7,13:ff8a1f,15:ffb3c7,19:ff8a1f,21:ffd21f,23:ffd21f,25:ffd21f,27:ffd21f,29:ffd21f,31:ffd21f,33:ffd21f,35:ffd21f,37:ffd21f,39:ffd21f,41:ffd21f,43:ffd21f,45:ffd21f,47:ffd21f,49:ffd21f,51:ffd21f
+greedy a4f73216 0:4aa8ff,2:ffd9b3,7:ffd9b3,12:ffd9b3,17:ffd9b3,22:ffd9b3,27:ffd9b3,32:ffd9b3,37:ffd9b3,42:ffd9b3,47:ffd9b3,55:ffd9b3,62:ffd9b3
 green b9dd7d9a 2:ffd21f,4:ffd21f
 greenhouse bbb0478a 0:ffe2b0,8:ffd9b3,17:4fc26b,25:ffd9b3,33:4fc26b,35:4fc26b,38:ffd21f
 greet 8565487b 2:ffd9b3,10:ffd9b3
@@ -2660,7 +2663,7 @@ has 6b0d0bb6 2:ffd9b3,12:ff5a5a
 hasty a8e442b6 2:ffd9b3,17:e8f4ff
 hat f5d12a00 0:3f7fe0
 hatch 97d2d4a1 5:d8efff
-hate ddb37daf 0:e5484d
+hate f69d0e63 2:ffd9b3,12:ff8a1f
 hatred 39873a66 0:4aa8ff,2:ffd9b3,8:ff7b6b,10:ffd9b3
 haunt 6a61f919 0:ffe2b0,2:ff6b5a,4:c98a4b,10:ffd21f
 have 19170d83 2:ffd9b3,8:ff5a5a
@@ -2677,7 +2680,7 @@ have-lunch 9e51b218 0:4aa8ff,2:ffd9b3,7:d9a066,10:e2a35c,12:e2a35c,14:e2a35c,19:
 have-no-idea 925cce10 0:eef6ff,8:4aa8ff,10:ffd9b3
 have-to 1c833e66 2:ffd9b3,13:ffe9a8
 have-yet-to 49fcff6e 0:ffe9a8
-haven 445d4525 0:ffe2b0,2:e5484d
+haven 06afb3bc 0:eef6ff,9:ffd9b3
 hazard 25ba62d2 1:ffe9a8,3:ffd21f
 hazardous f4e79084 0:c98a4b
 he 2fd8b461 2:ffd9b3
@@ -2702,7 +2705,7 @@ heater c17734a4 0:6db8ff,3:ffd9b3
 heating a658bb3d 0:fff0d6
 heaven 46f28248 0:eef6ff,2:eef6ff,4:eef6ff
 heavenly b54488b8 0:4aa8ff,2:ffd9b3,7:eef6ff,9:eef6ff,11:eef6ff
-heavily dc1f4f50 0:eef6ff
+heavily 90c04b25 0:eef6ff,5:ffd9b3
 heavy d73aee12 2:ffd9b3,8:b9c0cc
 hedge 7f810dd3 2:fff0d6,44:ffd9b3
 height a12baa5c 2:ffd9b3
@@ -2824,7 +2827,7 @@ hurry f0850958 2:ffd9b3,8:e8f4ff
 hurry-up 874fff68 2:ffd9b3,8:e8f4ff
 hurt 4b00d77f 4:ffd9b3,11:ffb020,13:dba463
 husband fc84ed62 2:ffd9b3,10:ffd9b3,22:a8e4ff
-hut 044a4577 0:fff0d6
+hut d31ddf38 0:ffd21f,2:ffd9b3,8:ffd21f,10:ffd9b3,16:ffd21f,18:ffd9b3,24:ffd21f,26:ffd9b3,38:ffd9b3
 hybrid 52fa176a 0:fff0d6,9:ff6b5a
 hydrogen 350c059d 0:ffd21f
 hygiene 19351663 1:7cc7ff,3:ffd9b3
@@ -2872,7 +2875,6 @@ immigrate 28a3927a 2:ffd9b3,8:4aa8ff,15:e5484d
 immigration 3d7d320f 0:bfe0ff,7:ffd9b3,18:4aa8ff,20:ffd9b3,29:fff0d6
 immortal bb208f44 2:ffd9b3
 immune ff3cb33c 0:4aa8ff,2:ffd9b3,8:ffd9b3,13:ffd9b3,18:ffd9b3
-impact 6900534b 0:ffe9a8,3:b9c0cc
 impartial 5f9b4d94 2:ffd9b3
 impasse 0600a04c 0:cfd8e6,5:ffd9b3
 impatient 6d81284a 2:ffd9b3
@@ -2932,7 +2934,7 @@ in-recognition-of 87877fb8 3:ffd9b3,13:ffd9b3,19:ffd21f,22:d9a066
 in-response-to 5fce1cc7 0:fff0d6,5:fff0d6
 in-spite-of ddc6ae8c 2:ffd9b3,8:b9c6d6
 in-stock 582d6711 2:dba463,5:dba463,8:dba463,11:dba463,14:dba463,17:dba463,20:dba463,23:dba463,26:dba463,29:dba463,32:dba463,35:dba463
-in-tandem-with 66dc47c3 2:ffd9b3,10:ffd9b3
+in-tandem-with 1e0cceb0 2:ffd9b3,10:ffd9b3
 in-terms-of 0b4a47f5 0:ffd9b3,3:cfe8ff
 in-the-absence-of 38a8294a 2:ffd9b3,10:ffd9b3,19:ffd9b3
 in-the-afternoon da701766 0:d8efff
@@ -2950,7 +2952,7 @@ in-the-pipeline 241d16a2 7:dba463
 in-the-vicinity-of 683634e4 0:ffe2b0,2:ff6b5a,4:c98a4b,6:ff5a5a,9:ff5a5a,12:ff5a5a,15:ff5a5a,18:ff5a5a,21:ff5a5a
 in-the-wake-of 34b208f0 10:ffd9b3,17:b9c0cc,21:ffd9b3,28:ff8a1f
 in-those-days 3ba83ccb 3:bfe3ff,5:4aa8ff,7:ffd9b3
-in-time 84c43936 2:ffd9b3,8:6ccf8a,10:6db8ff
+in-time 4bf48c30 0:ffd21f,4:fff0d6,12:ffd9b3
 in-transit 11523c45 0:fff0d6,2:ff6b5a,7:dba463
 in-writing c7ef9108 0:ff5a5a,3:c98a4b
 inadequate cca77fc2 0:ffe9a8
@@ -3018,7 +3020,7 @@ inner 21f753fe 0:ffe9a8,2:ffe9a8
 innocent c3a57caf 2:ffd9b3
 innovation c4cbebf4 0:fff0d6,2:ff8a1f,4:ffd95a
 innovative 39314ea9 0:ffd21f,2:ffd95a
-input fc863a5a 0:8fd6a0
+input 329025a4 0:cfe8ff,2:cfd8e6
 inquire d9cf3820 0:4aa8ff,2:ffd9b3,6:e5484d
 inquiry 00ec86e5 0:4aa8ff,2:ffd9b3,6:e5484d
 insane 4c2610fa 0:4aa8ff,2:ffd9b3,6:e5484d
@@ -3034,7 +3036,7 @@ inspection 72d42c0c 2:ffd9b3,8:3f7fe0,10:dba463,13:d8efff
 inspector 70ca84a9 2:ffd9b3,8:cfd8e6,11:d8efff
 inspiration a27b4f0b 0:4aa8ff,2:ffd9b3,6:e5484d,8:ffd95a
 inspirational fa3a32ac 0:4aa8ff,2:ffd9b3,6:e5484d,8:ffd95a,12:ffe9a8,15:e5484d
-inspire 37b41653 2:ffd9b3,8:ffd95a,13:ffd9b3
+inspire cb1e1984 0:e5484d,4:ffd9b3,13:ffd9b3,19:ff8a1f,23:ffd9b3,29:ff8a1f
 install f82ffc38 2:ffd9b3,8:3f7fe0,10:cfe8ff,13:ffe9a8,15:ff8a1f,18:ff8a1f
 installation 9bf965aa 2:ffd9b3,8:3f7fe0,10:b9c0cc
 instant a5f2d25c 0:8fd6a0,3:e8f4ff
@@ -3087,7 +3089,7 @@ internationally aeb1957e 0:7cc7ff,3:bfe0ff,5:bfe0ff,7:bfe0ff
 internet 4230aad3 0:b9c0cc
 internship aeaca549 2:ffd9b3,10:4aa8ff,12:ffd9b3,22:cfe8ff,24:cfd8e6
 interpret 200169e4 5:cfe8ff,7:ffd21f,10:cfe8ff,17:ffd9b3,25:ffd9b3
-interpretation 14cd1db3 0:4aa8ff,2:ffd9b3,14:ff7b6b,16:ffd9b3
+interpretation 051f4885 2:ffd9b3,10:ffd9b3
 interpreter 24334b5e 2:ffd9b3,10:ffd9b3,18:e5484d,31:ffe9a8
 interrupt 966502e1 7:ffd9b3,15:ffd9b3,26:ffd9b3
 intervention 765652b0 2:ffd9b3,11:ffd9b3,20:ffd9b3
@@ -3102,7 +3104,7 @@ introduce-oneself c640da46 2:ffd9b3,11:4aa8ff,13:ffd9b3,18:ff7b6b,20:ffd9b3
 introduction 931aa6b4 2:ffd9b3,10:ffd9b3
 introductory c249f88d 0:ffe9a8,4:4fc26b,6:4fc26b
 inundate ec7d269a 0:4aa8ff,3:ffe2b0,5:ff6b5a,7:c98a4b,9:ffe9a8,12:fff3d6,18:fff3d6
-invade ac8bbe15 4:ffd9b3,10:3f7fe0,14:ffd9b3,20:3f7fe0,25:e5484d
+invade 18b502f4 1:ffe8cf,24:ffd9b3,30:ffe2b0,32:ff6b5a,34:c98a4b
 invaluable 04bf9d25 0:a8e4ff
 invasion 7cf68151 12:ffd21f,21:ffe2b0,23:ff6b5a,25:c98a4b
 invent 40f45fde 0:ffd95a,3:cfd8e6,9:cfd8e6
@@ -3192,7 +3194,7 @@ kidney ef3bd705 9:ffd95a
 kill e724fe2c 0:ffd21f,2:ffd21f,5:ff6b5a
 kind 486983bd 2:ffd9b3,11:ffd9b3,19:e5484d,21:6db8ff
 kindly d57ceb36 0:ffd95a,12:ffd9b3,21:ffd9b3
-kindness 4b23d18b 2:ffd9b3,10:ffd9b3,21:ffd9b3
+kindness 0561197e 2:ffd9b3,13:ffd9b3
 king 2866eef2 0:4aa8ff,2:ffd9b3,7:ffd21f
 kingdom f285a78a 0:cbbfae,5:e5484d,8:ffd21f
 kiss be17ecc6 2:ffd9b3,18:e5484d
@@ -3350,7 +3352,6 @@ lock 5e7cfd8c 0:b9c0cc
 locker add18022 0:bfe3ff,9:8fd6a0
 lodge 71ae9c1c 2:ff6b5a
 log 2e0d303e 0:ffe9a8,8:ffd95a
-log-in 07b02dcb 2:ffd9b3,8:cfe8ff,10:cfd8e6
 logic 60046594 11:4aa8ff,13:ffd9b3
 logical 52434fe9 0:ffe08a,2:ffe08a,4:ffe08a
 login 3b869f6b 0:fff0d6,7:e5484d
@@ -3394,7 +3395,7 @@ luncheon 9b9a01e9 0:d9a066,2:4aa8ff,4:ffd9b3,9:e5484d,11:ff7b6b,13:ffd9b3,18:e54
 lunchtime b1a6c894 0:e2a35c,2:e2a35c,4:e2a35c,9:e8f4ff
 luxury 8eafd6c0 16:4aa8ff,22:4aa8ff
 lyric 3033631b 0:c98a4b,6:e5484d
-machine 2d409f17 0:cfd8e6,2:cfd8e6,8:cfd8e6
+machine 455628af 7:ffd21f
 machinery d693021c 7:d8efff,10:d8efff,15:c98a4b,17:c98a4b,19:c98a4b,21:c98a4b
 mad e515d6e9 0:4aa8ff,2:ffd9b3
 madness b079201d 3:e5484d
@@ -3470,7 +3471,7 @@ mash 349041ae 0:ff6b5a,5:ffe9a8
 mask cf99bf30 0:ffd9b3
 mass 489d8f9b 0:ffd9b3,5:4aa8ff,6:ffd9b3,11:ff7b6b,12:ffd9b3,17:6fd08c,18:ffd9b3,23:a98bff,24:ffd9b3,29:ffc24a,30:ffd9b3,35:4aa8ff,36:ffd9b3,41:ff7b6b,42:ffd9b3,47:6fd08c,48:ffd9b3,53:a98bff
 massage e2103aa9 0:d9a066,5:ff6b5a,9:ffd9b3,19:e5484d
-massive 5322a72e 0:b9c0cc
+massive e7eeddf8 8:ffd9b3
 master d3121e96 2:ffd9b3,11:ffd21f,14:d9a066,17:d8efff,19:ffd21f
 masterpiece a0579493 2:bfe3ff,12:4aa8ff,16:ffd9b3,24:e5484d,29:c98a4b
 match 16096434 7:ffd9b3,15:ffd9b3,22:d8efff
@@ -3585,6 +3586,7 @@ misunderstanding dd146541 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,14:eef6ff,16:ff5a5
 mixture 30b7209f 0:ffe8cf,2:cfe8ff,6:f2c14e,11:4aa8ff
 mobile 7568f2e9 3:cfe8ff
 mobile-phone 31f984ec 0:ffd9b3,3:cfe8ff
+mobility 287d052e 4:ffe2b0,6:ff6b5a,8:c98a4b,10:c98a4b,12:4fc26b,14:fff0d6,16:b9c0cc,19:fff0d6
 mock 381900f6 0:ffe9a8
 mode 33c6dada 0:b9c0cc,9:bfe0ff
 model dda4ae4d 3:ffd9b3
@@ -3599,19 +3601,20 @@ mom 6c5bf57e 2:ffd9b3,14:ffd9b3,21:ffb3c7,25:ff8a1f
 moment 799723dd 0:d8efff,6:b9c0cc
 monetary d4140448 0:ffd21f,2:ffd21f,4:ffd21f,6:ffd21f,8:8fd6a0,14:ffd21f,17:ffd21f,20:ffd21f
 money 81ea037c 0:ffd21f
-monitor 9ea17495 2:ffd9b3,8:3f7fe0,10:cfe8ff
+monitor b53c9735 10:ffd9b3,20:ff6b5a,32:6db8ff,37:ffd9b3
 monkey f6d977f8 4:d8efff,6:ffd9b3
 monster 9d4ad327 0:a98bff
+month 66df2c5c 3:ffd21f
 monument af44a28f 2:d9a066,6:ffd9b3,14:ffd9b3
 mood 5eac5826 0:ffd21f,2:ffd9b3,7:ffd9b3,12:ffd9b3
 moon 6f9af4cd 0:ffd21f
-moral 0eb647fa 2:ffd21f,4:ffd21f
+moral d47fd7ae 3:ffd9b3,9:cfe8ff,12:ff8f80,19:ffd9b3,26:ffd9b3
 morale eff96fb9 2:ffd9b3,10:ffd9b3,18:ffd9b3,24:ff8a1f
 morality decb9071 0:ffd9b3
 more e6f46291 2:ff5a5a,5:ff5a5a,8:ff5a5a,11:ff5a5a,14:ff5a5a
 moreover c1bd5104 0:dba463,4:cfe8ff
 morning db3cec95 19:d9a066
-mortal 4f36a2e0 8:ffd21f,10:ffd21f
+mortal 0e280e1d 2:ffd9b3,7:e0b07a,12:e0b07a,20:ffd9b3
 mortgage dbe0bc1d 0:ffe2b0,2:ff6b5a,4:c98a4b,6:ffe9a8
 moss 58af087f 0:b9c0cc
 most f12910bf 4:ffd21f
@@ -3630,7 +3633,7 @@ mountain ac995c48 0:8fd6a0
 mountaintop 9d6bf069 5:e5484d
 mourn 2cfcc309 0:4aa8ff,2:ffd9b3,7:7cc7ff,9:7cc7ff,11:7cc7ff,18:ffd9b3
 mouth a6a46b95 0:e5484d
-move d9d84385 2:ffd9b3,8:ff8f80,10:ff8f80
+move a7eb5839 0:ffe2b0,2:ff6b5a,4:c98a4b,6:ffe2b0,8:ff6b5a,10:c98a4b,17:ffe9a8,22:d8efff,25:ffe9a8,28:c98a4b
 move-to 4d64aed0 0:ffe2b0,2:ff6b5a,4:c98a4b,6:fff0d6,8:ff6b5a,13:ffe2b0,15:ff6b5a,17:c98a4b
 movement bbe4dca3 2:ffd9b3,10:ffd9b3,18:ffd9b3
 movie 60011666 0:fff0d6
@@ -3654,9 +3657,8 @@ mustard 21e92bdb 4:e5484d
 mutual e9c929cd 0:e5484d,2:e5484d
 my 7fac8912 2:ffd9b3,8:6db8ff
 myself 4fbfb469 2:ffd9b3
-mysterious 40b95587 0:dba463
 mystery 17a28b79 1:d8efff
-myth 34561503 0:ffe9a8,6:8fd0c0
+myth a879767f 3:ffd9b3
 nail d0ee7aa8 1:b9c0cc,3:b9c0cc
 naked 36533254 0:e8f4ff,5:e8f4ff,11:8fd6a0
 name 4f7e1e0b 0:4aa8ff,2:ffd9b3,12:ff8f80,17:ffd9b3
@@ -3673,7 +3675,6 @@ nation 39e30565 3:fff0d6,5:ffd21f,9:ffd9b3,16:ffd9b3,23:ffd9b3,30:ffd9b3,37:ffd9
 national 5d8a8de3 32:fff0d6,34:ff6b5a,37:fff0d6
 nationalist 551a3a46 2:ffd9b3,9:e5484d,11:e5484d
 nationality 976fea71 0:ffe9a8
-nationwide b864fcd2 0:8fd6a0,2:ff5a5a,5:ff5a5a,8:ff5a5a,11:ff5a5a,14:ff5a5a,17:ff5a5a
 native 822b1f29 0:ffe2b0,2:ff6b5a,4:c98a4b,6:e5484d,9:ff5a5a
 native-speaker c89d3fdb 0:4aa8ff,2:ffd9b3,9:ff7b6b,11:ffd9b3
 natural 49b9f3d0 2:c98a4b,4:4fc26b,8:ffd21f
@@ -3694,7 +3695,7 @@ need a896b5ff 2:ffd9b3,9:eef6ff,11:ff5a5a
 need-to a30469cb 0:ffe9a8,7:4aa8ff,9:ffd9b3,13:e5484d
 needy c86d5646 2:ffd9b3,8:ffe9a8,11:cfe8ff,14:ff8f80
 negative 7aa80a4f 5:4aa8ff,7:ffd9b3,12:ff7b6b,16:ffd9b3,23:6fd08c,25:ffd9b3
-neglect ddc6a1c7 9:4fc26b,12:4fc26b,15:7cc7ff
+neglect 7dec44ce 12:ffd9b3,18:cfe8ff
 negotiate 5e110be1 2:ffd9b3,10:ffd9b3,16:ffd21f
 negotiation f0c2e087 0:4aa8ff,2:ffd9b3,7:e5484d,9:ff7b6b,11:ffd9b3,16:e5484d,18:d9a066
 neighbor 3a329200 0:ffe2b0,2:ff6b5a,4:c98a4b,6:ffe2b0,8:ff6b5a,10:c98a4b
@@ -3726,7 +3727,7 @@ nickname 69f42d36 0:4aa8ff,2:ffd9b3,11:ffb3c7
 niece 2743b67e 2:ffd9b3,10:ffd9b3,18:ffd9b3
 night 1ad53b82 1:e8f4ff,3:4aa8ff,5:ffd21f
 nightlife 6918aee7 16:b3264a
-nightmare e042b429 1:ff6b5a,3:ffd9b3,8:4aa8ff
+nightmare 1af7b5e2 21:7cc7ff,23:7cc7ff
 nine 36947eb1 1:ff5a5a,4:ff5a5a,7:ff5a5a,10:ff5a5a,13:ff5a5a,16:ff5a5a,19:ff5a5a,22:ff5a5a,25:ff5a5a
 no 56d78506 0:4aa8ff,2:ffd9b3
 no-longer d34da437 0:4aa8ff
@@ -3736,7 +3737,7 @@ noble 730df9d5 2:ffd9b3,10:ffd21f,15:ffd9b3,23:ffd9b3
 nobody cd830a1e 0:ffe9a8,3:d9a066,6:d9a066,9:d9a066
 nod 0035c425 0:4aa8ff,2:ffd9b3
 noise 04e42dfb 0:4aa8ff,2:ffd9b3,8:ffd21f,11:ffd21f,14:ffb020
-noisy 1b87b372 0:ff5a5a,2:ffd21f
+noisy b3304d2c 2:ffd9b3,7:ff6b5a,11:e0b07a,16:e0b07a,19:ff6b5a,22:ffd21f
 nominate 4ba4fcb8 2:ffd9b3,8:4aa8ff,10:ffd9b3,15:fff0d6,17:ffd21f
 nomination e121aa2c 2:ffd9b3,10:ffd9b3
 nominee b3cded2a 0:cfe8ff,2:4aa8ff,4:ffd9b3,9:ff7b6b,11:ffd9b3,18:6fd08c,20:ffd9b3,26:ffd21f,28:ffd21f,30:ffd21f
@@ -3759,7 +3760,7 @@ note a7a2023a 3:ffd95a
 notebook af4b4090 0:fff3d6
 nothing 7eb6cec0 2:ffd9b3,12:fff0d6
 notice 780b043e 0:ffe9a8
-notify f9a32b15 0:4aa8ff,2:ffd9b3,6:e5484d,10:ffd21f
+notify d3ba4f21 0:cfd8e6,6:fff0d6
 notify-a-of-b a4290bbf 0:cfe8ff,4:ffd21f
 notion 83169f91 0:ffd9b3,2:ffd9b3,6:ffd95a
 notorious 3737d04c 3:4aa8ff,5:ffd9b3,10:3f7fe0
@@ -3791,7 +3792,7 @@ observation bb6d65aa 2:ffd9b3,8:7cc7ff
 observe 58a11d76 2:ffd9b3,8:7cc7ff,12:d8efff
 observer 7e75d22d 2:ffd9b3,8:fff0d6,10:7cc7ff,15:c98a4b,17:4fc26b
 obsession 5f21f925 0:ffd9b3,3:e5484d,5:e5484d,7:e5484d,9:e5484d,11:e5484d
-obsolete 7bed6392 0:c98a4b,2:cfe8ff,7:cfe8ff
+obsolete 3cc48aad 11:ffd9b3,22:cfe8ff
 obstacle 7e4f9386 2:ffd9b3,9:b9c0cc
 obtain 427954e2 0:4aa8ff,2:ffd9b3,7:fff0d6,11:ffd9b3
 obvious 4a7b2cb8 4:ffd21f
@@ -3909,7 +3910,6 @@ original b3db09f9 0:c98a4b,22:ffd21f
 originally 5907e3ea 3:c98a4b,5:4fc26b,8:d9a066
 orphan 46fed7b1 2:ffd9b3
 orthodox 3c9a543d 0:c98a4b,5:ffd9b3,14:ffd9b3
-other 436bf017 2:8fd6a0,4:8fd6a0
 otherwise 7c1849e5 0:fff0d6
 ought 54a92f59 2:ffd9b3
 ought-to 0ee3fd71 2:ffd9b3
@@ -4024,7 +4024,7 @@ pass ebdd0db0 2:ffd9b3,10:ffd9b3
 passage bca3e0ae 0:c98a4b
 passenger 774036b4 0:fff0d6,3:4aa8ff,5:ffd9b3,10:ff7b6b,12:ffd9b3,17:6fd08c,19:ffd9b3,24:3f7fe0
 passion e22122fc 0:4aa8ff,2:ffd9b3,7:ff8a1f
-passionate 21361867 2:ffd9b3,11:ff8a1f
+passionate 6ffff5ab 2:ffd9b3,16:ff8a1f,18:ff8a1f,20:ff8a1f,22:ff8a1f
 passive 42e69762 2:ffd9b3,10:ffd9b3,18:ffd9b3,26:ffd9b3
 passport 2e500f1c 0:ffd9b3
 password 645fdffe 0:ffe9a8,3:b9c0cc
@@ -4063,7 +4063,7 @@ pencil f980184a 0:ffd95a
 penguin 2fe7ba2a 4:ffd9b3
 penniless ece61f41 0:3f7fe0
 penny 5679a415 0:ffd21f
-pension 7b6d2820 2:ffd9b3,11:ffd9b3,19:ffd21f
+pension 54c87334 2:ffd9b3,11:b9c0cc,14:ffd21f,17:b9c0cc,20:ffd21f,23:b9c0cc,26:ffd21f
 people 122d5daf 0:ffd9b3,5:4aa8ff,6:ffd9b3,11:ff7b6b,12:ffd9b3,17:6fd08c,18:ffd9b3,23:a98bff,24:ffd9b3,29:ffc24a
 pepper d1298056 26:e5484d
 per f2ca419c 3:ff5a5a
@@ -4084,7 +4084,7 @@ person 223fca0f 0:ffd9b3,5:4aa8ff
 personal 403a42bc 0:ffd21f,2:b9c0cc
 personality a2c412bf 0:4aa8ff,2:ffd9b3,7:ffd21f
 personally ed8ace03 0:4aa8ff,2:ffd9b3,7:7cc7ff,9:ffd9b3
-personnel 15f49292 2:ffd9b3,10:ffd9b3,16:3f7fe0,20:ffd9b3,32:ffd9b3,38:c98a4b,40:bfe3ff,42:bfe3ff,44:bfe3ff,46:bfe3ff,48:c98a4b
+personnel 18170106 0:4aa8ff,2:ffd9b3,13:ff7b6b,17:ffd9b3,28:6fd08c,30:ffd9b3,41:a98bff,43:ffd9b3,54:ffc24a,58:ffd9b3,69:4aa8ff,71:ffd9b3
 perspective c87eb2ac 2:ffd9b3,10:ffd9b3
 persuade ce9b689c 2:ffd9b3,10:ffd9b3
 persuasive 30279b43 2:ffd9b3,10:ffd9b3,19:ffd95a
@@ -4105,12 +4105,12 @@ philosophy 057b3397 4:d8efff
 phone 58ffd632 0:cfe8ff
 photo 37abdf3e 2:ffd9b3,20:cfe8ff,22:b9c0cc,24:d8efff
 photocopier d45b0072 0:ffb3c7
-photograph 9d698aaa 0:fff0d6,2:fff0d6,4:ff9f5a,8:e0b07a
+photograph 8da1ae1e 10:fff0d6,12:fff0d6
 photographer aa055e4f 2:ffd9b3,8:ffd9b3,13:4aa8ff,14:cfe8ff,16:b9c0cc,18:d8efff
 photography a71014ed 2:ffd9b3,24:cfe8ff,26:b9c0cc,28:d8efff
 physical 5d023a69 2:ffd9b3
 physically 9ed98dd3 2:ffd9b3
-physician 278bcb54 2:ffd9b3
+physician a46de61e 0:4aa8ff,2:ffd9b3,8:ff6b5a
 physics d109bc0b 1:e5484d,2:ff5a5a
 pi 81d702d9 0:ffd21f
 pianist 7df0ec06 2:ffd9b3,8:d9a066
@@ -4118,7 +4118,7 @@ piano 703240d0 0:f4c542
 pick 034857fb 18:ffd9b3,25:c98a4b
 pick-up a5d66cc7 5:ffd9b3,17:ff8f80
 picnic 830da60e 0:c98a4b,2:4fc26b,4:ffd21f,10:d9a066,13:8fd6a0
-picture f730886f 0:fff0d6,2:fff0d6,4:ffd21f
+picture a4de609d 2:fff0d6,4:cfe8ff
 pie 0279d1d3 0:ff6b5a
 piety 80cce798 2:ffd9b3,8:e5484d
 pig a25e2cd4 0:ffb3c7,2:ffb3c7,4:ffb3c7,6:ffb3c7
@@ -4126,6 +4126,7 @@ pilgrim cd100f92 3:ffd9b3,11:ffe2b0,14:c98a4b
 pill b8f13114 0:ff5a5a,2:ff5a5a
 pilot 13e4e14c 7:4aa8ff,9:ffd9b3
 pine ccc6d2e4 0:4fc26b
+pink a902157e 0:ffb3c7,2:ffb3c7,4:ffb3c7,6:ffb3c7,12:e5484d
 pinnacle 67abbcfc 0:8fd6a0,2:ffd21f
 pipeline f601c784 0:d9a066,8:7cc7ff
 pirate ebe85add 0:ffd9b3
@@ -4172,7 +4173,7 @@ poetry 749bdb48 3:4fc26b
 point 85382ffd 0:ffd9b3
 point-of-view f7510b36 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,14:ffe9a8
 point-out d792033d 8:ffd9b3,16:ffd9b3
-pointless fa6aeacb 2:ffd9b3
+pointless 554932ad 5:ffd9b3,11:fff0d6,21:ffd9b3
 poison 0fc64ccc 0:8fd6a0
 poisonous 006217ab 0:ff6b5a,2:fff0d6
 police 2462a1b5 16:ffd21f
@@ -4239,7 +4240,7 @@ prayer ac964f1c 0:ffd21f,2:ffd21f,6:ffd9b3
 precarious 88f44faf 2:d9a066,4:4aa8ff
 precede 408bfd42 0:b9c6d6,2:ffd21f
 precious f39e1cbb 0:4aa8ff,2:ffd9b3,7:a8e4ff,10:ffd9b3,16:e5484d
-precise b678b9af 0:ffd21f
+precise 9c1b63d1 9:cfe8ff
 precisely 1f22a4f6 9:d9a066,13:d9a066
 preclude cea33c54 0:4aa8ff,7:ffd9b3
 predecessor 58886ac1 2:ffd9b3,9:ffd9b3
@@ -4270,11 +4271,11 @@ presidency f299aa65 0:ffe9a8,2:ffd21f,4:4aa8ff,6:ffd9b3,11:e5484d,14:e5484d,17:e
 president 28350179 0:4aa8ff,2:ffd9b3,7:e5484d,10:e5484d,12:d9a066
 presidential 0c90b065 2:ffd9b3,9:e5484d,11:c98a4b,13:ffd21f,15:c98a4b,17:bfe3ff,19:bfe3ff,21:bfe3ff,23:bfe3ff,25:c98a4b
 press be43fac2 0:d9a066
-pressure f8bd4284 2:ffd9b3
+pressure 00a978cd 5:ffd9b3
 prestige 31a2e60a 46:ff6b5a,50:ffd21f
 prestigious dd5ef2a7 28:ffd21f,31:d9a066,33:ffd21f,37:d9a066
 presumably 5c52d0f6 0:eef6ff,2:e8f4ff,9:4aa8ff,11:ffd9b3
-pretend a0589c57 2:ffd9b3,8:ffd95a
+pretend bcfc2e02 2:ffd9b3,12:4aa8ff
 pretty 5c615e01 0:4aa8ff,4:ffd9b3,11:ff7b6b,15:ffd9b3
 prevent c62f5da7 2:ffd9b3
 prevent-a-from-b 6ba40a5e 2:ffd9b3,8:3f7fe0,10:4aa8ff,14:ffd9b3
@@ -4355,7 +4356,7 @@ properly 2eb18539 0:8fd6a0,2:d9a066
 property a148353d 2:ffd9b3,7:ffe2b0,9:ff6b5a,11:c98a4b,17:ff6b5a
 proportion 59855fd0 0:ffe9a8
 proposal 4b6f9997 2:ffd9b3,10:ffd95a,16:ffd9b3
-propose b976ba2f 2:ffd9b3,13:ffd9b3,24:a8e4ff
+propose 4ab7a92c 2:ffd9b3,10:ffd95a,15:ffd9b3
 proprietary e394e942 0:fff0d6,2:dba463,5:ffd21f,8:b9c0cc
 prosecution 98c1f38d 2:ffd9b3,12:cfe8ff,14:4aa8ff,16:ffd9b3
 prospect 070d4c80 2:ffd9b3,9:ffd21f
@@ -4367,6 +4368,7 @@ protection de0d10bb 0:a9d4ff,2:ffd9b3,7:4aa8ff
 protective 1f405e52 0:4aa8ff,2:ffd9b3
 protein 4844c122 0:ffe8cf,2:ff9f5a,4:ff9f5a,7:e2a35c
 protest e4186d5f 1:ffe9a8,3:ffe9a8,9:ffd9b3,16:ffd9b3
+protocol b9238d15 20:ffd9b3,24:b9c0cc
 proud 5e57f917 2:ffd9b3,8:ffd21f,11:d9a066
 prove 0fe83179 2:ffd9b3
 proven 3da05b07 0:e8f4ff,2:6ccf8a
@@ -4395,13 +4397,12 @@ pulse bf762942 0:ffd9b3,3:e5484d
 pump 7d690924 1:cfd8e6
 punch 56b7f45e 0:fff0d6
 punctual bd0f863e 5:ffd9b3
-punish a828c8ba 2:ffd9b3,12:b9c0cc,20:ffd9b3
+punish c2ad3b8f 2:ffd9b3,9:ffd9b3
 punishment c92dd752 2:ffd9b3,9:7cc7ff,11:4aa8ff,13:ffd9b3
 pupil f75cbf4a 0:cfe8ff,3:e5484d,5:4aa8ff,7:ffd9b3
 puppy c63f0d93 21:ffd9b3
 purchase d41cf32e 0:ffd21f,2:ffd21f,4:ffd21f,6:ffd21f,8:8fd6a0
 purchaser e70ca099 0:ffd9b3,7:d9a066
-pure eaf76ee2 0:4aa8ff
 purely 90016e5a 0:d8efff,2:4aa8ff
 purify b424ce47 0:d8efff,2:4aa8ff,12:d8efff,14:4aa8ff
 purple 55d13bb6 8:e8f4ff,13:c98a4b
@@ -4426,10 +4427,10 @@ qualification a0056f77 0:cfe8ff,7:ffd21f
 qualified 9212a4db 0:fff0d6,3:4aa8ff,5:ffd9b3
 qualify 0521d34a 2:ffd9b3,9:ffe9a8,15:ffd9b3
 qualify-for 48d11f84 2:ffd9b3,8:b9c0cc
-quality 5786e40a 0:ff5a5a,5:ffd21f
+quality 30b5a9df 0:e2a35c,9:c98a4b,12:c98a4b
 quarter 2c576742 0:ffd21f,2:4aa8ff
 queen 35375f50 0:4aa8ff,2:ffd9b3,9:ffd21f
-query 9a29cebf 0:cfe8ff,2:cfd8e6
+query d1bc1c9f 3:ffd9b3,11:ffd9b3
 queue 0e9faee3 0:cfd8e6,5:ffd9b3,13:ffd9b3,26:ffd9b3,36:ffd9b3
 quickly 9aa464aa 2:ffd9b3
 quiet 73e244d8 0:4aa8ff,2:ffd9b3,7:ffd9b3
@@ -4520,16 +4521,16 @@ recognition 66025703 2:ffd9b3,10:ffd9b3,16:ffd21f,19:d9a066
 recognize 450a0a55 2:ffd9b3,14:ffd9b3,19:ff7b6b,21:ffd9b3,29:4aa8ff
 recommend 9271e8e0 2:ffd9b3,10:ffd21f,12:ffd21f,14:ffd21f,16:ffe9a8,21:ffd9b3
 recommendation 06f70ced 0:4aa8ff,2:ffd9b3,6:e5484d,10:7cc7ff,12:ffd9b3
-reconsider 8985da05 0:eef6ff,6:4aa8ff,8:ffd9b3
+reconsider ae7f3612 6:c98a4b,15:ffd9b3
 reconstruction c35bd634 0:ffe2b0,2:ff6b5a,4:c98a4b,9:b9c0cc
-record 7288a622 3:b9c0cc
+record b8f1fddc 7:4aa8ff,9:ffd9b3,14:ff7b6b,16:ffd9b3
 recording 3f9d4132 0:ffe9a8,4:b9c0cc
 recover b5c4b8ae 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,19:e5484d
-recovery cd6059cb 0:ffd9b3,6:4aa8ff,7:ffd9b3,12:ff7b6b
+recovery 96756dc8 18:ffd9b3
 recreation 125102a9 0:ff6b5a,10:ffd9b3,17:ffd21f,19:d8efff
 recreational 3a9924db 0:c98a4b,2:4fc26b,6:ffd9b3
 recruit 2000c7ef 2:ffd9b3,10:ffd9b3
-recruiter 3cdb2392 3:ffd9b3,8:4aa8ff
+recruiter baf2ae5d 0:c98a4b,2:bfe3ff,4:bfe3ff,6:bfe3ff,8:bfe3ff,10:c98a4b,28:ffd9b3
 recruitment 52000387 2:ffd9b3,11:ffd9b3,22:ff6b5a
 rectify eddae531 5:ffd95a
 recur 376267fd 1:ffb020,3:ffb020,5:ffb020
@@ -4558,7 +4559,7 @@ reflection 116fe61c 2:ffd9b3,10:ffd9b3
 reform 364c47db 0:ffe2b0,2:ff6b5a,4:c98a4b,8:ffe2b0,10:ff6b5a,12:c98a4b,18:b9c0cc
 refrain-from ad1d1a3a 0:4aa8ff,2:ffd9b3,7:ffb3c7,11:ff8a1f
 refresh ede1687e 0:4aa8ff,2:ffd9b3,8:ff7b6b,10:ffd9b3,15:d8efff,17:4aa8ff
-refreshment db5a71db 2:ffd9b3,8:d8efff,10:4aa8ff
+refreshment 961a5ba6 0:ffd21f,10:ffd9b3,16:ffd9b3
 refreshments c3756e3d 0:d9a066,3:ffd21f,7:d8efff,9:4aa8ff,11:8fd6a0,14:ffb3c7,18:ff8a1f,20:d9a066
 refrigerator 7ec54f71 0:c98a4b,5:cfe8ff
 refuge 8405fada 0:ffe2b0,4:ffd9b3,13:ffd9b3,21:4aa8ff,23:ffd9b3,28:ff8a1f,30:ffb020
@@ -4588,6 +4589,7 @@ rehearse f7c35480 4:ffd9b3,14:ffd9b3,27:ffd9b3
 reign 0b806a08 2:ffd9b3,8:ffe2b0,10:ffe2b0,12:ffe2b0
 reimburse 087e1db2 3:ffd9b3,12:ffd9b3,21:fff0d6
 reimbursement fccd0138 0:fff3d6,3:ffd21f
+reject dbbee007 3:ffd9b3
 rejection 3d32036f 2:4aa8ff,4:ffd9b3
 related 1adcb967 0:ff9f5a,4:e0b07a,11:e0b07a
 relation 3f56bb37 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,17:e5484d
@@ -4617,7 +4619,7 @@ rely-on 5ad7c674 2:d8efff,10:ffd9b3
 remain 0d9e4928 8:ffd9b3,20:ffd9b3,28:ffd9b3
 remainder b88a4527 3:ffd9b3
 remark 88dcb72b 2:ffd9b3,13:ffd9b3,21:ffd9b3,29:ffd9b3
-remarkable f3d71a03 2:ffd9b3,9:ffd21f
+remarkable 47cef6ba 2:ffd9b3,21:4aa8ff,23:ffd9b3,28:ff7b6b,30:ffd9b3
 remedy 98598660 0:ffd9b3,18:ffd9b3
 remember 3f395a1b 0:eef6ff,2:fff0d6,4:8fd6a0,11:4aa8ff,13:ffd9b3
 remembrance 522bf01a 2:ffd9b3,10:e5484d,17:ffd9b3,24:e5484d
@@ -4629,7 +4631,6 @@ remote 927f4dce 2:cfd8e6,4:7cc7ff,7:ffe2b0,9:ff6b5a,11:c98a4b
 removal 00aafa86 0:ff8f80,2:ff8f80,8:ffd9b3,14:3f7fe0
 remove f956e299 0:bfe3ff
 remuneration c4fe49ac 0:b9c0cc,3:8fd6a0,5:ffd9b3
-renew 5dee8614 0:6db8ff,3:cfe8ff,5:6db8ff,8:cfe8ff
 renewal 1a2c099a 0:fff0d6
 renovate d773097d 0:ffe2b0,2:ff6b5a,4:c98a4b,8:ffe2b0,10:ff6b5a,12:c98a4b,16:ffd21f,18:b9c0cc
 renovation 8414f379 0:ffe2b0,2:ff6b5a,4:c98a4b,8:ffe2b0,10:ff6b5a,12:c98a4b,18:c98a4b
@@ -4646,7 +4647,6 @@ repeatedly a920ff8f 0:b9c0cc,4:b9c0cc
 replace 22b6c1c3 0:ffd95a,3:ffd95a
 replace-a-with-b 89c505be 0:ffd95a,5:ffd95a
 reply 6b6221ac 3:ffe9a8
-report e92e96a8 2:ffd9b3,10:ffd9b3
 reportedly 4a24049a 0:fff0d6,5:4aa8ff,7:ffd9b3
 reporter b3c142d8 7:b9c0cc
 represent fe5ee1fe 0:fff3b8,3:ffd9b3,10:e5484d
@@ -4707,6 +4707,7 @@ retrieve 2e634aec 3:ffd21f
 retrospect 374f7e0e 10:ffd9b3
 return 408b3c4a 0:fff0d6,2:ff6b5a,5:fff0d6,12:ffd9b3,18:8fd6a0
 return-on-investment 591504ea 0:ffd21f,2:ffd21f,4:ffd21f,6:ffd21f,10:ffd21f,12:ffd21f,14:ffd21f,16:ffd21f,18:ffd21f,20:ffd21f,22:ffd21f,24:ffd21f,26:ffd21f,28:ffd21f,30:ffd21f,32:ffd21f,34:ffd21f,36:ffd21f,38:ffd21f,40:ffd21f
+reunification 92bd0d06 11:ffd9b3,18:ffd9b3
 reunion 8a17db58 2:ffd9b3,10:ffd9b3,20:e5484d
 revamp 0be38774 0:fff0d6,7:fff0d6,14:fff0d6,16:fff0d6,18:fff0d6
 reveal e8c080d1 5:d9a066,7:ff6b5a
@@ -4722,7 +4723,7 @@ revolution 2479cf8e 9:ffd9b3,19:ffd9b3,29:ffd9b3
 revolutionary bd3725a8 0:fff0d6,2:ff5a5a,5:cfe8ff
 revolutionize e798ae38 0:ffe9a8,5:ffd21f
 reward a70533ed 0:ffd9b3,5:4aa8ff,7:ffd9b3,11:e5484d,13:ff7b6b
-rewrite 0d178edc 4:ffd95a
+rewrite 1da122f3 0:c98a4b
 ribbon 940aa89c 0:ff6b5a,2:ffd21f
 rice 2aa64cb1 0:6db8ff
 rich 6606658c 2:ffd9b3,8:ffd21f,10:ffd21f,12:ffd21f,14:ffd21f,16:ffd21f,18:ffd21f,20:ffd21f,22:ffd21f,24:ffd21f,26:ffd21f,28:ffd21f,30:ffd21f
@@ -4734,10 +4735,10 @@ right-now 5e38b717 0:e8f4ff
 rightly b55a0c3d 0:ffe9a8
 rigorous 4f77eac5 0:4aa8ff,2:ffd9b3,8:e5484d
 ring b18fa73b 0:cfe8ff
-riot b05eec46 2:ffd9b3,11:ffd9b3,20:ffd9b3,31:ff8a1f,33:ffb020
+riot cda568cf 0:bfe3ff,15:ffd9b3,22:ffd9b3
 risk 796ef1bc 2:ffd9b3
 risky febdf40e 0:e5484d,5:ffd9b3,14:7cc7ff
-ritual bc6ec0e0 0:ff8a1f,5:ffd9b3,13:ffd9b3,19:ffd21f
+ritual 0285beab 0:4aa8ff,22:ffd9b3,30:ffd9b3
 rival 4f23bdf0 2:ffd9b3,11:ffd9b3,18:ffd21f,21:d9a066
 river e36ca260 5:c98a4b,7:4fc26b,9:c98a4b,11:4fc26b,13:c98a4b,15:4fc26b
 roadside 0326bab4 20:ffd9b3,28:c98a4b,30:4fc26b
@@ -4761,7 +4762,6 @@ rotten dbd2e50d 0:ff5a5a
 round cf3de334 0:ffd9b3,8:e8f4ff,13:4fc26b,17:ffe9a8
 roundabout 3128365e 4:d8efff
 routine 2bc6bd5e 3:e8f4ff,5:4aa8ff,7:4aa8ff,15:e8f4ff,19:8fd6a0
-row b94e901c 1:d9a066,4:d9a066,7:d9a066
 royal b493b0a6 1:d9a066,3:ffd21f
 royalty b9068db0 2:ffd9b3,8:ffd21f,13:ffd9b3,25:ffd21f,30:ffd9b3,37:ffd21f
 rub 35a72769 0:ffd9b3
@@ -4793,7 +4793,6 @@ safe 2133b3d8 0:a9d4ff,2:ffe2b0,4:ff6b5a,6:c98a4b
 safeguard b98ea0f8 4:4aa8ff,6:ffd9b3
 safely 435ab8a9 0:4aa8ff
 safety a45f0c36 0:4aa8ff,2:ffd9b3,12:b9c0cc
-sage 86a946cd 3:ffd9b3,11:ffd95a,15:4aa8ff,17:4aa8ff,19:4aa8ff
 sail 2e907503 0:4aa8ff,3:c98a4b,5:ff6b5a,7:ffd21f,11:eef6ff
 sailing fd43e410 0:c98a4b,2:ff6b5a,4:ffd21f
 sailor 8303c7b4 2:ffd9b3,8:3f7fe0
@@ -4802,7 +4801,7 @@ salad ca50bf04 0:6db8ff,2:4fc26b
 salary 00eb2f02 3:ffd21f
 sale 67741afd 10:ff6b5a
 salesman 2577c79c 9:ffd9b3
-salespeople 3fd71c5e 0:4aa8ff,2:ffd9b3,7:e5484d,9:ff7b6b,11:ffd9b3,16:e5484d,18:6fd08c,20:ffd9b3,25:e5484d,27:d9a066,29:ffd21f
+salespeople e6617f16 11:4aa8ff,13:ffd9b3,23:ff7b6b,27:ffd9b3
 salesperson 0f6b1073 0:ff6b5a,2:ff6b5a,6:ff6b5a,10:ff6b5a,13:4aa8ff,15:ffd9b3,20:e5484d,22:cfd8e6,25:4aa8ff
 salon 2efee699 0:fff0d6,2:ff6b5a,4:ff6b5a,8:ff6b5a,12:ff6b5a
 salty 3e505199 0:4aa8ff,2:ffd9b3,9:fff0d6
@@ -4812,8 +4811,7 @@ sanction aeca9d06 2:ffd9b3,8:3f7fe0,14:dba463,17:7cc7ff
 sandwich da6f45be 0:ff6b5a,3:d9a066
 sandy 9adc47e4 2:ff6b5a,12:ffd21f
 satisfaction f6c595ef 2:ffd9b3,9:ffd9b3
-satisfactory e882cafa 0:4aa8ff,2:ffd9b3,8:ffd21f,10:ffd21f,12:ffd21f
-satisfied a9bb4157 0:4aa8ff,2:ffd9b3,7:c98a4b,12:e5484d
+satisfied 4509e390 1:ffd9b3,20:7cc7ff,22:ffd9b3
 satisfy e4804a9d 0:4aa8ff,2:ffd9b3
 saturate 3a1df916 0:fff0d6,2:ff6b5a,5:fff0d6,9:fff0d6,11:ff6b5a,14:fff0d6,18:fff0d6,20:b9c0cc,23:fff0d6,27:fff0d6,29:b9c0cc,32:fff0d6,36:fff0d6,38:ff6b5a,41:fff0d6,45:fff0d6,47:ff6b5a,50:fff0d6,54:fff0d6,56:b9c0cc,59:fff0d6,63:fff0d6,65:b9c0cc,68:fff0d6,72:fff0d6,74:ff6b5a,77:fff0d6,81:fff0d6,83:ff6b5a,86:fff0d6,90:fff0d6,92:b9c0cc,95:fff0d6,99:fff0d6,101:b9c0cc,104:fff0d6
 sauce dc4e51fd 4:d8efff,16:d8efff,18:4fc26b
@@ -4829,8 +4827,8 @@ scale d5231969 2:ffd21f,5:ff5a5a
 scandal 8ad54f30 3:ffe9a8,8:4aa8ff,10:ffd9b3,16:e5484d
 scar 41cbba0f 0:ffd9b3
 scarce b2c774eb 3:ffd9b3,9:ffe9a8
-scare 2c3167b9 6:ffd9b3
-scared 4ad579ef 0:4aa8ff,2:ffd9b3,6:e5484d
+scare d03cafc4 2:ffd9b3,14:ffd9b3
+scared f3c04c23 6:ffd9b3
 scarf 083334b1 0:4aa8ff,2:ffd9b3,7:ff7b6b
 scary e7bb311d 0:4aa8ff,2:ffd9b3,6:e5484d
 scene 9b597a81 0:cfe8ff,8:ffd9b3,16:ffd9b3
@@ -4839,7 +4837,7 @@ scenic 0d42905f 3:ffd21f
 scent 0a4c3e77 12:4aa8ff,14:ffd9b3,20:e5484d
 schedule fafc5074 3:e8f4ff
 scheduled 408dc5fd 0:fff0d6,5:ffd21f
-scholar 8ea98a95 1:4aa8ff,3:4aa8ff,5:4aa8ff
+scholar bc676199 0:4aa8ff,2:ffd9b3,20:4aa8ff,22:4aa8ff,24:4aa8ff,27:4aa8ff,29:4aa8ff,31:4aa8ff
 scholarship f48d8757 2:ffd9b3,10:ffd9b3,19:d9b26a
 school b148fa8d 0:fff0d6,2:ff6b5a,5:e5484d
 schoolteacher 9242b156 2:ffd9b3,11:4aa8ff,13:ffd9b3,19:ff7b6b,21:ffd9b3,27:6fd08c,29:ffd9b3
@@ -4851,7 +4849,6 @@ scientist bece3e85 2:ffd9b3,11:e8f4ff,13:6ccf8a,16:b9c0cc
 scold 3243bc68 2:ffd9b3,18:ffd9b3
 scope b3825300 5:cfe8ff,10:cfe8ff
 score 88be2a3d 0:ffe9a8
-scratch 19ff30d4 3:ff9f5a,7:e0b07a
 scream f762d753 0:4aa8ff,2:ffd9b3,6:ffd21f
 screen 672eaf67 0:cfe8ff
 screw 8b3b88ce 0:4aa8ff,2:b9c0cc
@@ -4890,7 +4887,7 @@ self cbe9ba6a 2:ffd9b3,11:ffd9b3
 self-confidence bd2087cd 2:ffd9b3
 self-service dd2fc0bc 2:ffd9b3,8:d9a066,10:ffd95a,15:ffb3c7,19:ff8a1f
 selfish 367ea8a7 2:ffd9b3,9:ffb3c7,13:ff8a1f,15:ffb3c7,19:ff8a1f,23:ffd9b3,32:ffd9b3
-sell 4d30345b 2:ffd9b3,12:ffd9b3,18:e2a35c
+sell b647ed89 2:e5484d,10:ffd9b3,16:ff5a5a,20:ffd21f,24:fff0d6,26:ff5a5a,29:ff5a5a,32:ff5a5a
 sell-out d1e7d4d7 2:fff0d6
 seller 70fa1627 0:ff6b5a,2:ff6b5a,6:ff6b5a,10:ff6b5a,13:4aa8ff,15:ffd9b3,20:ff5a5a,23:4aa8ff
 semi-final 007954df 1:ffd21f,4:d9a066
@@ -4921,7 +4918,7 @@ set-up e099dcf2 2:ffd9b3,8:3f7fe0,10:8fd6a0,13:b9c0cc
 setback 0955fba3 2:ffd9b3,12:e5484d
 setting 4432afe7 0:cfe8ff,4:cbbfae,8:c98a4b,10:4fc26b,12:ffd21f,14:d9a066
 settle cdc371aa 2:ffd9b3,10:ffd9b3
-settlement 092590fc 2:ffd9b3,10:ffd9b3,16:ffe2b0,18:ff6b5a,20:c98a4b
+settlement fb632773 0:4aa8ff,2:ffd9b3,8:ff7b6b,10:ffd9b3
 settler eb7645d1 0:4aa8ff,5:d8efff,15:ffd9b3
 setup 0cf49cbc 0:fff0d6,4:b9c0cc,6:fff0d6,13:cfe8ff,15:cfd8e6
 seven a715da2a 1:ff5a5a,4:ff5a5a,7:ff5a5a,10:ff5a5a,13:ff5a5a,16:ff5a5a,19:ff5a5a
@@ -4967,7 +4964,7 @@ shoot 36307595 2:ffd9b3,8:7cc7ff,12:cfe8ff,14:b9c0cc,16:d8efff
 shop 30cb92bd 2:ffd9b3,12:6db8ff,19:c98a4b
 shopper 9d5071ab 2:ffd9b3
 shopping 3b3fe2c7 3:6db8ff
-shore f966d443 4:f2c14e,8:ffd21f
+shore ca9e0262 5:ffd9b3
 short 8e5275e7 0:4aa8ff
 shortage 22c9e343 2:ffd9b3,11:ffd9b3,21:ffd9b3
 shorten 7d1c679d 0:d9a066,2:d9a066
@@ -4983,6 +4980,7 @@ showcase 937b1026 5:a8e4ff,9:a8e4ff,11:cfd8e6,13:e8f4ff
 shower 204c607c 0:ffd9b3,5:4aa8ff,7:ff6b5a
 showroom d8b273a2 8:d9a066
 shrink 59fa9dd7 0:8fd6a0,3:8fd6a0
+shut a9b995d8 3:cfd8e6,5:cfd8e6,15:ffd9b3
 shut-down e0fe2f4c 0:cfe8ff,2:cfd8e6,4:d8efff
 shuttle eb680aab 0:ffd95a,5:bfe0ff
 shy 8b1af082 0:ffd9b3,25:ffd9b3
@@ -5001,7 +4999,7 @@ sign-up-for d4dd6fcf 12:ffd9b3
 signal 266f9469 2:ffd9b3
 significance e27ed895 6:ffd21f
 significantly b17d5205 0:e5484d,2:fff0d6
-silence 71c36c13 0:ffd9b3
+silence 4da252c6 0:ffd9b3,12:ffd21f
 silent ff7babb6 0:ffd21f
 silently 89049eb7 0:4aa8ff,2:ffd9b3,7:4aa8ff
 silk 08aaa8a1 0:e5484d
@@ -5036,6 +5034,7 @@ skiing 87a42853 1:ffd9b3
 skill e93d8bf9 0:ffd9b3
 skim 86251b9e 0:ffe9a8
 skin 41c17368 0:ffd9b3
+skip 9e7a6dab 0:fff0d6,6:fff0d6
 skirt 36e11afc 0:ff9fc0
 sky 1bfac6d0 6:ffd21f,12:ffd9b3,18:ffe2b0,20:ff6b5a,22:c98a4b
 skyscraper 87fad734 0:cfd8e6,4:ffe2b0,6:ff6b5a,8:c98a4b,10:ffe2b0,12:ff6b5a,14:c98a4b,16:eef6ff,18:eef6ff
@@ -5064,7 +5063,7 @@ smash 0ba79064 0:b9c0cc,3:ffb020
 smile d5530a6a 0:ffd95a,3:e5484d
 smile-at d8bb5312 2:ffd9b3,13:ffd9b3
 smoke 8c71fea0 0:4aa8ff
-smoker 7f7b1ea4 0:4aa8ff,2:ffd9b3,7:4aa8ff
+smoker 62c98059 0:ffd9b3,8:ffd21f,16:c98a4b
 smoking 4896e166 0:4aa8ff,2:ffd9b3,7:4aa8ff
 smooth ea4b6e97 3:ffd9b3
 snack 69f0a2e6 0:ffd9b3,3:ffd9b3
@@ -5112,7 +5111,6 @@ son f037ab3b 0:4aa8ff,2:ffd9b3,9:ff7b6b,13:ffd9b3,23:6fd08c,27:ffd9b3,34:a98bff,
 song 0a4df12f 0:4aa8ff,2:ffd9b3
 soon b3f0044e 7:4aa8ff,9:ffd9b3
 soothe 2f81ba23 2:ffd9b3,14:ffd9b3,24:e5484d
-sophisticated feae6e81 8:d8efff
 sophomore ad87ed02 0:fff0d6,2:ff6b5a,5:e5484d
 sore 27c1c24e 0:4aa8ff,2:ffd9b3
 sorrow 15a1ada4 0:4aa8ff,2:ffd9b3,7:7cc7ff,9:7cc7ff,11:8fa0b5,14:e5484d
@@ -5173,11 +5171,11 @@ sponge 1a96560d 0:ffd21f
 sponsor fb78a044 2:ffd9b3,8:d9b26a,14:ffd9b3
 spoon 32468d3b 3:6db8ff
 sport fc8cc0af 11:ff6b5a
-sportsmanship 3eab4bcf 2:ffd9b3,10:ffd9b3,21:e5484d,24:ffd9b3,26:ffd21f
+sportsmanship f090915a 2:ffd9b3,16:ffd21f,19:d9a066
 spot 6d3ebda4 39:ffd9b3
 spouse fe70ceeb 2:ffd9b3,6:4aa8ff,8:ffd9b3,17:e2a35c
 spray 54d08c6e 2:fff0d6
-spreadsheet d43fa3b5 0:ffe9a8,3:ffe9a8
+spreadsheet f784ffc1 0:fff0d6
 spring b03fa37d 0:c98a4b,2:4fc26b,9:ffd9b3,21:ffd9b3,33:ffd9b3,45:ffd9b3,52:ff9f5a,54:ff9f5a
 sprint c8433040 2:ffd9b3
 spy 1cdf2b05 2:ffd9b3,8:3f7fe0,10:3f7fe0,23:b9c0cc
@@ -5229,7 +5227,7 @@ stem-from 0ca92087 0:c98a4b,2:4fc26b
 step 02e5aacf 0:cfd8e6,4:ffd9b3,10:ff6b5a
 step-by-step 4275d004 7:ffd9b3
 step-down 8c52e950 2:ffd9b3,9:d9a066,11:ffd21f
-stereo c311798e 0:ffd21f,3:ffd21f
+stereo fcf1d2ff 21:d8efff,24:d8efff
 sterling dcbacc57 0:ffd21f,2:ffd21f
 stern d09bc7c8 0:4aa8ff,2:ffd9b3
 stick 7a540960 0:cfe8ff,2:ffe9a8,10:e8f4ff
@@ -5243,7 +5241,7 @@ stock dddc0f2f 1:ffe9a8,4:ffe9a8,7:ffe9a8,10:ffe9a8,13:ffe9a8,16:ffe9a8
 stock-market 7cddd02c 0:ffe9a8
 stockbroker aaa43d0f 0:4aa8ff,2:ffd9b3,6:e5484d,8:e5484d
 stockholder dcb6db50 2:ffd9b3,21:c98a4b
-stomachache 993f7b89 2:ffd9b3,11:7cc7ff
+stomachache 815a0095 9:ffd21f,11:ffd21f,13:7cc7ff,15:7cc7ff
 stone fde1a156 0:ffd9b3,3:b9c0cc
 stop 9d6c61aa 1:ffe9a8,3:ffd9b3
 stop-by f9ff2912 2:ffd9b3,8:fff0d6,10:ff6b5a,13:fff0d6
@@ -5272,7 +5270,7 @@ stricken 7d10aad4 6:ff8a1f,11:ffd9b3,17:b9c0cc,19:7cc7ff
 strict 7a8b005f 2:ffd9b3,11:ffd9b3
 strictly 1e24970e 0:4aa8ff,2:ffd9b3,8:e5484d,10:b9c0cc
 strike 60488b10 3:ffd9b3,13:ffd9b3,23:ffd9b3,33:ffe9a8,35:b9c0cc
-strike-a-balance b377e07f 4:ffd21f,6:ffe2b0,8:ff6b5a,10:c98a4b,12:4aa8ff
+strike-a-balance b0723989 4:ffd9b3,9:6db8ff,12:ffd9b3
 striking 87e20b75 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,16:6fd08c,18:ffd9b3,34:ffd21f
 stringent 567314e9 0:4aa8ff
 strip 017a2701 0:fff0d6,2:d9a066
@@ -5294,6 +5292,7 @@ stupid 4ad1b24e 0:4aa8ff,2:ffd9b3
 style 2c33a7d9 0:4aa8ff,2:ffd9b3
 stylish 13b1d096 2:ffd9b3,12:ff9fc0,17:6db8ff,20:3f7fe0
 subconscious feb3e076 4:ffb3c7
+subject 280a9c9c 0:ffe9a8,2:cfe8ff
 submarine 3e3ab223 2:cfe8ff
 submission b03ca7ba 0:ff6b5a
 submit 9ac52bb4 2:ffd9b3,12:ffd9b3
@@ -5354,10 +5353,10 @@ supernatural 18dda0a1 11:ffd21f
 superstar b55ee67c 0:fff3b8,3:ffd9b3,9:ffd21f
 superstition 8d35c708 0:ff9f5a,4:e0b07a
 supervise 88b29a13 4:ffd9b3,15:ffd9b3,26:ffd9b3,37:ffd9b3
-supervision 042e18d5 2:ffd9b3,8:3f7fe0,16:ffd9b3,23:dba463
+supervision 836ebb0b 3:ffd9b3,10:ffd9b3,14:ffd21f
 supervisor 11b9d94a 2:ffd9b3,15:ffd9b3,25:ffd9b3
 supper 770e4eb7 0:4aa8ff,2:d9a066,4:ffd21f,6:d9a066,9:ff9f5a,11:ff9f5a,14:d8efff,16:4aa8ff
-supplement b41167e4 0:d8efff,4:ff5a5a,6:ff5a5a
+supplement 8c3d8e59 4:ffe9a8,8:4fc26b,12:ff8a1f
 supplier 3f541fad 10:d8efff,12:4fc26b,25:fff0d6,27:ff6b5a,30:fff0d6
 supply eb724124 0:fff0d6,2:ff6b5a,6:fff0d6,8:ff6b5a,11:fff0d6,15:dba463
 support 5abda117 2:ffd9b3,8:d9a066,11:ff6b5a
@@ -5469,7 +5468,7 @@ tank 492de91c 3:ff9f5a,5:ff9f5a
 tantamount 62fbddc1 1:4aa8ff,10:ffd21f
 tap 9852512e 0:4aa8ff,2:ffd9b3
 tape 47d1d93d 0:e8f4ff
-taste 6cb6d76e 2:ffd9b3,8:b9c0cc
+taste d7149328 21:b9c0cc
 tasteless 9ca4be6b 0:4aa8ff,2:ffd9b3,7:4aa8ff,11:ffd21f
 tasty 0c07743b 0:4aa8ff,2:ffd9b3,7:e2a35c,9:e2a35c,11:e2a35c,18:e5484d
 tattoo a929964a 0:ffd9b3
@@ -5500,7 +5499,7 @@ telescope 7ddb6424 2:ffd9b3,11:ffd21f,13:ffd21f,15:ffd21f,17:ffd21f
 television ad4c387f 0:cfe8ff,3:ffd9b3,8:4aa8ff
 tell 5ca3b2e0 0:4aa8ff,2:ffd9b3,6:e5484d,8:ff7b6b,10:ffd9b3
 tell-a-to-b ac7eed51 2:ffd9b3,17:ffd9b3,25:e8f4ff,27:4aa8ff
-teller daef1b51 0:ff6b5a,2:ff6b5a,6:ff6b5a,10:ff6b5a,13:4aa8ff,15:ffd9b3,22:8fd6a0,28:4aa8ff
+teller 0d817741 0:cbbfae,3:fff0d6,5:4aa8ff,9:ffd9b3,16:8fd6a0,31:d9a066
 temper a73d005c 0:4aa8ff,2:ffd9b3,8:ff8a1f
 temperature 4da2a48e 2:e5484d,4:ffd21f
 temple 91b73ffa 2:cfe8ff,5:c98a4b
@@ -5518,7 +5517,7 @@ tentative 3f6b80cc 0:fff3d6,2:fff3d6
 terminal f71c8f1a 1:e5484d,3:fff0d6,5:bfe0ff
 terrace 00b18a15 5:ff5a5a,8:ffd21f
 terribly aad7f9c8 4:4aa8ff,6:ffd9b3,11:7cc7ff,13:7cc7ff
-terrific f85df04d 2:ffd9b3,9:ffd21f,11:ffd21f
+terrific 3c8698c6 6:7cc7ff,8:ffd9b3
 terrified 7d176dcd 2:ffd9b3,9:a98bff,16:7cc7ff
 terrify e8abd8ef 10:ffd9b3
 terrifying f4a55a66 0:4aa8ff,2:ffd9b3,6:e5484d,8:a98bff,15:7cc7ff
@@ -5527,7 +5526,7 @@ terror cf38a76f 0:4aa8ff,2:ffd9b3,6:e5484d,18:7cc7ff
 terrorism 73ab01a7 2:cfd8e6,4:7cc7ff,7:e5484d
 test ffd800ee 0:4aa8ff,2:ffd9b3,8:d9a066,10:cfd8e6
 testify 05f0c38f 2:ffd9b3,8:fff0d6,13:c98a4b
-testimonial 177f3a72 2:ffd21f
+testimonial 42d755c9 0:ffe9a8,6:ffd9b3,11:ffd21f,13:ffd21f,15:ffd21f,17:ffd21f,19:ffd21f,22:ffd9b3,27:ffd21f,29:ffd21f,31:ffd21f,33:ffd21f,35:ffd21f,38:ffd9b3,43:ffd21f,45:ffd21f,47:ffd21f,49:ffd21f,51:ffd21f
 testimony 05f0c38f 2:ffd9b3,8:fff0d6,13:c98a4b
 text e461d859 0:cfe8ff
 text-message 9252b919 0:cfd8e6
@@ -5600,6 +5599,7 @@ tide 78f920d3 0:ffd21f,2:4aa8ff
 tidy a20fa51f 0:ffe9a8,3:dba463,6:dba463,9:dba463,12:8fd6a0,14:8fd6a0,16:8fd6a0
 tie 3895da8f 0:ff6b5a
 tight 8b5a6b4c 8:ffd9b3
+tighten 33e23416 0:4aa8ff
 tile c52336be 26:ffd9b3
 till af3f0b4b 6:ffd21f
 timber 5d9c0b9a 2:4aa8ff,6:c98a4b,8:4fc26b,10:b9c0cc,12:dba463
@@ -5639,7 +5639,7 @@ top 2863b21b 0:8fd6a0,3:e5484d
 topic 1d00ac5a 2:ff5a5a
 torch f66616eb 2:ffd9b3,10:ff8a1f
 torture 34d38d4d 0:fff0d6,6:ffd9b3,19:ffd9b3
-toss eaf7be0b 2:ffd9b3
+toss f1753214 3:ffd9b3,11:ffd9b3,18:ffd21f
 total 3c79c0f5 0:ff5a5a,4:e2a35c,7:ffb3c7,11:ff8a1f
 totally c6630d82 0:4aa8ff
 touch 60012976 4:ffd21f
@@ -5653,7 +5653,7 @@ toward 6021f51a 0:ffe2b0,2:ff6b5a,4:c98a4b,8:ffd9b3
 towel 164fef68 0:c98a4b
 town 04a7ef67 0:ffe2b0,3:c98a4b,5:fff0d6,7:ff6b5a,10:fff0d6
 toy d01bfa86 0:fff0d6,7:ffd9b3
-track 5cb80863 9:6ccf8a,11:6db8ff
+track 67fd3dff 2:ffd9b3,10:ffd9b3
 track-record 03a481b3 0:ffe9a8,2:ffd21f,5:d9a066,7:ffd21f,10:d9a066,12:ffd21f,15:d9a066
 trade 09ff50c4 0:ff6b5a,2:fff0d6,4:c98a4b,7:dba463
 trademark 5bd5cbf3 0:ffd21f
@@ -5856,7 +5856,7 @@ upstairs 86198c69 0:ff6b5a,2:cfe8ff,9:ffd9b3
 urban 1c3ae718 0:c98a4b,2:bfe3ff,4:bfe3ff,6:bfe3ff,8:bfe3ff,10:c98a4b,12:c98a4b,14:bfe3ff,16:bfe3ff,18:bfe3ff,20:bfe3ff,22:c98a4b,24:c98a4b,26:bfe3ff,28:bfe3ff,30:bfe3ff,32:bfe3ff,34:c98a4b,36:c98a4b,38:bfe3ff,40:bfe3ff,42:bfe3ff,44:bfe3ff,46:c98a4b
 urge 0246a81b 2:ffd9b3,11:ffd9b3
 urgent e28b4146 4:e5484d
-urgently 272e5017 2:ffd9b3,11:6db8ff
+urgently 5267f549 2:ffd9b3
 us e610c10c 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,14:6fd08c,16:ffd9b3,26:ffd9b3,32:cfe8ff
 usage b1e23992 4:ffb3c7
 use 2c95a769 2:ffd9b3
@@ -5935,7 +5935,7 @@ virtue 37076cd5 2:ffd9b3,10:ffd9b3,16:cfe8ff,19:ff8f80
 virus 95ba6433 1:ffd21f,3:ffd9b3
 visa 59675501 0:ffe9a8,2:ffe9a8,5:bfe0ff,7:e8f4ff
 visible d6addc8e 3:d8efff
-vision c8c8ce30 2:ffd9b3
+vision f9e0b2c7 0:b9c0cc,16:ffd9b3
 visit 32c32217 2:c98a4b,9:ffd9b3,20:ffd9b3,30:ffd9b3,36:ffe9a8
 visitor 292f1ebe 0:7cc7ff,2:cfd8e6,19:6db8ff
 visual 4524c4fc 7:d8efff,12:8fd6a0
@@ -5978,7 +5978,7 @@ wardrobe 2702e8ae 0:c98a4b,5:ff9fc0
 warehouse 9e878754 3:ffe9a8,9:bfe3ff,12:ffe9a8,18:bfe3ff,21:ffe9a8,24:ffe9a8,35:bfe3ff
 warfare 863eb056 2:ffd9b3,9:3f7fe0,13:ffd9b3,20:3f7fe0,22:bfe0ff,24:ffb020,27:ff8a1f,29:ff8a1f
 warm 15ae95dc 2:ffd9b3,8:ff8a1f
-warmly d457f4c0 2:ffd9b3,10:ffd9b3,16:e5484d
+warmly 7b62a04f 4:ffd9b3,9:4aa8ff,22:ffd9b3
 warmth cbe4ee6a 2:ffd9b3,8:ff8a1f,12:e5484d
 warn 7853a494 0:4aa8ff,2:ffd9b3,6:e5484d,10:ffd21f
 warning d2aec7d9 0:ffd21f
@@ -5989,7 +5989,6 @@ wash c08d6b24 0:ffd9b3,6:7cc7ff,8:7cc7ff,10:7cc7ff
 wash-one-s-hands 1fa9d532 0:ffd9b3,4:fff0d6,8:7cc7ff,10:7cc7ff,12:7cc7ff
 washing-machine 9d3e8372 2:d8efff
 waste 93f981a8 0:b9c0cc
-wasteful f63e583a 0:b9c0cc,8:e2a35c,10:ffd21f,12:ffd21f,14:ffd21f,16:ffd21f
 watch 0b0ffafe 0:cfd8e6,2:e8f4ff
 watch-tv 47dc5959 0:4aa8ff,2:ffd9b3,7:cfe8ff,16:d9a066
 water 6be36567 0:cfe8ff
@@ -6031,7 +6030,6 @@ west 926da970 0:ffd9b3
 western 331cf929 4:ffe2b0,6:ff6b5a,8:c98a4b,10:ffe2b0,12:ff6b5a,14:c98a4b
 westward 35f20d28 0:ffd21f
 wet c06a57df 0:4aa8ff,2:ffd9b3,7:7cc7ff,9:7cc7ff,11:7cc7ff,13:7cc7ff
-wetland 3f59346b 5:7cc7ff,10:ffd21f
 what cc57f490 0:dba463
 what-about 914cba94 0:4aa8ff,2:ffd9b3,9:ffd95a,15:ff7b6b,17:ffd9b3
 what-s-up d83866f3 2:ffd9b3,10:ffd9b3
@@ -6153,7 +6151,7 @@ yell 5e89f5d6 0:4aa8ff,2:ffd9b3,6:e5484d
 yellow a60d5da1 2:ffd21f
 yes eee1ef8a 0:4aa8ff,2:ffd9b3,7:7cc7ff,9:ffd9b3
 yet 992bce0a 0:ffe9a8,6:7cc7ff,8:ffd95a
-yield 9db877a3 0:c98a4b,2:4fc26b,4:ff5a5a,7:ff5a5a,11:d9a066,14:ff5a5a,17:ff5a5a
+yield 8d0d49e7 9:ffd21f,12:ffd21f,15:ffd21f,18:ffd21f,21:ffd21f
 yogurt a68b852b 4:d9a066
 you 3199c904 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3
 you-re-welcome 2d844aba 0:4aa8ff,2:ffd9b3,7:ff7b6b,9:ffd9b3,22:e5484d
