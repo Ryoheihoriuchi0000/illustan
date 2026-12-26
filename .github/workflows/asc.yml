@@ -2,6 +2,7 @@
 # 記録は誰でも見られるので、メールアドレス・名前・証明書の名前を出さない。
 #   コミット文に [illustan-name]   … App Store の名前・サブタイトル・キーワード・説明文を、下の NAME・SUBTITLE・KEYWORDS・DESCRIPTION にする
 #   コミット文に [illustan-shots]  … ストア画像（ios/store/ の7枚）を App Store の iPhone の欄に入れる
+#   コミット文に [illustan-plus]  … 購入画面の写真（ios/store/plus.png）を、Plus の3つの商品の審査用の写真にする
 #   コミット文に [illustan-send]   … ビルドして送り、本人の TestFlight に届ける。「絵の確認」と「広告を表示」が入る
 #   コミット文に [illustan-review] … 上と同じ。ただし、審査に出す版なので、その2つは入らない
 #   コミット文に [illustan-tf]     … 送った後の、TestFlight に届ける所だけをやり直す
@@ -172,6 +173,60 @@ jobs:
                 break;
               }
               if (t > 40) throw Error('処理が終わらない ' + st);
+              await new Promise(r => setTimeout(r, 10000));
+            }
+          })().catch(e => { console.log(e.message); process.exit(1); });
+          JS
+
+  plus:
+    if: contains(github.event.head_commit.message, '[illustan-plus]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ios/store }
+      - name: 購入画面の写真を、3つの商品の審査用の写真にする
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          node - <<'JS'
+          const PEM = k => { const m = String(k).match(/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/); if (!m) throw Error('ASC_KEY_P8 が鍵の形になっていない'); return '-----BEGIN PRIVATE KEY-----\n' + m[1].replace(/\s+/g, '').match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n'; };
+          const crypto = require('crypto'), fs = require('fs'), id = process.env.APP_ID;
+          const b = o => Buffer.from(JSON.stringify(o)).toString('base64url'), now = Math.floor(Date.now() / 1000);
+          const head = b({ alg: 'ES256', kid: process.env.ASC_KEY_ID.trim(), typ: 'JWT' });
+          const body = b({ iss: process.env.ASC_ISSUER_ID.trim(), iat: now, exp: now + 1100, aud: 'appstoreconnect-v1' });
+          const sig = crypto.sign('sha256', Buffer.from(head + '.' + body), { key: PEM(process.env.ASC_KEY_P8), dsaEncoding: 'ieee-p1363' }).toString('base64url');
+          const api = async (path, data, method = data ? 'POST' : 'GET') => {
+            const r = await fetch('https://api.appstoreconnect.apple.com' + path, { method, headers: { Authorization: `Bearer ${head}.${body}.${sig}`, 'Content-Type': 'application/json' }, body: data && JSON.stringify(data) });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) throw Error(r.status + ' ' + (j.errors || []).map(e => e.code + ': ' + e.detail).join(' / '));
+            return j.data;
+          };
+          (async () => {
+            const file = fs.readFileSync('ios/store/plus.png'), PLUS = 'com.artemis.illustan.plus.', rel = (type, i) => ({ data: { type, id: i } });
+            const app = (await api('/v1/apps?limit=200&filter[bundleId]=' + id)).find(x => x.attributes.bundleId === id);
+            const group = (await api(`/v1/apps/${app.id}/subscriptionGroups?limit=50`)).find(x => x.attributes.referenceName === 'illustan Plus');
+            const goods = async () => [
+              ...(await api(`/v1/subscriptionGroups/${group.id}/subscriptions?limit=50`)).map(x => ({ ...x, own: `/v1/subscriptions/${x.id}/appStoreReviewScreenshot`, type: 'subscriptionAppStoreReviewScreenshots', to: { subscription: rel('subscriptions', x.id) } })),
+              ...(await api(`/v1/apps/${app.id}/inAppPurchasesV2?limit=50`)).map(x => ({ ...x, own: `/v2/inAppPurchases/${x.id}/appStoreReviewScreenshot`, type: 'inAppPurchaseAppStoreReviewScreenshots', to: { inAppPurchaseV2: rel('inAppPurchases', x.id) } })),
+            ].filter(x => x.attributes.productId.startsWith(PLUS));
+            const list = await goods();
+            if (list.length !== 3) throw Error('商品が3つではない ' + list.length);
+            for (const g of list) {
+              const old = await api(g.own).catch(e => { if (/^404/.test(e.message)) return null; throw e; });
+              if (old) await api(`/v1/${g.type}/${old.id}`, undefined, 'DELETE');
+              const s = await api('/v1/' + g.type, { data: { type: g.type, attributes: { fileName: 'plus.png', fileSize: file.length }, relationships: g.to } });
+              for (const o of s.attributes.uploadOperations) {
+                const r = await fetch(o.url, { method: o.method, headers: Object.fromEntries(o.requestHeaders.map(h => [h.name, h.value])), body: file.subarray(o.offset, o.offset + o.length) });
+                if (!r.ok) throw Error('写真を送れない ' + r.status);
+              }
+              await api(`/v1/${g.type}/${s.id}`, { data: { type: g.type, id: s.id, attributes: { uploaded: true, sourceFileChecksum: crypto.createHash('md5').update(file).digest('hex') } } }, 'PATCH');
+            }
+            for (let t = 0; t < 12; t++) {
+              const now = await goods();
+              if (t === 11 || now.every(x => x.attributes.state !== 'MISSING_METADATA')) { for (const g of now) console.log(g.attributes.productId, g.attributes.state); break; }
               await new Promise(r => setTimeout(r, 10000));
             }
           })().catch(e => { console.log(e.message); process.exit(1); });
