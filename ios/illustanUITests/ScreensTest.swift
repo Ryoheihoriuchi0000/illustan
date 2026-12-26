@@ -48,14 +48,15 @@ final class ScreensTest: Screens {
         shop.clearTransactions(); shop.disableDialogs = true
     }
     func wait(_ what: String, _ ok: () -> Bool) {
-        for _ in 0..<40 where !ok() { usleep(500_000) }
+        for _ in 0..<40 { if ok() { return }; usleep(300_000) }
         XCTAssertTrue(ok(), what)
     }
 
     /// Turns the wheel to a number. It can start anywhere (a test before this one may have left it at 100), and only what is near it is on the screen.
     func wheel(to n: Int) {
         let e = app.descendants(matching: .any)["n-\(n)"].firstMatch
-        for _ in 0..<20 where !(e.exists && e.isHittable) {
+        for _ in 0..<20 {
+            if e.exists && e.isHittable { break }
             let seen = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'n-'")).allElementsBoundByIndex.filter(\.isHittable).compactMap { Int($0.identifier.dropFirst(2)) }
             guard let lo = seen.min(), let hi = seen.max() else { break }
             tap("n-\(n < lo ? lo : hi)"); usleep(500_000)

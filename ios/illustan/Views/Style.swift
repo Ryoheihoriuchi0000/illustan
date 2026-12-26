@@ -28,7 +28,12 @@ struct Cross: Shape {
 
 extension View {
     /// Takes its place either way.
-    func shown(_ on: Bool) -> some View { opacity(on ? 1 : 0).accessibilityHidden(!on) }
+    func shown(_ on: Bool, id: String) -> some View {
+        ZStack {
+            hidden().accessibilityHidden(true)
+            if on { accessibilityIdentifier(id).transition(.opacity) }
+        }
+    }
     /// The black frame used for every card.
     func card(_ r: CGFloat = 16, width: CGFloat = 3) -> some View {
         background(Color.white, in: RoundedRectangle(cornerRadius: r))

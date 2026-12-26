@@ -128,8 +128,8 @@ struct QuizView: View {
                 Pron(word: word, side: .center)
                 // What comes with the answer has its place from the start, so that nothing jumps.
                 marked(word.en, underline: true).font(.system(size: 20)).lineSpacing(3).minimumScaleFactor(0.7).padding(.top, 10)
-                    .environment(\.locale, Locale(identifier: "en")).accessibilityIdentifier("example").shown(answered || session.form == .example)
-                Text(word.tr).font(.system(size: 16, weight: .medium)).foregroundStyle(Color.sub).minimumScaleFactor(0.7).accessibilityIdentifier("translation").shown(answered)
+                    .environment(\.locale, Locale(identifier: "en")).shown(answered || session.form == .example, id: "example")
+                translation.shown(answered, id: "translation")
             }
             .multilineTextAlignment(.center).layoutPriority(1).padding(.top, 6)
             Spacer(minLength: 12)
@@ -155,6 +155,16 @@ struct QuizView: View {
         .onTapGesture { if answered, ready { Haptic.main.play(); session.next() } }
         .allowsHitTesting(!answered || ready)
         .onAppear { if study.s.sound { Speech.shared.say(word.w) } }
+    }
+
+    /// One line where a slightly smaller one is enough for it.
+    private var translation: some View {
+        let t = Text(word.tr).font(.system(size: 16, weight: .medium)).foregroundStyle(Color.sub)
+        return ViewThatFits(in: .horizontal) {
+            t.lineLimit(1)
+            Text(word.tr).font(.system(size: 14, weight: .medium)).foregroundStyle(Color.sub).lineLimit(1)
+            t.minimumScaleFactor(0.7)
+        }
     }
 
     /// The tiles are as large as they can be with the words under them; before the answer the two rows stand close together.
