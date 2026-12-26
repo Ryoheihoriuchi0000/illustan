@@ -7,9 +7,11 @@ struct RecordView: View {
     @State private var buy = false
 
     var body: some View {
+        VStack(spacing: 0) {
+        // The title stays: scrolled up, the page would lie under the clock.
+        HStack { Text("記録").font(.system(size: 24, weight: .bold)).accessibilityAddTraits(.isHeader); Spacer() }.frame(height: 48).padding(.horizontal, 20)
         ScrollView {
             VStack(spacing: 16) {
-                HStack { Text("記録").font(.system(size: 24, weight: .bold)).accessibilityAddTraits(.isHeader); Spacer() }.frame(height: 48).padding(.bottom, -12)
                 if !study.plus { Button("Plusにアップグレード") { buy = true }.buttonStyle(BigButton()).accessibilityIdentifier("upgrade") }
                 HStack(spacing: 10) {
                     stat("連続日数", study.streak, "日", true)
@@ -29,9 +31,10 @@ struct RecordView: View {
                 }
                 .buttonStyle(Touch()).accessibilityIdentifier("plan")
             }
-            .padding(.horizontal, 20).padding(.bottom, 20)
+            .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 20)
         }
         .scrollBounceBehavior(.basedOnSize)
+        }
         .fullScreenCover(isPresented: $plan) { PlanView() }
         .fullScreenCover(isPresented: $buy) { PlusView() }
         .onAppear { study.refreshDay() }

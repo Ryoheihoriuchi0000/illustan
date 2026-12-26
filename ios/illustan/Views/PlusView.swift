@@ -12,17 +12,19 @@ struct PlusView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // The title stays: scrolled up, the page would lie under the clock.
+            PageHead(title: "Plusプラン") {
+                IconButton(name: "chevron.left", label: "戻る") { if step > 1 { step -= 1 } else { dismiss() } }.padding(.leading, -14).accessibilityIdentifier("plus-back")
+            } right: { EmptyView() }
+            .frame(maxWidth: 560).frame(maxWidth: .infinity).background(Color.sun.ignoresSafeArea(edges: [.top, .horizontal]))
             ScrollView {
                 VStack(spacing: 0) {
-                    PageHead(title: "Plusプラン") {
-                        IconButton(name: "chevron.left", label: "戻る") { if step > 1 { step -= 1 } else { dismiss() } }.padding(.leading, -14).accessibilityIdentifier("plus-back")
-                    } right: { EmptyView() }
                     headline.multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7).frame(minHeight: 34).padding(.horizontal, 20).padding(.bottom, 12)
                     Group { switch step { case 1: what; case 2: compare; default: plans } }.padding(.horizontal, 20)
                 }
                 .frame(maxWidth: 560).frame(maxWidth: .infinity)
                 .background(alignment: .top) {
-                    UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40).fill(Color.sun).frame(height: 1000 + 140).offset(y: -1000)
+                    UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40).fill(Color.sun).frame(height: 1000 + 88).offset(y: -1000)
                 }
                 .padding(.bottom, 16)
             }
