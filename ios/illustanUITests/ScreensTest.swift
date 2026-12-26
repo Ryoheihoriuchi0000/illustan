@@ -184,7 +184,8 @@ final class ScreensTest: Screens {
         shot("23-after-home")
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard"), icon = board.icons["illustan"].firstMatch
         XCTAssertTrue(icon.waitForExistence(timeout: 20))
-        for _ in 0..<4 where !icon.isHittable { board.swipeLeft() }
+        func there() -> Bool { for _ in 0..<8 { if icon.isHittable { return true }; usleep(500_000) }; return false }  // the page may still be moving
+        for _ in 0..<4 where !there() { board.swipeLeft() }
         XCTAssertTrue(icon.isHittable); shot("23-icon")
     }
 
@@ -209,7 +210,7 @@ final class ScreensTest: Screens {
         wait("Plus is not on") { app.buttons["plan"].exists && !app.buttons["upgrade"].exists }
         tap("plan"); wheel(to: 15); tap("set"); tap("tab-0")
         app.descendants(matching: .any)["設定"].firstMatch.tap(); XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("e0-settings-plus")
-        tap("accent"); tap("tone-own"); sleep(4); shot("e0-palette")
+        tap("accent"); tap("tone-own"); sleep(10); shot("e0-palette")  // the palette takes its time on the simulator
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.72)).tap(); sleep(2); shot("e0-palette-picked"); print("PALETTE own is chosen:", app.descendants(matching: .any)["tone-own"].firstMatch.isSelected)
         app.terminate(); open(); XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 60))
         app.descendants(matching: .any)["設定"].firstMatch.tap(); tap("accent"); tap("tone-2137BF"); shot("e0-accent-blue"); tap("set"); XCTAssertTrue(app.buttons["accent"].waitForExistence(timeout: 10)); shot("e0-settings-blue"); tap("close")
