@@ -11,7 +11,7 @@ const badge=(t,l,y)=>`<div class="badge" style="left:${l}px;top:${y}px">${pic(t)
 const ex=[['TOEIC','500点〜990点'],['英検','5級〜準2級プラス'],['TOEFL','3〜4.5'],['IELTS','5〜6.5'],['大学受験','基礎〜標準大'],['高校受験','中1〜難関高'],['英会話','初級〜上級']];
 const pw=(x,w,l,t,r)=>`<div class="pop pw" style="width:${w}px;left:${l}px;top:${t}px;transform:rotate(${r}deg)">${pic(x)}<h2>${W[x].w}</h2><p>${kana(W[x].kn)}</p><h3>${W[x].ja}</h3></div>`;
 const P={
-1:['英単語を<br>直感で覚える',ph('word-reluctant',1080,300,610,20)+side('英単語帳',150,640,20)+pw('reluctant',900,70,1000,20)+ph('word-threat',700,850,2060,20)+'<div class=seal><b>7000</b><span>語以上収録</span></div>'],
+1:['英単語を<br>直感で覚える',ph('word-reluctant',1080,300,610,20)+`<div class=side style="left:196px;top:596px;font-size:68px;line-height:1.18;transform:rotate(20deg)">ピクトグラムで<br>覚える英単語帳</div>`+pw('reluctant',900,70,1000,20)+ph('word-threat',700,850,2060,20)+'<div class=seal><b>7000</b><span>語以上収録</span></div>'],
 2:['<span class="plate">抽象的な単語も</span><br><span class="plate">ピクトで表現</span>',[['threat',-22,470,8],['justice',640,440,-8],['success',-22,1490,8],['unwavering',640,1460,-8]].map(a=>ph('word-'+a[0],700,a[1],a[2],a[3])).join('')],
 3:['英単語に合う<br>ピクトを選ぶ',ph('circle',1100,110,560,0)],
 4:['実際の音に近い<br>カタカナ発音',ph('word-possible',1080,180,600,-20)+ph('word-final',760,-250,1960,-20)+`<div class="pop kp" style="left:130px;top:1230px;transform:rotate(-20deg)"><div>possible</div><p>${kana(W.possible.kn)}</p><div>university</div><p>${kana(W.university.kn)}</p><div>final</div><p>${kana(W.final.kn)}</p></div>`],
