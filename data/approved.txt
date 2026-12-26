@@ -232,3 +232,6 @@ next
 back
 high
 room
+behind
+in-front-of
+thick
