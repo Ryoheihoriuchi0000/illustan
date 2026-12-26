@@ -60,7 +60,7 @@ jobs:
       - name: アカウントの試験用に、この機械の中だけの Firebase を動かす（本物にはつながない）
         if: matrix.part == '2' || contains(matrix.only, 'testI_Account')
         run: |
-          cd ios/cloud; nohup npx -y firebase-tools@15 emulators:start --only auth,firestore --project demo-roze > "$RUNNER_TEMP/firebase.log" 2>&1 &
+          cd ios/cloud; nohup npx -y firebase-tools@15 emulators:start --debug --only auth,firestore --project demo-roze > "$RUNNER_TEMP/firebase.log" 2>&1 &
           for _ in $(seq 60); do curl -s localhost:8080 > /dev/null && curl -s localhost:9099 > /dev/null && break; sleep 3; done
           curl -sf localhost:9099 || { cat "$RUNNER_TEMP/firebase.log"; exit 1; }
           echo "TEST_RUNNER_CLOUD=1" >> "$GITHUB_ENV"
@@ -80,6 +80,13 @@ jobs:
             xcrun simctl shutdown "$id" || true
           done
           exit $bad
+      - name: アカウントの試験が落ちた時に、どこで止まったかを出す
+        if: failure() && (matrix.part == '2' || contains(matrix.only, 'testI_Account'))
+        run: |
+          curl -s -m 10 -w 'auth %{http_code} %{time_total}\n' localhost:9099 || true
+          lsof -nP -iTCP:9099 -iTCP:8080 | head; uptime; vm_stat | head -4
+          grep -vE 'Bearer|idToken|password' "$RUNNER_TEMP/firebase.log" | tail -60 || true
+          xcrun simctl spawn booted log show --last 15m --style compact --predicate 'process == "illustan" AND (subsystem CONTAINS "firebase" OR eventMessage CONTAINS "9099" OR eventMessage CONTAINS "Firebase")' | cut -c1-300 | tail -60 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "shots-${{ matrix.phone }}-${{ matrix.part }}", path: "${{ runner.temp }}/shots", retention-days: 7, if-no-files-found: ignore }

@@ -53,7 +53,7 @@ private struct SignInView: View {
                         Phone(name: "新しい iPhone")
                     }
                     .padding(.top, 22).accessibilityHidden(true)
-                    small("ログインすると、学習の記録が端末間で同期します。").multilineTextAlignment(.center).padding(.top, 12)
+                    small("ログインすると、学習の記録が端末間で同期します。", .center).padding(.top, 12)
                 }
                 .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 24)
             }
@@ -215,6 +215,6 @@ private struct Phone: View {
     }
 }
 
-private func small(_ s: String) -> some View { Text(s).font(.system(size: 13)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, alignment: .leading) }
+private func small(_ s: String, _ side: Alignment = .leading) -> some View { Text(s).font(.system(size: 13)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, alignment: side) }
 private extension String { var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) } }
 extension Color { static let stop = Color(red: 216 / 255, green: 24 / 255, blue: 44 / 255) }

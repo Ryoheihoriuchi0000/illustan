@@ -72,7 +72,7 @@ final class Account {
     }
     private func enter(_ work: (@escaping @Sendable (AuthDataResult?, Error?) -> Void) -> Void) async {
         clear()
-        do { use(try await FB.value(work).user) } catch { self.error = Self.text(error) }
+        do { use(try await FB.value(timeout: 30, work).user) } catch { self.error = Self.text(error) }
     }
     func clear() { error = nil; info = nil }
 
@@ -80,7 +80,7 @@ final class Account {
         clear()
         guard !mail.isEmpty else { error = "メールアドレスを入力してください。"; return }
         do {
-            try await FB.run { Auth.auth().sendPasswordReset(withEmail: mail, completion: $0) }
+            try await FB.run(timeout: 30) { Auth.auth().sendPasswordReset(withEmail: mail, completion: $0) }
             info = "パスワードを再設定するメールを送信しました。"
         } catch { self.error = Self.text(error) }
     }
@@ -114,7 +114,7 @@ final class Account {
                 appleCode = nil
                 try? await FB.run(timeout: 15) { done in Auth.auth().revokeToken(withAuthorizationCode: code) { done($0) } }
             }
-            try await FB.run { user.delete(completion: $0) }
+            try await FB.run(timeout: 30) { user.delete(completion: $0) }
             Sync.shared.forget(uid: uid)
             use(nil)
             return true
@@ -163,7 +163,7 @@ final class Account {
     private func prove(_ c: AuthCredential) async -> Bool {
         clear()
         guard let user else { return false }
-        do { _ = try await FB.value { (done: @escaping @Sendable (AuthDataResult?, Error?) -> Void) in user.reauthenticate(with: c, completion: done) }; return true } catch { self.error = Self.text(error); return false }
+        do { _ = try await FB.value(timeout: 30) { (done: @escaping @Sendable (AuthDataResult?, Error?) -> Void) in user.reauthenticate(with: c, completion: done) }; return true } catch { self.error = Self.text(error); return false }
     }
 
     // MARK: Apple
@@ -188,7 +188,8 @@ final class Account {
     }
 
     private static func text(_ e: Error) -> String {
-        switch AuthErrorCode(rawValue: (e as NSError).code) {
+        if e is FB.Failure || e is URLError { return "接続できませんでした。通信状況を確認して、もう一度お試しください。" }
+        return switch AuthErrorCode(rawValue: (e as NSError).code) {
         case .wrongPassword, .invalidCredential, .userNotFound: "メールアドレスかパスワードが違います。"
         case .emailAlreadyInUse, .credentialAlreadyInUse, .accountExistsWithDifferentCredential: "このメールアドレスは登録済みです。ログインしてください。"
         case .invalidEmail: "メールアドレスの形式が正しくありません。"
