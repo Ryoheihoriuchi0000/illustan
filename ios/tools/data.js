@@ -32,4 +32,5 @@ fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(OUT+'/more.json',JSON.string
  const ask=(a,b)=>row[at[a]].includes(at[b]);if(!ask('transaction','settle')||!ask('settle','transaction')||ask('transaction','sign-a-contract'))throw Error('near');
  const none=words.filter((w,i)=>!row[i].length);if(none.length)console.log('no near words yet: '+none.length+' '+none.slice(0,20).map(w=>w.id).join(' '));
  fs.writeFileSync(OUT+'/near.bin',Buffer.concat([head,Buffer.from(body)]))}
+fs.writeFileSync(OUT+'/core.json',JSON.stringify(require('./core')(words)));
 console.log(words.length+' words, '+parts.length+' pictures, '+books.map(b=>b.id+':'+b.words.length).join(' '));

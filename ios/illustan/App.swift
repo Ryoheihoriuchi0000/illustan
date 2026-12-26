@@ -29,6 +29,7 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $tab) {
             Tab("ホーム", systemImage: "house", value: 0) { page(HomeView()) }
+            Tab("コア", systemImage: "smallcircle.filled.circle", value: 3) { page(CoreListView()) }
             Tab("単語一覧", systemImage: "list.bullet", value: 1) { page(WordListView()) }
             Tab("記録", systemImage: "calendar", value: 2) { page(RecordView()) }
         }

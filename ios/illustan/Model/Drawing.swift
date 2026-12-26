@@ -21,6 +21,20 @@ enum Drawing {
         return i
     }
 
+    /// A drawing of "コア". Its yellow is the accent color.
+    @MainActor static func core(_ p: String, side: CGFloat, scale: CGFloat, tone: Tone) -> UIImage {
+        let px = max(1, Int((side * scale).rounded())), key = "core-\(px)-\(tone.hex)-\(p)" as NSString
+        if let i = cache.object(forKey: key) { return i }
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1; f.opaque = false
+        let i = UIGraphicsImageRenderer(size: CGSize(width: px, height: px), format: f).image { c in
+            c.cgContext.scaleBy(x: CGFloat(px) / 600, y: CGFloat(px) / 600)
+            draw(p.replacingOccurrences(of: "ffd21fff", with: Tone(UIColor(tone.ground)).hex + "ff"), c.cgContext)
+        }
+        cache.setObject(i, forKey: key)
+        return i
+    }
+
     static func draw(_ s: String, _ c: CGContext, _ colors: [Int: Substring] = [:]) {
         for (n, line) in s.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
             guard let k = line.first else { continue }
@@ -98,6 +112,14 @@ enum Drawing {
         endCmd()
         return r
     }
+}
+
+struct CoreArt: View {
+    let p: String
+    var side: CGFloat
+    var tone = Theme.shared.tone
+    @Environment(\.displayScale) private var scale
+    var body: some View { Image(uiImage: Drawing.core(p, side: side, scale: scale, tone: tone)).resizable().interpolation(.high).frame(width: side, height: side) }
 }
 
 struct PictureView: View {

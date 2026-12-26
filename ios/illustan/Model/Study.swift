@@ -18,6 +18,7 @@ final class Study {
         var days: [Int] = []
         var today: [String: Today] = [:]
         var sound = true
+        var core: [String: Int]?  // right answers for the drawings of "コア"; three make it "覚えた"
         var accent: String?  // the color chosen with Plus; it stays here while Plus is off
     }
     static let rounds = 3  // right answers a new word needs on its first day
@@ -187,6 +188,14 @@ final class Study {
         m.seen = true; m.ok = true; m.step = Self.over
         s.marks[id] = m
         finishToday(id); touchDay(); save()
+    }
+    // MARK: "コア"
+    func coreCount(_ w: String) -> Int { s.core?[w] ?? 0 }
+    func isCoreOK(_ w: String) -> Bool { coreCount(w) >= Self.rounds }
+    func answerCore(_ w: String, right: Bool, firstTry: Bool) {
+        var c = s.core ?? [:]
+        if !right { c[w] = 0 } else if firstTry { c[w] = min((c[w] ?? 0) + 1, Self.rounds) }
+        s.core = c; touchDay(); save()
     }
     func toggleStar(_ id: String) { var m = mark(id); m.star.toggle(); s.marks[id] = m; save() }
     func toggleOK(_ id: String) {

@@ -1,5 +1,5 @@
 # iOS アプリ（ios/）のビルドの確認。コミット文に [check] がある push で動く。App Store Connect には送らない。
-# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけにする。[store] も入れると、iPhone Pro はストア画像に使う画面だけを撮る（Duo は全部）。
+# [icon] も入れると、画面の確認はホーム画面のアイコンの分だけに、[core] なら「コア」タブの分だけにする。[store] も入れると、iPhone Pro はストア画像に使う画面だけを撮る（Duo は全部）。
 # 単語と絵は、公開中のサイト（gh-pages）から取り出して入れる。
 name: iOS build
 on:
@@ -41,7 +41,7 @@ jobs:
           node -e 'const f=require("fs"),m=JSON.parse(f.readFileSync("ios/illustan/Data/more.json"));m.time.n="REMOTE＝OK";f.writeFileSync("more-new.json",JSON.stringify(m))'
           node ios/tools/serve.js remote more-new.json; echo "TEST_RUNNER_REMOTE=$PWD/remote/app/1" >> "$GITHUB_ENV"
       - name: 画面を順に開いて撮る
-        env: { ONLY: "${{ contains(github.event.head_commit.message, '[icon]') && '-only-testing:illustanUITests/ScreensTest/testD_NewPicture' || contains(github.event.head_commit.message, '[store]') && matrix.vm == 'macos-26' && '-only-testing:illustanUITests/StoreTest' || '-skip-testing:illustanUITests/StoreTest' }}", PHONES: "${{ contains(github.event.head_commit.message, '[store]') && matrix.vm == 'macos-26' && 'Pro' || matrix.phones }}" }
+        env: { ONLY: "${{ contains(github.event.head_commit.message, '[icon]') && '-only-testing:illustanUITests/ScreensTest/testD_NewPicture' || contains(github.event.head_commit.message, '[core]') && '-only-testing:illustanUITests/ScreensTest/testH_Core' || contains(github.event.head_commit.message, '[store]') && matrix.vm == 'macos-26' && '-only-testing:illustanUITests/StoreTest' || '-skip-testing:illustanUITests/StoreTest' }}", PHONES: "${{ contains(github.event.head_commit.message, '[store]') && matrix.vm == 'macos-26' && 'Pro' || matrix.phones }}" }
         run: |
           bad=0; mkdir -p "$RUNNER_TEMP/shots"
           for p in $PHONES; do

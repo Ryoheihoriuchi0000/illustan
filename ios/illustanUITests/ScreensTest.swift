@@ -30,7 +30,7 @@ class Screens: XCTestCase {
         add(a)
     }
     /// A button of Apple's tab bar. On the Duo it stands at the side and is no "tab bar" to the test.
-    func tab(_ i: Int) -> XCUIElement { app.buttons[["ホーム", "単語一覧", "記録"][i]].firstMatch }
+    func tab(_ i: Int) -> XCUIElement { app.buttons[["ホーム", "単語一覧", "記録", "コア"][i]].firstMatch }
     func tap(_ id: String, line: UInt = #line, before: () -> Void = {}) {
         let e = id.hasPrefix("tab-") ? tab(Int(id.suffix(1))!) : app.descendants(matching: .any)[id].firstMatch
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", line: line)
@@ -287,6 +287,37 @@ final class ScreensTest: Screens {
             sleep(1); XCTAssertEqual(s.value as? String, on ? "1" : "0"); shot("ad5-switch-\(on)"); tap("close")
             XCTAssertTrue(on ? strip.waitForExistence(timeout: 20) : strip.waitForNonExistence(timeout: 20)); shot("ad5-home-\(on)")
         }
+    }
+
+    /// "コア": the five groups, a drawing with its phrases, one with its words, one with sentences, and the questions with a miss.
+    func testH_Core() throws {
+        app.launchEnvironment["HOLD"] = "1"; open()
+        func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+        tap("tab-3"); XCTAssertTrue(el("core-in").waitForExistence(timeout: 30)); shot("k1-prepositions")
+        app.swipeUp(); shot("k1-prepositions-2")
+        for i in 1..<5 { tap("core-group-\(i)"); shot("k2-group-\(i)") }
+        tap("core-group-0"); tap("core-off"); XCTAssertTrue(el("item-get off").waitForExistence(timeout: 20)); shot("k3-off")
+        tap("item-get off") ; XCTAssertTrue(app.buttons["close"].waitForExistence(timeout: 10)); shot("k3-get-off"); tap("close")
+        app.swipeUp(); shot("k3-off-2")
+        tap("core-back"); tap("core-through"); shot("k3-through"); tap("core-back")
+        tap("core-group-2"); tap("core-trans-"); shot("k4-trans"); tap("item-transport"); shot("k4-transport"); tap("close"); tap("core-back")
+        tap("core-group-1"); tap("core-however"); shot("k5-however"); tap("core-back")
+        tap("core-group-0"); tap("core-on"); tap("core-quiz")
+        // Which drawing is asked for stands in the identifier of the sentence.
+        var missed = false, n = 0
+        while !app.buttons["core-end"].exists, n < 14 {
+            let ask = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH 'ask-'")).firstMatch
+            XCTAssertTrue(ask.waitForExistence(timeout: 20)); let w = String(ask.identifier.dropFirst(4)); n += 1
+            if !missed {
+                shot("k6-question")
+                let wrong = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'pick-' AND identifier != %@", "pick-" + w)).firstMatch
+                wrong.tap(); XCTAssertTrue(app.buttons["core-next"].waitForExistence(timeout: 10)); shot("k6-wrong"); tap("core-next"); missed = true; continue
+            }
+            tap("pick-" + w); if n == 2 { shot("k6-right") }
+            sleep(6)
+        }
+        XCTAssertEqual(app.staticTexts["core-score"].label, "8 / 9 正解"); shot("k7-score"); tap("core-end"); tap("core-back")
+        XCTAssertTrue(app.descendants(matching: .any)["core-count"].firstMatch.label.contains("/ 48"))
     }
 
     /// The owner looks through the drawings: right, left, a tap; closing the note changes nothing; the three folders.
