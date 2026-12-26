@@ -54,6 +54,10 @@ jobs:
           cp -a live remote; git -C live show HEAD:i/time.svg > remote/i/time.svg
           node -e 'const f=require("fs"),m=JSON.parse(f.readFileSync("ios/illustan/Data/more.json"));m.time.n="REMOTE＝OK";f.writeFileSync("more-new.json",JSON.stringify(m))'
           node ios/tools/serve.js remote more-new.json; echo "TEST_RUNNER_REMOTE=$PWD/remote/app/1" >> "$GITHUB_ENV"
+      - name: 部品（Firebase など）を前回の分から取り出す（毎回取り直すと15分かかる）
+        id: parts
+        uses: actions/cache/restore@v4
+        with: { path: build/dd/SourcePackages, key: "parts-${{ hashFiles('ios/illustan.xcodeproj/project.pbxproj') }}", restore-keys: parts- }
       - uses: actions/setup-java@v4
         if: matrix.part == '2' || contains(matrix.only, 'testI_Account')
         with: { distribution: temurin, java-version: 21 }
@@ -87,6 +91,11 @@ jobs:
           lsof -nP -iTCP:9099 -iTCP:8080 | head; uptime; vm_stat | head -4
           grep -vE 'Bearer|idToken|password' "$RUNNER_TEMP/firebase.log" | tail -60 || true
           xcrun simctl spawn booted log show --last 15m --style compact --predicate 'process == "illustan" AND (subsystem CONTAINS "firebase" OR eventMessage CONTAINS "9099" OR eventMessage CONTAINS "Firebase")' | cut -c1-300 | tail -60 || true
+      - name: 部品を次回のために残す
+        if: always() && steps.parts.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with: { path: build/dd/SourcePackages, key: "${{ steps.parts.outputs.cache-primary-key }}" }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "shots-${{ matrix.phone }}-${{ matrix.part }}", path: "${{ runner.temp }}/shots", retention-days: 7, if-no-files-found: ignore }
