@@ -357,7 +357,13 @@ final class ScreensTest: Screens {
             if let name { shot(name + "-typed") }
             tap("account-go")
         }
-        func signed(_ mail: String) { wait("not signed in") { app.buttons["account"].isHittable && app.buttons["account"].label.contains(mail) } }
+        /// The row in the settings, once the page of the account is gone. What it says is printed if it is something else.
+        func signed(_ mail: String) {
+            let row = app.buttons["account"], back = app.buttons["account-back"]
+            for _ in 0..<60 { if !back.exists, row.exists, row.label.contains(mail) { return }; usleep(500_000) }
+            print("ROW", row.exists ? row.label : "-", "| hittable", row.isHittable, "| page", back.exists, "\n", app.debugDescription)
+            XCTFail("the row of the account does not say \(mail)")
+        }
         func learned(_ n: Int) { wait("not \(n) words") { today.hasSuffix("覚えた \(n)") } }
 
         start(fresh: true); tap("book"); tap("book-toeic/600"); learned(0)
@@ -374,14 +380,14 @@ final class ScreensTest: Screens {
 
         // Out: the record stays. Another person starts with nothing, and the first one gets everything back.
         settings(); tap("account"); tap("sign-out"); shot("s7-out"); app.alerts.buttons["ログアウト"].firstMatch.tap()
-        wait("still signed in") { app.buttons["account"].isHittable && app.buttons["account"].label.contains("未ログイン") }; tap("close"); learned(4)
+        signed("未ログイン"); tap("close"); learned(4)
         settings(); enter(b, "secret34", new: true); signed(b); tap("close"); tap("book"); tap("book-toeic/600"); learned(0)
-        settings(); tap("account"); tap("sign-out"); app.alerts.buttons["ログアウト"].firstMatch.tap(); wait("still signed in") { app.buttons["account"].isHittable }
+        settings(); tap("account"); tap("sign-out"); app.alerts.buttons["ログアウト"].firstMatch.tap(); signed("未ログイン")
         enter(a, "secret12"); signed(a); tap("close"); tap("book"); tap("book-toeic/600"); learned(4)
 
         // Gone from the cloud, still on this phone. The account cannot be used any more.
         settings(); tap("account"); tap("delete-account"); shot("s8-delete"); app.alerts.buttons["削除"].firstMatch.tap()
-        wait("not deleted") { app.buttons["account"].isHittable && app.buttons["account"].label.contains("未ログイン") }; shot("s9-deleted")
+        signed("未ログイン"); shot("s9-deleted")
         enter(a, "secret12"); XCTAssertTrue(app.staticTexts["account-message"].waitForExistence(timeout: 20)); tap("account-back"); tap("close"); learned(4)
         app.terminate(); app.launchEnvironment["CLOUD"] = nil
     }
