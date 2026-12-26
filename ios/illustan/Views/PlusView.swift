@@ -209,8 +209,12 @@ struct PlusView: View {
         .buttonStyle(Touch(feel: .pick)).accessibilityIdentifier(id).accessibilityAddTraits(on ? .isSelected : [])
     }
     private func price(_ id: String) -> String { store.products[id]?.displayPrice ?? "—" }
-    private var perMonth: String? { store.products[PlusStore.yearly].map { $0.priceFormatStyle.format(($0.price / 12)) } }
-    private var whole: String? { store.products[PlusStore.monthly].map { $0.priceFormatStyle.format($0.price * 12) } }
+    private var perMonth: String? { sum(PlusStore.yearly) { $0 / 12 } }
+    private var whole: String? { sum(PlusStore.monthly) { $0 * 12 } }
+    private func sum(_ id: String, _ f: (Decimal) -> Decimal) -> String? {
+        guard let p = store.products[id], let a = store.amount(id) else { return nil }
+        return p.priceFormatStyle.format(f(a))
+    }
 
     // MARK: bottom
     private var ready: Bool { store.products[step == 3 ? pick : PlusStore.yearly] != nil }

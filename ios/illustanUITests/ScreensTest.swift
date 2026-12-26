@@ -157,7 +157,8 @@ final class ScreensTest: Screens {
         XCTAssertTrue(app.buttons["plus-next"].waitForExistence(timeout: 20)); shot("p1-plus"); tap("plus-back")
         tap("plan"); tap("n-20"); tap("set"); tap("plus-next")
         wait("no price") { app.buttons["plus-buy"].exists && app.buttons["plus-buy"].isEnabled }
-        shot("p2-plus"); tap("plus-all"); shot("p3-plus")
+        shot("p2-plus"); XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ENDSWITH '300' AND label BEGINSWITH '1か月あたり'")).firstMatch.exists, "the price of a month")
+        tap("plus-all"); shot("p3-plus")
         tap("com.artemis.illustan.plus.lifetime"); shot("p3b-plus"); tap("com.artemis.illustan.plus.yearly"); tap("plus-buy")
         XCTAssertTrue(tab(0).waitForExistence(timeout: 60)); wait("Plus is not on") { !app.buttons["upgrade"].exists && app.buttons["plan"].isHittable }
         shot("p4-record-plus"); tap("tab-0")

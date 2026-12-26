@@ -80,6 +80,7 @@ jobs:
             date +"ビルド済み %T"; wait; xcrun simctl bootstatus "$id"; date +"起動済み %T"
             xcrun simctl status_bar "$id" override --time 9:41 --batteryState discharging --batteryLevel 100 --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 || true
             for _ in $(seq 18); do [ "$(sysctl -n vm.loadavg | awk '{print ($2 < 6)}')" = 1 ] && break; sleep 10; done; uptime  # 起動直後の重い間に始めると、アプリの起動が時間切れになる
+            xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/illustan.app  # 先に入れておかないと、試験用の店ではなく本物の App Store につながる
             xcodebuild test-without-building -project ios/illustan.xcodeproj -scheme illustan -destination "id=$id" -derivedDataPath build/dd -resultBundlePath "$RUNNER_TEMP/$p.xcresult" $ONLY || bad=1
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$p.xcresult" --output-path "$RUNNER_TEMP/shots/$p" || true
             [ $bad = 0 ] || xcrun simctl spawn "$id" log show --last 15m --style compact --predicate 'subsystem == "com.artemis.illustan" OR (process == "storekitd" AND messageType >= 16)' | grep -v "Failed to parse receipt" | cut -c1-500 > "$RUNNER_TEMP/shots/$p-store.log" || true  # 購入が失敗した時の理由

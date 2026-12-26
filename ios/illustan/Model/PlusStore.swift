@@ -44,6 +44,15 @@ final class PlusStore {
         if let p = try? await Product.products(for: Self.ids) { for x in p { products[x.id] = x } }
     }
 
+    /// The price as a number, to divide or multiply. On iOS 27 StoreKit gave 3 for "¥3,600" (seen in the simulator),
+    /// so the number counts only when it reads like the price that is shown; otherwise the shown price is read. nil: neither fits.
+    func amount(_ id: String) -> Decimal? {
+        guard let p = products[id] else { return nil }
+        func digits(_ s: String) -> String { s.filter(\.isNumber) }
+        let f = p.priceFormatStyle, shown = digits(p.displayPrice)
+        return [p.price, try? Decimal(p.displayPrice, format: f)].compactMap { $0 }.first { digits(f.format($0)) == shown }
+    }
+
     func buy(_ id: String) async -> Bought {
         guard let p = products[id], !busy else { return .failed }
         busy = true
