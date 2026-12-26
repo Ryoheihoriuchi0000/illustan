@@ -310,6 +310,8 @@ final class ScreensTest: Screens {
         a.press(forDuration: 0.05, thenDragTo: a.withOffset(CGVector(dx: 60, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.5); sleep(1); XCTAssertEqual(left(), n - 4)
         tap("check-list"); shot("c3-fix"); XCTAssertTrue(app.staticTexts["abc def"].exists || app.buttons.matching(NSPredicate(format: "label CONTAINS 'abc def'")).firstMatch.exists)
         tap("folder-later"); shot("c4-later"); tap("folder-ok"); shot("c5-ok")
+        XCTAssertGreaterThan(Int(app.buttons["folder-ok"].label.filter(\.isNumber)) ?? 0, 100, "the ones approved before are missing")
+        app.swipeUp(velocity: .slow); shot("c5b-ok-before"); app.swipeDown(); app.swipeDown(); usleep(500_000)
         app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'check-' AND label CONTAINS '20'")).firstMatch.tap()
         XCTAssertTrue(app.buttons["未確認に戻す"].firstMatch.waitForExistence(timeout: 10)); shot("c6-change"); app.buttons["未確認に戻す"].firstMatch.tap(); tap("list-back")
         wait("not back") { left() == n - 3 }

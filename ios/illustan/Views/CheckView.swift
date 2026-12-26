@@ -20,6 +20,7 @@ final class Checks {
     static let shared = Checks()
     private(set) var all: [String: Verdict] = [:]
     private(set) var rest: [Word] = []
+    private(set) var before: [Word] = []  // approved before this screen: they stand in the folder too, and are not part of the report
     @ObservationIgnored private let file = URL.applicationSupportDirectory.appending(path: "check.json")
 
     private init() {
@@ -36,11 +37,12 @@ final class Checks {
     }
     func refresh() {
         all = all.filter { id, v in Library.shared.word(id).map { hash($0) == v.drawing } ?? false }
-        rest = Library.shared.words.filter { all[$0.id] == nil && !Pictures.shared.approved($0) }
+        let open = Library.shared.words.filter { all[$0.id] == nil }
+        rest = open.filter { !Pictures.shared.approved($0) }; before = open.filter { Pictures.shared.approved($0) }
     }
     func set(_ w: Word, _ k: Verdict.Kind?, _ text: String = "") {
         all[w.id] = k.map { Verdict(kind: $0, text: text, date: .now, drawing: hash(w)) }
-        if k == nil { refresh() } else { rest.removeAll { $0.id == w.id } }
+        if k == nil { refresh() } else { rest.removeAll { $0.id == w.id }; before.removeAll { $0.id == w.id } }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         if let d = try? JSONEncoder().encode(all) { try? d.write(to: file, options: .atomic) }
     }
@@ -169,7 +171,7 @@ struct CheckNote: View {
     }
 }
 
-/// The three folders, with everything known about each drawing. A tap on a row changes its folder or the text.
+/// The three folders, with everything known about each drawing. The approved ones include those from before this screen. A tap on a row changes its folder or the text.
 struct CheckList: View {
     @Environment(\.dismiss) private var dismiss
     @State private var kind = Verdict.Kind.fix
@@ -179,7 +181,7 @@ struct CheckList: View {
     private let checks = Checks.shared
 
     var body: some View {
-        let l = checks.list(kind)
+        let l: [Word] = checks.list(kind).map(\.word) + (kind == .ok ? checks.before : [])
         VStack(spacing: 0) {
             PageHead(title: "一覧") {
                 IconButton(name: "chevron.left", label: "戻る") { dismiss() }.padding(.leading, -14).accessibilityIdentifier("list-back")
@@ -187,7 +189,7 @@ struct CheckList: View {
             HStack(spacing: 0) {
                 ForEach(Verdict.Kind.allCases) { k in
                     Button { kind = k } label: {
-                        VStack(spacing: 1) { Text(k.name).font(.system(size: 13, weight: .bold)); Text("\(checks.all.values.filter { $0.kind == k }.count)").font(.system(size: 16, weight: .heavy)) }
+                        VStack(spacing: 1) { Text(k.name).font(.system(size: 13, weight: .bold)); Text("\(checks.all.values.filter { $0.kind == k }.count + (k == .ok ? checks.before.count : 0))").font(.system(size: 16, weight: .heavy)) }
                             .frame(maxWidth: .infinity).frame(height: 48).foregroundStyle(kind == k ? .white : Color.ink).background(kind == k ? Color.ink : .white).contentShape(Rectangle())
                     }
                     .accessibilityIdentifier("folder-\(k.rawValue)").accessibilityAddTraits(kind == k ? .isSelected : [])
@@ -198,7 +200,7 @@ struct CheckList: View {
             if l.isEmpty {
                 Text("絵がありません").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.sub).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ScrollView { LazyVStack(spacing: 0) { ForEach(l, id: \.word.id) { x in row(x.word, x.verdict) } }.padding(.horizontal, 20) }
+                ScrollView { LazyVStack(spacing: 0) { ForEach(l) { w in row(w, checks.all[w.id]) } }.padding(.horizontal, 20) }
             }
         }
         .frame(maxWidth: 700).frame(maxWidth: .infinity)
@@ -207,23 +209,23 @@ struct CheckList: View {
             Button("指示を書く") { draft = checks.all[w.id]?.text ?? ""; writing = w; Haptic.tap.play() }
             if kind != .ok { Button("承認") { checks.set(w, .ok); Haptic.learned.play() } }
             if kind != .later { Button("却下・後回し") { checks.set(w, .later); Haptic.throwCard.play() } }
-            Button("未確認に戻す") { checks.set(w, nil); Haptic.back.play() }
+            if !Pictures.shared.approved(w) { Button("未確認に戻す") { checks.set(w, nil); Haptic.back.play() } }
             Button("キャンセル", role: .cancel) { Haptic.back.play() }
         }
         .sheet(item: $writing) { w in CheckNote(word: w, text: $draft) { checks.set(w, .fix, draft) } }
     }
-    private func row(_ w: Word, _ v: Verdict) -> some View {
+    private func row(_ w: Word, _ v: Verdict?) -> some View {
         Button { change = w } label: {
             HStack(alignment: .top, spacing: 12) {
                 PictureView(word: w, side: 110, color: false).padding(3).card(12, width: 2)
                 VStack(alignment: .leading, spacing: 3) {
-                    if !v.text.isEmpty { Text(v.text).font(.system(size: 16, weight: .heavy)).foregroundStyle(Color.onSun).padding(.horizontal, 6).padding(.vertical, 3).background(Color.sun, in: RoundedRectangle(cornerRadius: 6)) }
+                    if let v, !v.text.isEmpty { Text(v.text).font(.system(size: 16, weight: .heavy)).foregroundStyle(Color.onSun).padding(.horizontal, 6).padding(.vertical, 3).background(Color.sun, in: RoundedRectangle(cornerRadius: 6)) }
                     Text(verbatim: w.w).font(.system(size: 19, weight: .heavy))
                     Text("\(w.pos)　\(w.ja)").font(.system(size: 14, weight: .bold))
                     if let n = Pictures.shared.note(w) { Text(n.replacingOccurrences(of: "|", with: "　")).font(.system(size: 13)) }
                     marked(w.en, underline: true).font(.system(size: 13))
                     Text(w.tr).font(.system(size: 12)).foregroundStyle(Color.sub)
-                    Text(v.date, format: .dateTime.year().month().day().hour().minute()).font(.system(size: 12)).foregroundStyle(Color.sub)
+                    if let v { Text(v.date, format: .dateTime.year().month().day().hour().minute()).font(.system(size: 12)).foregroundStyle(Color.sub) }
                 }
                 Spacer(minLength: 0)
             }
